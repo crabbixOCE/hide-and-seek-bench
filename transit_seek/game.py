@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib
 import json
 import math
 from collections import defaultdict
@@ -49,6 +50,7 @@ class Network:
         if len(self.nodes) < 3:
             raise ValueError("network needs at least three stops")
         self.edges = defaultdict(dict)
+        self.outgoing_modes = defaultdict(set)
         public_edges = []
         for edge in data.get("edges", []):
             a, b, seconds = edge.get("from"), edge.get("to"), edge.get("seconds")
@@ -58,6 +60,14 @@ class Network:
                     or seconds < 1 or mode not in ("walk", "transit") or b in self.edges[a]):
                 raise ValueError("invalid or duplicate graph edge")
             self.edges[a][b] = (seconds, mode)
+            if data.get("schedule") is None:
+                self.outgoing_modes[a].add(mode)
+            else:
+                # An edge can offer both options, regardless of its static label.
+                if edge.get("departures"):
+                    self.outgoing_modes[a].add("transit")
+                if edge.get("walk_seconds") is not None:
+                    self.outgoing_modes[a].add("walk")
             # Edge fields such as scheduled departures are public game data.
             public_edges.append(copy.deepcopy(edge))
         # Source provenance remains private; schedule fields within metadata are public.
@@ -168,18 +178,24 @@ class Game:
         return {kind: max(0, ready - self.actions) for kind, ready in self._ready_at.items()}
 
     def _travel(self, origin, destination):
-        # The transit worker provides this module. Old installations and graphs
-        # still work with their static edge times.
+        # Keep compatibility with an optional older timetable implementation
+        # that supplies travel_seconds but not the selected mode.
         try:
-            from .timetable import travel_seconds
+            timetable = importlib.import_module(".timetable", __package__)
         except ModuleNotFoundError as exc:
             if exc.name != f"{__package__}.timetable":
                 raise
-            return self.network.edges[origin][destination][0]
-        seconds = travel_seconds(self.network, origin, destination, self.elapsed)
-        if seconds is not None and (not _integer(seconds) or seconds < 1):
-            raise ValueError("timetable returned an invalid travel time")
-        return seconds
+            return self.network.edges[origin][destination]
+        if hasattr(timetable, "travel_option"):
+            option = timetable.travel_option(self.network, origin, destination, self.elapsed)
+        else:
+            seconds = timetable.travel_seconds(self.network, origin, destination, self.elapsed)
+            option = None if seconds is None else (seconds, self.network.edges[origin][destination][1])
+        if option is not None:
+            if (not isinstance(option, (tuple, list)) or len(option) != 2
+                    or not _integer(option[0]) or option[0] < 0 or option[1] not in ("walk", "transit")):
+                raise ValueError("timetable returned an invalid travel option")
+        return option
 
     def legal_actions(self):
         if self.done:
@@ -281,11 +297,13 @@ class Game:
         kind = action["type"]
         seeker = self.active_seeker
         modifiers = []
+        mode = None
         if kind == "move":
-            cost = self._travel(self.positions[seeker], action["to"])
+            option = self._travel(self.positions[seeker], action["to"])
             # A legal move was just checked at the same clock; schedules are pure.
-            if cost is None:
+            if option is None:
                 raise ValueError("timetable changed during a turn")
+            cost, mode = option
             if self.curses[seeker]["detour"]:
                 modifiers.append(("detour", 180))
             if self.congestion_moves:
@@ -300,7 +318,7 @@ class Game:
             cost = action["seconds"]
         else:
             cost = min(60, self.rules.time_budget_seconds - self.elapsed)
-        return cost + sum(seconds for _, seconds in modifiers), modifiers
+        return cost + sum(seconds for _, seconds in modifiers), modifiers, mode
 
     def _finish(self, reason):
         self.done, self.reason = True, reason
@@ -313,7 +331,7 @@ class Game:
         action = self._validate(action, self.legal_actions(), InvalidAction)
         hider_action = self._validate({"type": "pass"} if hider_action is None else hider_action,
                                       self._hider_legal_actions(), InvalidHiderAction)
-        cost, modifiers = self._cost(action)
+        cost, modifiers, mode = self._cost(action)
         seeker, kind = self.active_seeker, action["type"]
         pending = self._play_hider(hider_action)
         event = {"type": kind, "seeker": seeker, "action": action, "hider_action": hider_action}
@@ -334,7 +352,6 @@ class Game:
             event["modifiers"] = [{"type": name, "seconds": seconds} for name, seconds in modifiers]
         if kind == "move":
             origin, destination = self.positions[seeker], action["to"]
-            mode = self.network.edges[origin][destination][1]
             self.positions[seeker] = destination
             self.last_moves[seeker] = [origin, destination]
             self.travel_seconds += cost

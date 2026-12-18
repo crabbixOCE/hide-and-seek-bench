@@ -145,6 +145,24 @@ class GtfsTest(unittest.TestCase):
         self.assertEqual(travel_seconds(network, sid("A"), sid("B"), 3900), 120)
         self.assertEqual(travel_seconds(network, sid("A"), sid("B"), 86400), 300)
 
+    def test_adjacent_day_only_stops_are_not_in_the_selected_day_cohort(self):
+        with tempfile.TemporaryDirectory() as temp:
+            feed = Path(temp) / "feed"
+            shutil.copytree(FEED, feed)
+            with (feed / "calendar.txt").open("a") as f:
+                f.write("SATURDAY,0,0,0,0,0,1,0,20261201,20261231\n")
+            with (feed / "trips.txt").open("a") as f:
+                f.write("R,SATURDAY,NEXT_ONLY\n")
+            with (feed / "stop_times.txt").open("a") as f:
+                f.write("NEXT_ONLY,00:03:00,00:03:00,A,1\n")
+                f.write("NEXT_ONLY,00:05:00,00:05:00,U,2\n")
+                f.write("NEXT_ONLY,00:07:00,00:07:00,A,3\n")
+            graph = build_graph(feed, date(2026, 12, 18), polygon=load_polygon(REGION),
+                                walk_radius_m=0, start_time_seconds=0)
+        self.assertNotIn(sid("U"), {node["id"] for node in graph["nodes"]})
+        self.assertFalse(any(sid("U") in (edge["from"], edge["to"]) for edge in graph["edges"]))
+        self.assertEqual(graph["metadata"]["served_stops"], 4)
+
     def test_no_pickup_or_dropoff_and_frequency_templates_are_not_fabricated(self):
         with tempfile.TemporaryDirectory() as temp:
             feed = Path(temp) / "feed"

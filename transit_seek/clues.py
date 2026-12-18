@@ -30,7 +30,7 @@ def cost(kind, base):
 
 def _features(network, stop):
     node = network.nodes[stop]
-    modes = {mode for _, mode in network.edges.get(stop, {}).values()}
+    modes = network.outgoing_modes.get(stop, set())
     features = []
     if "transit" in modes:
         features.append({"type": "ask_environment", "feature": "transit"})
@@ -101,5 +101,5 @@ def answer(network, action, positions, last_moves, seeker, stop):
             return action["amenity"] in target.get("amenities", [])
         if feature == "interchange":
             return len(set(target.get("routes", []))) >= 2
-        return any(mode == feature for _, mode in network.edges.get(stop, {}).values())
+        return feature in network.outgoing_modes.get(stop, set())
     raise ValueError("unknown question")

@@ -90,6 +90,108 @@ class NetworkTest(unittest.TestCase):
             self.assertIn(("A", "C", 120), calls)
 
 
+class ScheduledIntegrationTest(unittest.TestCase):
+    def scheduled_network(self, edges):
+        data = graph_data()
+        data["schedule"] = {"format": "transit-seek-timetable-v1", "start_time_seconds": 0}
+        data["edges"] = edges
+        return Network(data)
+
+    def test_move_events_report_the_actual_option_and_replay(self):
+        net = self.scheduled_network([
+            {"from": "A", "to": "C", "seconds": 5, "mode": "transit",
+             "walk_seconds": 20, "departures": [[100, 110]]},
+            {"from": "B", "to": "F", "seconds": 5, "mode": "walk",
+             "walk_seconds": 50, "departures": [[20, 25]]},
+        ])
+        rules = Rules(1000, 20, 2)
+        g = Game(net, 1, rules, starts=["A", "B"], target="D")
+        g.step({"type": "move", "seeker": 0, "to": "C"})
+        self.assertEqual((g.last_event["seconds"], g.last_event["mode"]), (20, "walk"))
+        g.step({"type": "move", "seeker": 1, "to": "F"})
+        self.assertEqual((g.last_event["seconds"], g.last_event["mode"]), (5, "transit"))
+        replay = Game(net, 1, rules, starts=["A", "B"], target="D")
+        for event in g.events:
+            replay.step(event["action"], event["hider_action"])
+        self.assertEqual(replay.result(), g.result())
+
+    def test_mode_is_chosen_before_time_and_detour_are_applied(self):
+        net = self.scheduled_network([
+            {"from": "A", "to": "C", "seconds": 5, "mode": "walk",
+             "walk_seconds": 300, "departures": [[120, 130]]},
+        ])
+        g = Game(net, 1, Rules(1000, 20, 10), starts=["A", "B"], target="D")
+        g.step({"type": "pass"}, {"type": "play", "card": "supply"})
+        g.step({"type": "pass"}, {"type": "play", "card": "detour", "seeker": 0})
+        g.step({"type": "move", "seeker": 0, "to": "C"})
+        self.assertEqual((g.last_event["seconds"], g.last_event["mode"]), (190, "transit"))
+        self.assertEqual(g.last_event["modifiers"], [{"type": "detour", "seconds": 180}])
+
+        tie = self.scheduled_network([
+            {"from": "A", "to": "C", "seconds": 5, "mode": "transit",
+             "walk_seconds": 20, "departures": [[0, 20]]},
+        ])
+        g = Game(tie, 1, starts=["A", "B"], target="D")
+        g.step({"type": "move", "seeker": 0, "to": "C"})
+        self.assertEqual((g.last_event["seconds"], g.last_event["mode"]), (20, "walk"))
+
+    def test_zero_duration_trips_are_legal_and_action_limit_still_ends_cycles(self):
+        net = self.scheduled_network([
+            {"from": a, "to": b, "seconds": 1, "mode": "transit", "departures": [[0, 0]]}
+            for a, b in [("A", "C"), ("B", "E"), ("C", "A"), ("E", "B")]
+        ])
+        rules = Rules(1000, 20, 4)
+        g = Game(net, 1, rules, starts=["A", "B"], target="D")
+        actions = [{"type": "move", "seeker": seeker, "to": destination}
+                   for seeker, destination in [(0, "C"), (1, "E"), (0, "A"), (1, "B")]]
+        for action in actions:
+            self.assertIn(action, g.observation()["legal_actions"])
+            g.step(action)
+            self.assertEqual((g.last_event["seconds"], g.last_event["mode"]), (0, "transit"))
+        self.assertEqual((g.elapsed, g.actions, g.reason), (0, 4, "action_limit"))
+        replay = Game(net, 1, rules, starts=["A", "B"], target="D")
+        for event in g.events:
+            replay.step(event["action"], event["hider_action"])
+        self.assertEqual(replay.result(), g.result())
+
+    def test_invalid_optional_timetable_times_are_rejected(self):
+        for value in (-1, True, 1.5):
+            with self.subTest(value=value):
+                module = types.ModuleType("transit_seek.timetable")
+                module.travel_seconds = lambda *args: value
+                with patch.dict(sys.modules, {"transit_seek.timetable": module}):
+                    with self.assertRaisesRegex(ValueError, "invalid travel option"):
+                        game().observation()
+
+    def test_scheduled_environment_clues_use_all_outgoing_options(self):
+        net = self.scheduled_network([
+            {"from": "A", "to": "C", "seconds": 5, "mode": "transit",
+             "walk_seconds": 20, "departures": [[100, 110]]},
+            {"from": "C", "to": "D", "seconds": 5, "mode": "walk",
+             "walk_seconds": 30, "departures": [[0, 10]]},
+            {"from": "D", "to": "E", "seconds": 5, "mode": "transit", "walk_seconds": 40},
+            {"from": "E", "to": "F", "seconds": 5, "mode": "walk", "departures": [[0, 10]]},
+            {"from": "F", "to": "A", "seconds": 5, "mode": "transit", "departures": []},
+        ])
+        self.assertEqual(net.outgoing_modes["A"], {"transit", "walk"})
+        self.assertEqual(net.outgoing_modes["C"], {"transit", "walk"})
+        self.assertEqual(net.outgoing_modes["D"], {"walk"})
+        self.assertEqual(net.outgoing_modes["E"], {"transit"})
+        self.assertEqual(net.outgoing_modes.get("F", set()), set())
+        g = Game(net, 1, starts=["A", "B"], target="E")
+        walk = {"type": "ask_environment", "feature": "walk"}
+        transit = {"type": "ask_environment", "feature": "transit"}
+        self.assertIn(walk, g.observation()["legal_actions"])
+        self.assertIn(transit, g.observation()["legal_actions"])
+        g.step(walk)
+        self.assertFalse(g.last_event["answer"])
+        self.assertEqual(g.candidates, {"E", "F"})
+        g = Game(net, 1, starts=["A", "B"], target="E")
+        g.step(transit)
+        self.assertTrue(g.last_event["answer"])
+        self.assertEqual(g.candidates, {"C", "E"})
+
+
 class GameTest(unittest.TestCase):
     def test_questions_are_truthful_and_candidates_match_evidence(self):
         examples = [

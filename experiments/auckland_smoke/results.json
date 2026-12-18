@@ -1,43 +1,276 @@
 {
-  "description": "Five public smoke-test seeds; these are baseline checks, not model evaluations.",
-  "graph_sha256": "e9e527127a9b241da37fcd968abf8d88bc39b960adc8774f8086498cbeb07e8e",
-  "info": {
-    "agent_errors": 0,
-    "capture_rate": 1.0,
-    "captures": 5,
-    "episodes": 5,
-    "hider_errors": 0,
-    "hider_survival_rate": 0.0,
-    "mean_actions": 25.6,
-    "mean_capture_actions": 25.6,
-    "mean_information_bits": 10.781359714,
-    "mean_questions": 10.8,
-    "valid_episodes": 5
+  "builtin_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "description": "Public deterministic harness checks, not model evaluations or robust performance estimates.",
+  "external_example_seeds": [
+    1
+  ],
+  "format": "transit-seek-smoke-summary-v2",
+  "game_start_seconds": 28800,
+  "graph": "datasets/auckland_isthmus_2026-12-18.json",
+  "graph_fingerprint_method": "SHA-256 of the complete graph as canonical JSON (sorted keys, compact separators, UTF-8).",
+  "graph_sha256": "74fdbb428b3442b5178173546cb2913d5006a33a5cdf8ff9b9ec88254392f558",
+  "method": "Commands are in README.md. Built-in hiders select a seeded target and play cards; the external hider uses the example policy. Card totals include any card played on a denied final turn. Transit waiting uses the earliest departure among connections tied for earliest arrival and excludes card penalties.",
+  "results": {
+    "external_examples": {
+      "card_plays": {
+        "congestion": 1,
+        "detour": 4,
+        "interference": 3,
+        "recon": 3,
+        "supply": 4,
+        "ward": 3
+      },
+      "episodes": [
+        {
+          "actions": 25,
+          "captured": false,
+          "elapsed_seconds": 9900,
+          "hider_cards_played": 18,
+          "information_bits": 2.596484371,
+          "questions": 18,
+          "reason": "time_budget",
+          "remaining_candidates": 291,
+          "seed": 1,
+          "travel_seconds": 3360
+        }
+      ],
+      "executed_moves": 7,
+      "hider": "external",
+      "policy": "external",
+      "replay": {
+        "episodes": 1,
+        "unverified_process_failures": 0,
+        "verified_episodes": 1
+      },
+      "seekers": [
+        "external",
+        "external"
+      ],
+      "summary": {
+        "agent_errors": 0,
+        "capture_rate": 0.0,
+        "captures": 0,
+        "episodes": 1,
+        "hider_errors": 0,
+        "hider_survival_rate": 1.0,
+        "mean_actions": 25.0,
+        "mean_capture_actions": null,
+        "mean_information_bits": 2.596484371,
+        "mean_questions": 18.0,
+        "valid_episodes": 1
+      },
+      "transit_moves": 3,
+      "transit_moves_with_wait": 3,
+      "transit_wait_seconds": 1954
+    },
+    "info": {
+      "card_plays": {
+        "congestion": 3,
+        "detour": 17,
+        "interference": 15,
+        "recon": 13,
+        "supply": 16,
+        "ward": 12
+      },
+      "episodes": [
+        {
+          "actions": 28,
+          "captured": false,
+          "elapsed_seconds": 10552,
+          "hider_cards_played": 13,
+          "information_bits": 10.781359714,
+          "questions": 10,
+          "reason": "time_budget",
+          "remaining_candidates": 1,
+          "seed": 1,
+          "travel_seconds": 7342
+        },
+        {
+          "actions": 29,
+          "captured": false,
+          "elapsed_seconds": 10640,
+          "hider_cards_played": 17,
+          "information_bits": 4.013175389,
+          "questions": 17,
+          "reason": "time_budget",
+          "remaining_candidates": 109,
+          "seed": 2,
+          "travel_seconds": 4400
+        },
+        {
+          "actions": 24,
+          "captured": false,
+          "elapsed_seconds": 10500,
+          "hider_cards_played": 13,
+          "information_bits": 7.974004791,
+          "questions": 10,
+          "reason": "time_budget",
+          "remaining_candidates": 7,
+          "seed": 3,
+          "travel_seconds": 6990
+        },
+        {
+          "actions": 25,
+          "captured": false,
+          "elapsed_seconds": 9900,
+          "hider_cards_played": 18,
+          "information_bits": 2.596484371,
+          "questions": 18,
+          "reason": "time_budget",
+          "remaining_candidates": 291,
+          "seed": 4,
+          "travel_seconds": 3360
+        },
+        {
+          "actions": 30,
+          "captured": false,
+          "elapsed_seconds": 10552,
+          "hider_cards_played": 15,
+          "information_bits": 5.781359714,
+          "questions": 15,
+          "reason": "time_budget",
+          "remaining_candidates": 32,
+          "seed": 5,
+          "travel_seconds": 5212
+        }
+      ],
+      "executed_moves": 66,
+      "hider": "builtin",
+      "policy": "info",
+      "replay": {
+        "episodes": 5,
+        "unverified_process_failures": 0,
+        "verified_episodes": 5
+      },
+      "seekers": [
+        "info",
+        "info"
+      ],
+      "summary": {
+        "agent_errors": 0,
+        "capture_rate": 0.0,
+        "captures": 0,
+        "episodes": 5,
+        "hider_errors": 0,
+        "hider_survival_rate": 1.0,
+        "mean_actions": 27.2,
+        "mean_capture_actions": null,
+        "mean_information_bits": 6.229276796,
+        "mean_questions": 14.0,
+        "valid_episodes": 5
+      },
+      "transit_moves": 39,
+      "transit_moves_with_wait": 38,
+      "transit_wait_seconds": 15385
+    },
+    "search": {
+      "card_plays": {
+        "interference": 5,
+        "supply": 5
+      },
+      "episodes": [
+        {
+          "actions": 44,
+          "captured": false,
+          "elapsed_seconds": 10777,
+          "hider_cards_played": 2,
+          "information_bits": 0.0,
+          "questions": 0,
+          "reason": "time_budget",
+          "remaining_candidates": 1723,
+          "seed": 1,
+          "travel_seconds": 10777
+        },
+        {
+          "actions": 44,
+          "captured": false,
+          "elapsed_seconds": 10777,
+          "hider_cards_played": 2,
+          "information_bits": 0.0,
+          "questions": 0,
+          "reason": "time_budget",
+          "remaining_candidates": 1723,
+          "seed": 2,
+          "travel_seconds": 10777
+        },
+        {
+          "actions": 44,
+          "captured": false,
+          "elapsed_seconds": 10777,
+          "hider_cards_played": 2,
+          "information_bits": 0.0,
+          "questions": 0,
+          "reason": "time_budget",
+          "remaining_candidates": 1723,
+          "seed": 3,
+          "travel_seconds": 10777
+        },
+        {
+          "actions": 44,
+          "captured": false,
+          "elapsed_seconds": 10777,
+          "hider_cards_played": 2,
+          "information_bits": 0.0,
+          "questions": 0,
+          "reason": "time_budget",
+          "remaining_candidates": 1723,
+          "seed": 4,
+          "travel_seconds": 10777
+        },
+        {
+          "actions": 44,
+          "captured": false,
+          "elapsed_seconds": 10777,
+          "hider_cards_played": 2,
+          "information_bits": 0.0,
+          "questions": 0,
+          "reason": "time_budget",
+          "remaining_candidates": 1723,
+          "seed": 5,
+          "travel_seconds": 10777
+        }
+      ],
+      "executed_moves": 220,
+      "hider": "builtin",
+      "policy": "search",
+      "replay": {
+        "episodes": 5,
+        "unverified_process_failures": 0,
+        "verified_episodes": 5
+      },
+      "seekers": [
+        "search",
+        "search"
+      ],
+      "summary": {
+        "agent_errors": 0,
+        "capture_rate": 0.0,
+        "captures": 0,
+        "episodes": 5,
+        "hider_errors": 0,
+        "hider_survival_rate": 1.0,
+        "mean_actions": 44.0,
+        "mean_capture_actions": null,
+        "mean_information_bits": 0.0,
+        "mean_questions": 0.0,
+        "valid_episodes": 5
+      },
+      "transit_moves": 50,
+      "transit_moves_with_wait": 50,
+      "transit_wait_seconds": 40950
+    }
   },
   "rules": {
     "max_actions": 100,
     "question_cost_seconds": 300,
     "time_budget_seconds": 10800
   },
-  "search": {
-    "agent_errors": 0,
-    "capture_rate": 0.0,
-    "captures": 0,
-    "episodes": 5,
-    "hider_errors": 0,
-    "hider_survival_rate": 1.0,
-    "mean_actions": 100.0,
-    "mean_capture_actions": null,
-    "mean_information_bits": 0.0,
-    "mean_questions": 0.0,
-    "valid_episodes": 5
-  },
-  "seeded_hider": true,
-  "seeds": [
-    1,
-    2,
-    3,
-    4,
-    5
-  ]
+  "service_date": "2026-12-18",
+  "timezone": "Pacific/Auckland"
 }

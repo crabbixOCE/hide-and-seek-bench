@@ -16,7 +16,7 @@ from .runner import run_benchmark, verify_replay
 def _parser():
     parser = argparse.ArgumentParser(prog="transit-seek", description="Clean-room transit search benchmark prototype")
     commands = parser.add_subparsers(dest="command", required=True)
-    importer = commands.add_parser("import-gtfs", help="derive a static graph from a GTFS ZIP or directory")
+    importer = commands.add_parser("import-gtfs", help="derive a scheduled graph from a GTFS ZIP or directory")
     importer.add_argument("feed", type=Path)
     importer.add_argument("--date", required=True, type=date.fromisoformat, help="service date, YYYY-MM-DD")
     importer.add_argument("--region", type=Path, help="optional GeoJSON Polygon")

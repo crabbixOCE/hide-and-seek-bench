@@ -11,7 +11,7 @@ python3 -m transit_seek import-gtfs /path/to/at-gtfs.zip --date 2026-12-18 \
   --output datasets/auckland_isthmus_2026-12-18.json
 ```
 
-The public URL changes as the agency updates its feed, so another download may not reproduce the committed checksum. Directory inputs are also supported. Service selection uses `calendar.txt` and `calendar_dates.txt` for the chosen date and the preceding and following service dates. The graph includes the previous day's after-midnight trips and the next day's trips where they fall within its coverage. GTFS times greater than 24:00 remain on their original service day. The [GTFS Schedule reference](https://gtfs.org/documentation/schedule/reference/) defines these service-day and calendar conventions.
+The public URL changes as the agency updates its feed, so another download may not reproduce the committed checksum. Directory inputs are also supported. Service selection uses `calendar.txt` and `calendar_dates.txt` for the chosen date and the preceding and following service dates. The playable stop cohort is restricted to stops served by a trip on the selected service date and then to the largest strongly connected component. Connections between retained stops can include the previous day's after-midnight trips and the next day's trips where they fall within the coverage; stops served only on an adjacent service date and their connections are omitted. GTFS times greater than 24:00 remain on their original service day. The [GTFS Schedule reference](https://gtfs.org/documentation/schedule/reference/) defines these service-day and calendar conventions.
 
 ## Public graph fields
 
