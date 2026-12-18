@@ -1,0 +1,1063 @@
+{
+  "seed": 20261218,
+  "target": "s_9d55cf3a4bb8922d",
+  "captured": false,
+  "reason": "time_budget",
+  "actions": 60,
+  "questions": 8,
+  "elapsed_seconds": 10800,
+  "travel_seconds": 8710,
+  "information_bits": 5.457546974,
+  "remaining_candidates": 40,
+  "hider_resources_earned": 8,
+  "hider_cards_played": 8,
+  "events": [
+    {
+      "type": "ask_environment",
+      "seeker": 0,
+      "action": {
+        "type": "ask_environment",
+        "feature": "interchange"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "supply"
+      },
+      "seconds": 150,
+      "answer": true,
+      "candidates_before": 1760,
+      "candidates_after": 946,
+      "information_bits": 0.89566334,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "ask_relative",
+      "seeker": 1,
+      "action": {
+        "type": "ask_relative"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "interference",
+        "seeker": 0
+      },
+      "seconds": 300,
+      "answer": "seeker_0",
+      "candidates_before": 946,
+      "candidates_after": 766,
+      "information_bits": 0.304495791,
+      "hider_resources_earned": 1,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_7936745cea5fdf35"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "detour",
+        "seeker": 1
+      },
+      "seconds": 113,
+      "from": "s_ced2bf6bead3ff37",
+      "to": "s_7936745cea5fdf35",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "clear_curse",
+      "seeker": 1,
+      "action": {
+        "type": "clear_curse",
+        "curse": "detour"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 90,
+      "cleared": "detour"
+    },
+    {
+      "type": "ask_thermometer",
+      "seeker": 0,
+      "action": {
+        "type": "ask_thermometer"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 330,
+      "modifiers": [
+        {
+          "type": "interference",
+          "seconds": 180
+        }
+      ],
+      "answer": "colder",
+      "candidates_before": 765,
+      "candidates_after": 547,
+      "information_bits": 0.483918915,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_6ded5c6d0c948350"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "recon"
+      },
+      "seconds": 937,
+      "from": "s_8da70e8a2b9feddb",
+      "to": "s_6ded5c6d0c948350",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "ask_environment",
+      "seeker": 0,
+      "action": {
+        "type": "ask_environment",
+        "feature": "amenity",
+        "amenity": "part of a station"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 150,
+      "answer": false,
+      "candidates_before": 547,
+      "candidates_after": 480,
+      "information_bits": 0.188506427,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_059b7f74fb50ff93"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 129,
+      "from": "s_6ded5c6d0c948350",
+      "to": "s_059b7f74fb50ff93",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_00475ba94a0a1441"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 321,
+      "from": "s_7936745cea5fdf35",
+      "to": "s_00475ba94a0a1441",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_a10e9242845057f6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 130,
+      "from": "s_059b7f74fb50ff93",
+      "to": "s_a10e9242845057f6",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2b2b2153382821fe"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 230,
+      "from": "s_00475ba94a0a1441",
+      "to": "s_2b2b2153382821fe",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7e425ba21daf097"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 1020,
+      "from": "s_a10e9242845057f6",
+      "to": "s_d7e425ba21daf097",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "ask_direction",
+      "seeker": 0,
+      "action": {
+        "type": "ask_direction"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 600,
+      "answer": "south-west",
+      "candidates_before": 480,
+      "candidates_after": 312,
+      "information_bits": 0.621488377,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_c8d3ca2b0f4b8ba0"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "detour",
+        "seeker": 0
+      },
+      "seconds": 33,
+      "from": "s_d7e425ba21daf097",
+      "to": "s_c8d3ca2b0f4b8ba0",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_069a7edc52659726"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 567,
+      "modifiers": [
+        {
+          "type": "detour",
+          "seconds": 180
+        }
+      ],
+      "from": "s_2b2b2153382821fe",
+      "to": "s_069a7edc52659726",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7c951846a77ebbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 356,
+      "from": "s_c8d3ca2b0f4b8ba0",
+      "to": "s_d7c951846a77ebbd",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d60ccd347193c52f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 96,
+      "from": "s_069a7edc52659726",
+      "to": "s_d60ccd347193c52f",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_59ce2fda04276866"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_d7c951846a77ebbd",
+      "to": "s_59ce2fda04276866",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "ask_thermometer",
+      "seeker": 0,
+      "action": {
+        "type": "ask_thermometer"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 150,
+      "answer": "colder",
+      "candidates_before": 312,
+      "candidates_after": 226,
+      "information_bits": 0.465223256,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "supply"
+      },
+      "seconds": 136,
+      "from": "s_59ce2fda04276866",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_3b0ee6cbc28af24a"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "congestion"
+      },
+      "seconds": 99,
+      "from": "s_d60ccd347193c52f",
+      "to": "s_3b0ee6cbc28af24a",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "ask_thermometer",
+      "seeker": 1,
+      "action": {
+        "type": "ask_thermometer"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 150,
+      "answer": "colder",
+      "candidates_before": 226,
+      "candidates_after": 45,
+      "information_bits": 2.328325866,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d60ccd347193c52f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 189,
+      "modifiers": [
+        {
+          "type": "congestion",
+          "seconds": 90
+        }
+      ],
+      "from": "s_3b0ee6cbc28af24a",
+      "to": "s_d60ccd347193c52f",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "ask_environment",
+      "seeker": 1,
+      "action": {
+        "type": "ask_environment",
+        "feature": "transit"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 150,
+      "answer": true,
+      "candidates_before": 45,
+      "candidates_after": 40,
+      "information_bits": 0.169925001,
+      "hider_resources_earned": 1
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_22dc1065491f3504"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "interference",
+        "seeker": 0
+      },
+      "seconds": 176,
+      "modifiers": [
+        {
+          "type": "congestion",
+          "seconds": 90
+        }
+      ],
+      "from": "s_d60ccd347193c52f",
+      "to": "s_22dc1065491f3504",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7c951846a77ebbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 136,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_d7c951846a77ebbd",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e67fac5438f1ed50"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 131,
+      "from": "s_22dc1065491f3504",
+      "to": "s_e67fac5438f1ed50",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_59ce2fda04276866"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_d7c951846a77ebbd",
+      "to": "s_59ce2fda04276866",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_7dd7189844d7f3ff"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 44,
+      "from": "s_e67fac5438f1ed50",
+      "to": "s_7dd7189844d7f3ff",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7c951846a77ebbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_59ce2fda04276866",
+      "to": "s_d7c951846a77ebbd",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2c5dad71d3ccd287"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 308,
+      "from": "s_7dd7189844d7f3ff",
+      "to": "s_2c5dad71d3ccd287",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 136,
+      "from": "s_d7c951846a77ebbd",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_9ed531ca7ac0c7f6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 214,
+      "from": "s_2c5dad71d3ccd287",
+      "to": "s_9ed531ca7ac0c7f6",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_2594d029505ccaca"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_2594d029505ccaca",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_14915585cbcb442c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 303,
+      "from": "s_9ed531ca7ac0c7f6",
+      "to": "s_14915585cbcb442c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2594d029505ccaca",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_deabd599debf178c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 294,
+      "from": "s_14915585cbcb442c",
+      "to": "s_deabd599debf178c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_2594d029505ccaca"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_2594d029505ccaca",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d2c7e73894ec0c6d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_deabd599debf178c",
+      "to": "s_d2c7e73894ec0c6d",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2594d029505ccaca",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a6d5478ef9b7d313"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 109,
+      "from": "s_d2c7e73894ec0c6d",
+      "to": "s_a6d5478ef9b7d313",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_2594d029505ccaca"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_2594d029505ccaca",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b6ea4217925c8aac"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 200,
+      "from": "s_a6d5478ef9b7d313",
+      "to": "s_b6ea4217925c8aac",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2594d029505ccaca",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_ee42ecaf1799749d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 115,
+      "from": "s_b6ea4217925c8aac",
+      "to": "s_ee42ecaf1799749d",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_2594d029505ccaca"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_2594d029505ccaca",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_6a0f2c634d9c6b19"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 294,
+      "from": "s_ee42ecaf1799749d",
+      "to": "s_6a0f2c634d9c6b19",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2594d029505ccaca",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_3ad2683e1b2d5455"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 326,
+      "from": "s_6a0f2c634d9c6b19",
+      "to": "s_3ad2683e1b2d5455",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_2594d029505ccaca"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_2594d029505ccaca",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_10c3df941367ded4"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 313,
+      "from": "s_3ad2683e1b2d5455",
+      "to": "s_10c3df941367ded4",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_48aa5e72a4db4584"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2594d029505ccaca",
+      "to": "s_48aa5e72a4db4584",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_efa7bc72535f028c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 305,
+      "from": "s_10c3df941367ded4",
+      "to": "s_efa7bc72535f028c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7c951846a77ebbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 136,
+      "from": "s_48aa5e72a4db4584",
+      "to": "s_d7c951846a77ebbd",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_5df1555fb3ab0df7"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 13,
+      "from": "s_efa7bc72535f028c",
+      "to": "s_5df1555fb3ab0df7",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_59ce2fda04276866"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_d7c951846a77ebbd",
+      "to": "s_59ce2fda04276866",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_efa7bc72535f028c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 13,
+      "from": "s_5df1555fb3ab0df7",
+      "to": "s_efa7bc72535f028c",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 1,
+      "action": {
+        "type": "move",
+        "seeker": 1,
+        "to": "s_d7c951846a77ebbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_59ce2fda04276866",
+      "to": "s_d7c951846a77ebbd",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_5df1555fb3ab0df7"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 13,
+      "from": "s_efa7bc72535f028c",
+      "to": "s_5df1555fb3ab0df7",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "pass",
+      "seeker": 1,
+      "action": {
+        "type": "pass"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 20
+    }
+  ]
+}

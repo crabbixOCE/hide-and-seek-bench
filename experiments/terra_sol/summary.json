@@ -1,0 +1,61 @@
+{
+  "graph": "datasets/auckland_isthmus_2026-12-18.json",
+  "graph_sha256": "74fdbb428b3442b5178173546cb2913d5006a33a5cdf8ff9b9ec88254392f558",
+  "rules": {
+    "time_budget_seconds": 10800,
+    "question_cost_seconds": 300,
+    "max_actions": 100
+  },
+  "seed": 20261218,
+  "codex_calls": 164,
+  "games": [
+    {
+      "game": 1,
+      "seeker": "gpt-6.1-terra",
+      "hider": "gpt-6.2-sol",
+      "hide_call": 2,
+      "result": {
+        "seed": 20261218,
+        "target": "s_9d55cf3a4bb8922d",
+        "captured": false,
+        "reason": "time_budget",
+        "actions": 74,
+        "questions": 13,
+        "elapsed_seconds": 10798,
+        "travel_seconds": 7138,
+        "information_bits": 6.389042291,
+        "remaining_candidates": 21,
+        "hider_resources_earned": 13,
+        "hider_cards_played": 14,
+        "terminal_action": {
+          "type": "move",
+          "seeker": 0,
+          "to": "s_62d9212e217423eb"
+        }
+      },
+      "replay_verified": true
+    },
+    {
+      "game": 2,
+      "seeker": "gpt-6.2-sol",
+      "hider": "gpt-6.1-terra",
+      "hide_call": 1,
+      "result": {
+        "seed": 20261218,
+        "target": "s_9d55cf3a4bb8922d",
+        "captured": false,
+        "reason": "time_budget",
+        "actions": 60,
+        "questions": 8,
+        "elapsed_seconds": 10800,
+        "travel_seconds": 8710,
+        "information_bits": 5.457546974,
+        "remaining_candidates": 40,
+        "hider_resources_earned": 8,
+        "hider_cards_played": 8
+      },
+      "replay_verified": true
+    }
+  ],
+  "incident": "Call 75 was discarded after a recovered transport warning was misclassified; game 1 was resumed from its 31 recorded actions."
+}
