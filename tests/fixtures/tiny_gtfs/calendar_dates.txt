@@ -1,0 +1,3 @@
+service_id,date,exception_type
+ADDED,20261218,1
+REMOVED,20261218,2

@@ -1,0 +1,43 @@
+{
+  "description": "Five public smoke-test seeds; these are baseline checks, not model evaluations.",
+  "graph_sha256": "e9e527127a9b241da37fcd968abf8d88bc39b960adc8774f8086498cbeb07e8e",
+  "info": {
+    "agent_errors": 0,
+    "capture_rate": 1.0,
+    "captures": 5,
+    "episodes": 5,
+    "hider_errors": 0,
+    "hider_survival_rate": 0.0,
+    "mean_actions": 25.6,
+    "mean_capture_actions": 25.6,
+    "mean_information_bits": 10.781359714,
+    "mean_questions": 10.8,
+    "valid_episodes": 5
+  },
+  "rules": {
+    "max_actions": 100,
+    "question_cost_seconds": 300,
+    "time_budget_seconds": 10800
+  },
+  "search": {
+    "agent_errors": 0,
+    "capture_rate": 0.0,
+    "captures": 0,
+    "episodes": 5,
+    "hider_errors": 0,
+    "hider_survival_rate": 1.0,
+    "mean_actions": 100.0,
+    "mean_capture_actions": null,
+    "mean_information_bits": 0.0,
+    "mean_questions": 0.0,
+    "valid_episodes": 5
+  },
+  "seeded_hider": true,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}
