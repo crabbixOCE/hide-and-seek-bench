@@ -33,8 +33,10 @@ def _parser():
     run.add_argument("--max-actions", type=int, default=100)
     run.add_argument("--timeout", type=float, default=5, help="external agent response timeout in seconds")
     run.add_argument("--output", type=Path, help="write full evaluator-only episode traces")
-    run.add_argument("--agent", help="external seeker command, quoted as one argument")
-    run.add_argument("--hider", help="external hider command, quoted as one argument")
+    run.add_argument("--agent", help="command for both seekers (started as two independent processes)")
+    run.add_argument("--seeker-0", "--agent-0", dest="seeker_0", help="command for seeker 0")
+    run.add_argument("--seeker-1", "--agent-1", dest="seeker_1", help="command for seeker 1")
+    run.add_argument("--hider", help="persistent external hider command, quoted as one argument")
     replay = commands.add_parser("replay", help="verify a saved evaluator-only trace")
     replay.add_argument("--graph", required=True, type=Path)
     replay.add_argument("--results", required=True, type=Path)
@@ -57,21 +59,26 @@ def main(argv=None):
             report = json.loads(args.results.read_text(encoding="utf-8"))
             print(json.dumps(verify_replay(graph, report), indent=2, sort_keys=True))
         else:
+            if args.agent is not None and (args.seeker_0 is not None or args.seeker_1 is not None):
+                parser.error("--agent cannot be combined with --seeker-0 or --seeker-1")
             agent_argv = shlex.split(args.agent) if args.agent is not None else None
+            seeker_argvs = ([shlex.split(command) if command is not None else None
+                             for command in (args.seeker_0, args.seeker_1)]
+                            if args.seeker_0 is not None or args.seeker_1 is not None else None)
             hider_argv = shlex.split(args.hider) if args.hider is not None else None
-            if agent_argv == [] or hider_argv == []:
+            if agent_argv == [] or hider_argv == [] or (seeker_argvs is not None and [] in seeker_argvs):
                 parser.error("agent commands must not be empty")
             if not math.isfinite(args.timeout) or args.timeout <= 0:
                 parser.error("--timeout must be positive")
             seeds = [int(seed.strip()) for seed in args.seeds.split(",")]
             graph = Network(json.loads(args.graph.read_text(encoding="utf-8")))
             rules = Rules(args.time_budget, args.question_cost, args.max_actions)
-            result = run_benchmark(graph, seeds, rules, policy=args.policy, agent_argv=agent_argv,
+            result = run_benchmark(graph, seeds, rules, policy=args.policy, agent_argv=agent_argv, seeker_argvs=seeker_argvs,
                                    hider_argv=hider_argv, agent_timeout=args.timeout)
             if args.output:
                 args.output.parent.mkdir(parents=True, exist_ok=True)
                 args.output.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-            print(json.dumps({"graph_sha256": result["graph_sha256"], "policy": result["policy"], "hider": result["hider"], "rules": result["rules"],
+            print(json.dumps({"graph_sha256": result["graph_sha256"], "policy": result["policy"], "seekers": result["seekers"], "hider": result["hider"], "rules": result["rules"],
                               "summary": result["summary"]}, indent=2, sort_keys=True))
             if result["summary"]["agent_errors"] or result["summary"]["hider_errors"]:
                 return 1
