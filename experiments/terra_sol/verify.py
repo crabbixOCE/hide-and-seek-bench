@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from transit_seek.game import Game, Network, Rules
-from .duel import (GRAPH, HERE, HIDER_PLAN_TURNS, MODELS, SEED, hide_options,
+from .duel import hide_offer
+from .legacy_duel import (GRAPH, HERE, HIDER_PLAN_TURNS, MODELS, SEED, hide_options,
                    public_summary, replay, resolve_hider, route_action)
 
 
@@ -46,8 +47,16 @@ def verify(game_no, network):
     check_call(hide_call, game_no, hider_model, "hide", 0)
     hide_obs = observation(hide_call)
     assert hide_obs["positions"] == g.positions and hide_obs["legal_hiding_stop_count"] == len(g.candidates)
-    assert hide_obs["offered_stops"] == hide_options(network, g.positions, g.candidates)
-    assert hide_call["response"]["stop"] == hide_decision["stop"] == result["target"]
+    if "stop_index" in hide_call["response"]:
+        expected, offered = hide_offer(network, g.positions, g.candidates, g.rules)
+        assert hide_obs == expected
+        index = hide_call["response"]["stop_index"]
+        assert type(index) is int and 0 <= index < len(offered)
+        assert hide_decision["stop_index"] == index
+        assert offered[index]["stop"] == hide_decision["stop"] == result["target"]
+    else:
+        assert hide_obs["offered_stops"] == hide_options(network, g.positions, g.candidates)
+        assert hide_call["response"]["stop"] == hide_decision["stop"] == result["target"]
     assert result["seed"] == SEED
     g = Game(network, SEED, Rules(), target=result["target"])
     used = {hide_decision["call_id"]}

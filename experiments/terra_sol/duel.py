@@ -35,8 +35,8 @@ MAX_ROUTE_MOVES = 4
 RULES_TEXT = """You are playing the Auckland transit-seek v2 game. The two seekers
 alternate turns and share a clock, candidates, and observations. The target is a
 stationary stop. Moving onto it captures it; other visited stops are eliminated.
-Seekers win by capture within 10,800 seconds and 100 actions; otherwise the
-hider wins. Each event has the selected actions and public result. Questions
+Seekers win by capture within the time_budget_seconds and max_actions in the
+observation; otherwise the hider wins. Each event has the selected actions and public result. Questions
 have truthful answers, shown as counts of remaining candidates for each answer;
 seconds include current penalties. The clock is simulation time. Timetable route
 estimates assume uninterrupted travel at the current clock, ignore future turns
@@ -169,19 +169,50 @@ def public_summary(network, observation, events):
 
 
 def hide_options(network, positions, candidates):
+    """Return every legal hide, ordered by the closer start's arrival time."""
     d0, _ = routes(network, positions[0], 0)
     d1, _ = routes(network, positions[1], 0)
     ordered = sorted(candidates, key=lambda sid: (min(d0.get(sid, math.inf), d1.get(sid, math.inf)), sid))
-    count = min(64, len(ordered))
-    indices = [i * (len(ordered) - 1) // max(1, count - 1) for i in range(count)]
     result = []
-    for i in indices:
-        sid = ordered[i]
+    for sid in ordered:
         node = network.nodes[sid]
         result.append({"stop": sid, "x_m": node["x_m"], "y_m": node["y_m"],
                        "area": node.get("area"), "routes": node.get("routes", []),
                        "seconds_from_0": d0.get(sid), "seconds_from_1": d1.get(sid)})
     return result
+
+
+def hide_offer(network, positions, candidates, rules):
+    """Encode the entire offer as indexed rows, without an enormous schema enum."""
+    stops = hide_options(network, positions, candidates)
+    areas = sorted({s["area"] for s in stops if s["area"] is not None})
+    area_index = {area: index for index, area in enumerate(areas)}
+    rows = [[index, s["stop"], s["x_m"], s["y_m"], area_index.get(s["area"]),
+             s["routes"], s["seconds_from_0"], s["seconds_from_1"]]
+            for index, s in enumerate(stops)]
+    context = {"positions": positions, "time_budget_seconds": rules.time_budget_seconds,
+               "max_actions": rules.max_actions, "question_cost_seconds": rules.question_cost_seconds,
+               "legal_hiding_stop_count": len(candidates),
+               "offered_stops": {"columns": ["index", "stop", "x_m", "y_m", "area_index",
+                                              "routes", "seconds_from_0", "seconds_from_1"],
+                                 "area_legend": areas, "rows": rows},
+               "ordering": "all legal non-starting stops, ordered by earliest arrival from the closer starting seeker"}
+    return context, stops
+
+
+def hide_query(calls, game_no, model, network, positions, candidates, rules):
+    context, stops = hide_offer(network, positions, candidates, rules)
+    hide_schema = schema({"stop_index": {"type": "integer"}, "reason": {"type": "string"}})
+    request = """You are the hider. Every legal non-starting stop is offered in the
+indexed table; choose exactly one row by returning its integer index. The columns
+and area legend explain each row. Rows are ordered by the closer seeker's earliest
+arrival; null means unreachable on that starting timetable. Seconds are estimates
+without future questions or effects. The choice is yours. Give a brief reason."""
+    call_id, response = calls.query(game_no, model, "hide", 0, prompt_with(context, request), hide_schema)
+    index = response.get("stop_index")
+    if type(index) is not int or not 0 <= index < len(stops):
+        raise ValueError("invalid hiding-stop index")
+    return call_id, stops[index]["stop"], index
 
 
 def schema(properties):
@@ -342,25 +373,14 @@ def write_json(path, value):
 def play(game_no, network, seeker_model, hider_model, calls):
     game = Game(network, SEED, Rules())
     positions = list(game.positions)
-    stops = hide_options(network, positions, game.candidates)
-    hide_context = {"positions": positions, "legal_hiding_stop_count": len(game.candidates),
-                    "offered_stops": stops,
-                    "sampling": "64 equally spaced ranks by earliest arrival from the closer starting seeker; both games use the same options"}
-    hide_schema = schema({"stop": enum([x["stop"] for x in stops]), "reason": {"type": "string"}})
-    request = """You are the hider. Choose one offered legal hiding stop. Both games
-receive the same representative options, spread across distance ranks. Seconds
-are earliest arrival from the two seeker starts on the public timetable, without
-future questions or effects. The choice is yours. Give a brief reason."""
-    hide_id, hide = calls.query(game_no, hider_model, "hide", 0, prompt_with(hide_context, request), hide_schema)
-    if hide.get("stop") not in {s["stop"] for s in stops}:
-        raise ValueError("invalid hiding stop")
-    game = Game(network, SEED, Rules(), starts=positions, target=hide["stop"])
+    hide_id, stop, stop_index = hide_query(calls, game_no, hider_model, network, positions, game.candidates, game.rules)
+    game = Game(network, SEED, Rules(), starts=positions, target=stop)
     hider_plan = None
     hider_left = 0
     plans = [None, None]
     evidence_path = HERE / f"game-{game_no}.decisions.jsonl"
     with evidence_path.open("a", encoding="utf-8") as out:
-        out.write(canonical({"phase": "hide", "call_id": hide_id, "stop": hide["stop"]}) + "\n")
+        out.write(canonical({"phase": "hide", "call_id": hide_id, "stop": stop, "stop_index": stop_index}) + "\n")
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         while not game.done:
             obs = game.observation()

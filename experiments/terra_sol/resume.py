@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from transit_seek.game import Game, Network, Rules
-from .duel import (Calls, GRAPH, HERE, HIDER_PLAN_TURNS, MAX_CALLS, MODELS, SEED, canonical,
+from .legacy_duel import (Calls, GRAPH, HERE, HIDER_PLAN_TURNS, MAX_CALLS, MODELS, SEED, canonical,
                    hider_query, public_summary, replay, resolve_hider,
                    route_action, seeker_query, write_json)
 

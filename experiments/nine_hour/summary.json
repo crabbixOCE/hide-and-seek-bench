@@ -1,0 +1,205 @@
+{
+  "graph": "datasets/auckland_isthmus_2026-12-18.json",
+  "graph_sha256": "74fdbb428b3442b5178173546cb2913d5006a33a5cdf8ff9b9ec88254392f558",
+  "rules": {
+    "time_budget_seconds": 32400,
+    "question_cost_seconds": 300,
+    "max_actions": 300
+  },
+  "seed": 20261218,
+  "starts": [
+    "s_ced2bf6bead3ff37",
+    "s_8da70e8a2b9feddb"
+  ],
+  "game_call_budget": 1128,
+  "issued_attempts": 391,
+  "tokens": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 805376,
+    "input_tokens": 6661443,
+    "output_tokens": 24682,
+    "reasoning_output_tokens": 771
+  },
+  "transport_failures": 0,
+  "failures": [],
+  "games": [
+    {
+      "game": 1,
+      "seeker": "gpt-6.1-terra",
+      "hider": "gpt-6.2-sol",
+      "result": {
+        "seed": 20261218,
+        "target": "s_9d55cf3a4bb8922d",
+        "captured": true,
+        "reason": "capture",
+        "actions": 145,
+        "questions": 18,
+        "elapsed_seconds": 31473,
+        "travel_seconds": 25233,
+        "information_bits": 10.770644231,
+        "remaining_candidates": 1,
+        "hider_resources_earned": 18,
+        "hider_cards_played": 15
+      },
+      "hide_call": 1,
+      "completed_model_calls": 140,
+      "call_roles": {
+        "hide": 1,
+        "hider_policy": 37,
+        "seeker": 102
+      },
+      "tokens": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 366080,
+        "input_tokens": 2411354,
+        "output_tokens": 8517,
+        "reasoning_output_tokens": 92
+      },
+      "closest_approach": {
+        "meters": 0.0,
+        "stop": "s_9d55cf3a4bb8922d",
+        "seeker": 0,
+        "attempt": 145,
+        "elapsed_seconds": 31473
+      },
+      "first_state_at_or_after_three_hours": {
+        "elapsed_seconds": 11058,
+        "actions": 62,
+        "remaining_candidates": 24,
+        "captured": false
+      },
+      "action_types": {
+        "ask_environment": 3,
+        "ask_relative": 1,
+        "clear_curse": 9,
+        "ask_direction": 3,
+        "ask_match": 5,
+        "move": 115,
+        "ask_thermometer": 4,
+        "ask_radius": 2,
+        "pass": 3
+      },
+      "replay_verified": true
+    },
+    {
+      "game": 2,
+      "seeker": "gpt-6.2-sol",
+      "hider": "gpt-6.1-terra",
+      "result": {
+        "seed": 20261218,
+        "target": "s_9d55cf3a4bb8922d",
+        "captured": false,
+        "reason": "time_budget",
+        "actions": 109,
+        "questions": 15,
+        "elapsed_seconds": 32302,
+        "travel_seconds": 27382,
+        "information_bits": 10.707359132,
+        "remaining_candidates": 1,
+        "hider_resources_earned": 15,
+        "hider_cards_played": 16,
+        "terminal_action": {
+          "type": "move",
+          "seeker": 1,
+          "to": "s_1a116a4314fd8da3"
+        }
+      },
+      "hide_call": 3,
+      "completed_model_calls": 102,
+      "call_roles": {
+        "hide": 1,
+        "seeker": 73,
+        "hider_policy": 28
+      },
+      "tokens": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 215296,
+        "input_tokens": 1870980,
+        "output_tokens": 6802,
+        "reasoning_output_tokens": 569
+      },
+      "closest_approach": {
+        "meters": 2152.0,
+        "stop": "s_26658d893420a4fd",
+        "seeker": 0,
+        "attempt": 109,
+        "elapsed_seconds": 32302
+      },
+      "first_state_at_or_after_three_hours": {
+        "elapsed_seconds": 10853,
+        "actions": 47,
+        "remaining_candidates": 40,
+        "captured": false
+      },
+      "action_types": {
+        "ask_environment": 3,
+        "ask_relative": 1,
+        "ask_direction": 2,
+        "clear_curse": 2,
+        "move": 92,
+        "ask_thermometer": 3,
+        "ask_match": 5,
+        "ask_radius": 1
+      },
+      "replay_verified": true
+    },
+    {
+      "game": 3,
+      "seeker": "gpt-6.3-astra",
+      "hider": "gpt-6.2-sol",
+      "result": {
+        "seed": 20261218,
+        "target": "s_9d55cf3a4bb8922d",
+        "captured": true,
+        "reason": "capture",
+        "actions": 153,
+        "questions": 13,
+        "elapsed_seconds": 31510,
+        "travel_seconds": 26620,
+        "information_bits": 10.781359714,
+        "remaining_candidates": 1,
+        "hider_resources_earned": 13,
+        "hider_cards_played": 14
+      },
+      "hide_call": 2,
+      "completed_model_calls": 149,
+      "call_roles": {
+        "hide": 1,
+        "hider_policy": 39,
+        "seeker": 109
+      },
+      "tokens": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 224000,
+        "input_tokens": 2379109,
+        "output_tokens": 9363,
+        "reasoning_output_tokens": 110
+      },
+      "closest_approach": {
+        "meters": 0.0,
+        "stop": "s_9d55cf3a4bb8922d",
+        "seeker": 0,
+        "attempt": 153,
+        "elapsed_seconds": 31510
+      },
+      "first_state_at_or_after_three_hours": {
+        "elapsed_seconds": 11598,
+        "actions": 73,
+        "remaining_candidates": 3,
+        "captured": false
+      },
+      "action_types": {
+        "ask_environment": 3,
+        "ask_relative": 1,
+        "clear_curse": 6,
+        "wait": 5,
+        "ask_direction": 3,
+        "move": 129,
+        "ask_thermometer": 2,
+        "ask_match": 2,
+        "ask_radius": 2
+      },
+      "replay_verified": true
+    }
+  ]
+}
