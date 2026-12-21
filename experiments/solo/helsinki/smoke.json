@@ -1,0 +1,472 @@
+{
+  "format": "solo-series-v3",
+  "graph": "e2d10fad12e32416505faff840c02bcd9f5391ba8bd7c7f772c5e844813c75c9",
+  "episodes": [
+    {
+      "seed": 1,
+      "target": "s_28642b16a90f7999",
+      "captured": true,
+      "reason": "capture",
+      "actions": 19,
+      "questions": 11,
+      "elapsed_seconds": 6240,
+      "travel_seconds": 2100,
+      "information_bits": 8.686500527,
+      "remaining_candidates": 1,
+      "hider_resources_earned": 21,
+      "hider_cards_played": 19,
+      "events": [
+        {
+          "type": "ask_environment",
+          "seeker": 0,
+          "action": {
+            "type": "ask_environment",
+            "feature": "amenity",
+            "amenity": "wheelchair boarding accessible"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "supply"
+          },
+          "seconds": 150,
+          "answer": true,
+          "candidates_before": 412,
+          "candidates_after": 157,
+          "information_bits": 1.391879778,
+          "hider_resources_earned": 1,
+          "reserve_seconds": 180
+        },
+        {
+          "type": "ask_direction",
+          "seeker": 0,
+          "action": {
+            "type": "ask_direction"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "interference",
+            "seeker": 0
+          },
+          "seconds": 600,
+          "answer": "north-east",
+          "candidates_before": 157,
+          "candidates_after": 54,
+          "information_bits": 1.539733247,
+          "hider_resources_earned": 3,
+          "hider_effect": "armed",
+          "reserve_seconds": 540
+        },
+        {
+          "type": "ask_radius",
+          "seeker": 0,
+          "action": {
+            "type": "ask_radius",
+            "radius_m": 2000
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "detour",
+            "seeker": 0
+          },
+          "seconds": 480,
+          "modifiers": [
+            {
+              "type": "interference",
+              "seconds": 180
+            }
+          ],
+          "answer": true,
+          "candidates_before": 54,
+          "candidates_after": 31,
+          "information_bits": 0.800691192,
+          "hider_resources_earned": 2,
+          "hider_effect": "armed",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "ask_match",
+          "seeker": 0,
+          "action": {
+            "type": "ask_match",
+            "attribute": "area"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "congestion"
+          },
+          "seconds": 300,
+          "answer": false,
+          "candidates_before": 31,
+          "candidates_after": 20,
+          "information_bits": 0.632268215,
+          "hider_resources_earned": 2,
+          "hider_effect": "armed",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_1b88c71aaa0c7d57"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "ward",
+            "seeker": 0
+          },
+          "seconds": 310,
+          "modifiers": [
+            {
+              "type": "detour",
+              "seconds": 180
+            },
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_6144419e94edc40d",
+          "to": "s_1b88c71aaa0c7d57",
+          "mode": "walk",
+          "captured": false,
+          "hider_effect": "fizzled"
+        },
+        {
+          "type": "ask_radius",
+          "seeker": 0,
+          "action": {
+            "type": "ask_radius",
+            "radius_m": 1000
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "detour",
+            "seeker": 0
+          },
+          "seconds": 300,
+          "answer": false,
+          "candidates_before": 20,
+          "candidates_after": 15,
+          "information_bits": 0.415037499,
+          "hider_resources_earned": 2,
+          "hider_effect": "armed",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "ask_direction",
+          "seeker": 0,
+          "action": {
+            "type": "ask_direction"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "supply"
+          },
+          "seconds": 600,
+          "answer": "north-east",
+          "candidates_before": 15,
+          "candidates_after": 14,
+          "information_bits": 0.099535674,
+          "hider_resources_earned": 2,
+          "reserve_seconds": 540
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_1defe27cfb9e3c57"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "interference",
+            "seeker": 0
+          },
+          "seconds": 366,
+          "modifiers": [
+            {
+              "type": "detour",
+              "seconds": 180
+            },
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_1b88c71aaa0c7d57",
+          "to": "s_1defe27cfb9e3c57",
+          "mode": "walk",
+          "captured": false,
+          "hider_effect": "armed"
+        },
+        {
+          "type": "ask_match",
+          "seeker": 0,
+          "action": {
+            "type": "ask_match",
+            "attribute": "route"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "congestion"
+          },
+          "seconds": 480,
+          "modifiers": [
+            {
+              "type": "interference",
+              "seconds": 180
+            }
+          ],
+          "answer": false,
+          "candidates_before": 14,
+          "candidates_after": 10,
+          "information_bits": 0.485426827,
+          "hider_resources_earned": 2,
+          "hider_effect": "armed",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_062fab8c68c859ca"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "supply"
+          },
+          "seconds": 202,
+          "modifiers": [
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_1defe27cfb9e3c57",
+          "to": "s_062fab8c68c859ca",
+          "mode": "walk",
+          "captured": false
+        },
+        {
+          "type": "ask_radius",
+          "seeker": 0,
+          "action": {
+            "type": "ask_radius",
+            "radius_m": 1000
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "recon"
+          },
+          "seconds": 300,
+          "answer": false,
+          "candidates_before": 10,
+          "candidates_after": 7,
+          "information_bits": 0.514573173,
+          "hider_resources_earned": 2,
+          "reserve_seconds": 360
+        },
+        {
+          "type": "ask_match",
+          "seeker": 0,
+          "action": {
+            "type": "ask_match",
+            "attribute": "route"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "interference",
+            "seeker": 0
+          },
+          "seconds": 300,
+          "answer": true,
+          "candidates_before": 7,
+          "candidates_after": 6,
+          "information_bits": 0.222392421,
+          "hider_resources_earned": 2,
+          "hider_effect": "armed",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_f4cf3c45fd1e2fd5"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "detour",
+            "seeker": 0
+          },
+          "seconds": 106,
+          "modifiers": [
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_062fab8c68c859ca",
+          "to": "s_f4cf3c45fd1e2fd5",
+          "mode": "walk",
+          "captured": false,
+          "hider_effect": "armed"
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_980e3b7e5098577d"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "congestion"
+          },
+          "seconds": 306,
+          "modifiers": [
+            {
+              "type": "detour",
+              "seconds": 180
+            }
+          ],
+          "from": "s_f4cf3c45fd1e2fd5",
+          "to": "s_980e3b7e5098577d",
+          "mode": "transit",
+          "captured": false,
+          "hider_effect": "armed"
+        },
+        {
+          "type": "ask_radius",
+          "seeker": 0,
+          "action": {
+            "type": "ask_radius",
+            "radius_m": 500
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "ward",
+            "seeker": 0
+          },
+          "seconds": 480,
+          "modifiers": [
+            {
+              "type": "interference",
+              "seconds": 180
+            }
+          ],
+          "answer": false,
+          "candidates_before": 6,
+          "candidates_after": 2,
+          "information_bits": 1.584962501,
+          "hider_resources_earned": 2,
+          "hider_effect": "fizzled",
+          "reserve_seconds": 360
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_11f5f26ce9e7cb62"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "recon"
+          },
+          "seconds": 114,
+          "modifiers": [
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_980e3b7e5098577d",
+          "to": "s_11f5f26ce9e7cb62",
+          "mode": "walk",
+          "captured": false
+        },
+        {
+          "type": "ask_thermometer",
+          "seeker": 0,
+          "action": {
+            "type": "ask_thermometer"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "recon"
+          },
+          "seconds": 150,
+          "answer": "warmer",
+          "candidates_before": 2,
+          "candidates_after": 1,
+          "information_bits": 1.0,
+          "hider_resources_earned": 1,
+          "reserve_seconds": 180
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_9961acf84e4836bb"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "supply"
+          },
+          "seconds": 366,
+          "modifiers": [
+            {
+              "type": "congestion",
+              "seconds": 90
+            }
+          ],
+          "from": "s_11f5f26ce9e7cb62",
+          "to": "s_9961acf84e4836bb",
+          "mode": "transit",
+          "captured": false
+        },
+        {
+          "type": "move",
+          "seeker": 0,
+          "action": {
+            "type": "move",
+            "seeker": 0,
+            "to": "s_28642b16a90f7999"
+          },
+          "hider_action": {
+            "type": "play",
+            "card": "detour",
+            "seeker": 0
+          },
+          "seconds": 330,
+          "from": "s_9961acf84e4836bb",
+          "to": "s_28642b16a90f7999",
+          "mode": "transit",
+          "captured": true,
+          "hider_effect": "armed"
+        }
+      ],
+      "format": "transit-seek-solo-v3",
+      "prior": null,
+      "rules": {
+        "time_budget_seconds": 10800,
+        "question_cost_seconds": 300,
+        "max_actions": 100
+      },
+      "graph": "e2d10fad12e32416505faff840c02bcd9f5391ba8bd7c7f772c5e844813c75c9",
+      "banked_seconds": 3960,
+      "survival_seconds": 10200
+    }
+  ]
+}

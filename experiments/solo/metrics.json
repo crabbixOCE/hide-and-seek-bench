@@ -1,0 +1,204 @@
+{
+  "terra_sol/game-1": {
+    "initial": 1760,
+    "remaining": 21,
+    "questions": 13,
+    "question_seconds": 3000,
+    "question_eliminations": 1739,
+    "question_bits": 6.389,
+    "bits_per_question": 0.4915,
+    "bits_per_question_minute": 0.1278,
+    "identified_s": null,
+    "captured": false,
+    "elapsed_s": 10798
+  },
+  "terra_sol/game-2": {
+    "initial": 1760,
+    "remaining": 40,
+    "questions": 8,
+    "question_seconds": 1980,
+    "question_eliminations": 1719,
+    "question_bits": 5.4575,
+    "bits_per_question": 0.6822,
+    "bits_per_question_minute": 0.1654,
+    "identified_s": null,
+    "captured": false,
+    "elapsed_s": 10800
+  },
+  "nine_hour/game-1": {
+    "initial": 1760,
+    "remaining": 1,
+    "questions": 18,
+    "question_seconds": 5250,
+    "question_eliminations": 1757,
+    "question_bits": 10.7706,
+    "bits_per_question": 0.5984,
+    "bits_per_question_minute": 0.1231,
+    "identified_s": 16238,
+    "captured": true,
+    "elapsed_s": 31473,
+    "oracle_by_seeker_s": [
+      4577,
+      6377
+    ],
+    "oracle_s": 4577,
+    "post_id_s": 15235,
+    "excess_s": 10658,
+    "efficiency": 0.3004,
+    "breakdown_s": {
+      "penalty": 0,
+      "walk": 2284,
+      "pass": 120,
+      "wait": 11507,
+      "ride": 1324
+    },
+    "winner": 0,
+    "other_turns_s": 2668,
+    "same_path_alone_s": 6377
+  },
+  "nine_hour/game-2": {
+    "initial": 1760,
+    "remaining": 1,
+    "questions": 15,
+    "question_seconds": 4740,
+    "question_eliminations": 1757,
+    "question_bits": 10.7074,
+    "bits_per_question": 0.7138,
+    "bits_per_question_minute": 0.1355,
+    "identified_s": 25564,
+    "captured": false,
+    "elapsed_s": 32302,
+    "oracle_by_seeker_s": [
+      4108,
+      5908
+    ],
+    "oracle_s": 4108,
+    "post_id_s": 6738,
+    "excess_s": null,
+    "efficiency": null,
+    "breakdown_s": {
+      "penalty": 0,
+      "wait": 6161,
+      "ride": 419,
+      "walk": 158
+    }
+  },
+  "nine_hour/game-3": {
+    "initial": 1760,
+    "remaining": 1,
+    "questions": 13,
+    "question_seconds": 4050,
+    "question_eliminations": 1759,
+    "question_bits": 10.7814,
+    "bits_per_question": 0.8293,
+    "bits_per_question_minute": 0.1597,
+    "identified_s": 16460,
+    "captured": true,
+    "elapsed_s": 31510,
+    "oracle_by_seeker_s": [
+      4355,
+      6155
+    ],
+    "oracle_s": 4355,
+    "post_id_s": 15050,
+    "excess_s": 10695,
+    "efficiency": 0.2894,
+    "breakdown_s": {
+      "penalty": 0,
+      "walk": 1808,
+      "wait": 12003,
+      "ride": 1239
+    },
+    "winner": 0,
+    "other_turns_s": 1360,
+    "same_path_alone_s": 13212
+  },
+  "auckland/gpt-6.1-terra": {
+    "initial": 12,
+    "remaining": 3,
+    "questions": 2,
+    "question_seconds": 480,
+    "question_eliminations": 6,
+    "question_bits": 1.0,
+    "bits_per_question": 0.5,
+    "bits_per_question_minute": 0.125,
+    "identified_s": null,
+    "captured": false,
+    "elapsed_s": 10534,
+    "banked_s": 360,
+    "survival_s": 11160
+  },
+  "auckland/gpt-6.3-astra": {
+    "initial": 12,
+    "remaining": 2,
+    "questions": 2,
+    "question_seconds": 930,
+    "question_eliminations": 7,
+    "question_bits": 1.263,
+    "bits_per_question": 0.6315,
+    "bits_per_question_minute": 0.0815,
+    "identified_s": null,
+    "captured": false,
+    "elapsed_s": 10788,
+    "banked_s": 720,
+    "survival_s": 11520
+  },
+  "helsinki/gpt-6.1-terra": {
+    "initial": 6,
+    "remaining": 1,
+    "questions": 1,
+    "question_seconds": 330,
+    "question_eliminations": 3,
+    "question_bits": 1.3219,
+    "bits_per_question": 1.3219,
+    "bits_per_question_minute": 0.2404,
+    "identified_s": 1560,
+    "captured": true,
+    "elapsed_s": 1592,
+    "banked_s": 180,
+    "survival_s": 1772,
+    "oracle_by_seeker_s": [
+      32
+    ],
+    "oracle_s": 32,
+    "post_id_s": 32,
+    "excess_s": 0,
+    "efficiency": 1.0,
+    "breakdown_s": {
+      "penalty": 0,
+      "walk": 32
+    },
+    "winner": 0,
+    "other_turns_s": 0,
+    "same_path_alone_s": 32
+  },
+  "helsinki/gpt-6.3-astra": {
+    "initial": 6,
+    "remaining": 1,
+    "questions": 1,
+    "question_seconds": 330,
+    "question_eliminations": 3,
+    "question_bits": 1.3219,
+    "bits_per_question": 1.3219,
+    "bits_per_question_minute": 0.2404,
+    "identified_s": 1560,
+    "captured": true,
+    "elapsed_s": 1592,
+    "banked_s": 180,
+    "survival_s": 1772,
+    "oracle_by_seeker_s": [
+      32
+    ],
+    "oracle_s": 32,
+    "post_id_s": 32,
+    "excess_s": 0,
+    "efficiency": 1.0,
+    "breakdown_s": {
+      "penalty": 0,
+      "walk": 32
+    },
+    "winner": 0,
+    "other_turns_s": 0,
+    "same_path_alone_s": 32
+  }
+}

@@ -1,0 +1,1523 @@
+{
+  "seed": 913,
+  "target": "s_a8340d9fa2e8ea5f",
+  "captured": false,
+  "reason": "time_budget",
+  "actions": 85,
+  "questions": 2,
+  "elapsed_seconds": 10788,
+  "travel_seconds": 9798,
+  "information_bits": 1.263034406,
+  "remaining_candidates": 2,
+  "hider_resources_earned": 4,
+  "hider_cards_played": 5,
+  "events": [
+    {
+      "type": "ask_environment",
+      "seeker": 0,
+      "action": {
+        "type": "ask_environment",
+        "feature": "interchange"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "supply"
+      },
+      "seconds": 150,
+      "answer": false,
+      "candidates_before": 12,
+      "candidates_after": 7,
+      "information_bits": 0.777607579,
+      "hider_resources_earned": 1,
+      "reserve_seconds": 180
+    },
+    {
+      "type": "wait",
+      "seeker": 0,
+      "action": {
+        "type": "wait",
+        "seconds": 60
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "interference",
+        "seeker": 0
+      },
+      "seconds": 60,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "ask_direction",
+      "seeker": 0,
+      "action": {
+        "type": "ask_direction"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 780,
+      "modifiers": [
+        {
+          "type": "interference",
+          "seconds": 180
+        }
+      ],
+      "answer": "south-east",
+      "candidates_before": 7,
+      "candidates_after": 5,
+      "information_bits": 0.485426827,
+      "hider_resources_earned": 3,
+      "reserve_seconds": 540
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e22f942dd911fc85"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "detour",
+        "seeker": 0
+      },
+      "seconds": 41,
+      "from": "s_ced2bf6bead3ff37",
+      "to": "s_e22f942dd911fc85",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b2f98b139ac4fbb3"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "ward",
+        "seeker": 0
+      },
+      "seconds": 391,
+      "modifiers": [
+        {
+          "type": "detour",
+          "seconds": 180
+        }
+      ],
+      "from": "s_e22f942dd911fc85",
+      "to": "s_b2f98b139ac4fbb3",
+      "mode": "transit",
+      "captured": false,
+      "hider_effect": "fizzled"
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f6383d6cc4d70f40"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "recon"
+      },
+      "seconds": 510,
+      "from": "s_b2f98b139ac4fbb3",
+      "to": "s_f6383d6cc4d70f40",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_514b1f18b54bc69e"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 113,
+      "from": "s_f6383d6cc4d70f40",
+      "to": "s_514b1f18b54bc69e",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_aa2b5ecea862d82e"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 47,
+      "from": "s_514b1f18b54bc69e",
+      "to": "s_aa2b5ecea862d82e",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_94b850e8b180e83a"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 111,
+      "from": "s_aa2b5ecea862d82e",
+      "to": "s_94b850e8b180e83a",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a57193eae681139c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 63,
+      "from": "s_94b850e8b180e83a",
+      "to": "s_a57193eae681139c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_03209bbce906929c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 138,
+      "from": "s_a57193eae681139c",
+      "to": "s_03209bbce906929c",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_3ef234cadad226a8"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 12,
+      "from": "s_03209bbce906929c",
+      "to": "s_3ef234cadad226a8",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_18488658d6018bbd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 1003,
+      "from": "s_3ef234cadad226a8",
+      "to": "s_18488658d6018bbd",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_31c8ab7945c178e1"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 40,
+      "from": "s_18488658d6018bbd",
+      "to": "s_31c8ab7945c178e1",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_22f864afddc84af2"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 66,
+      "from": "s_31c8ab7945c178e1",
+      "to": "s_22f864afddc84af2",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_6f22f774587a9e58"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 107,
+      "from": "s_22f864afddc84af2",
+      "to": "s_6f22f774587a9e58",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_41a07d443e0fe7b3"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 49,
+      "from": "s_6f22f774587a9e58",
+      "to": "s_41a07d443e0fe7b3",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_8528e30c914ed8f9"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 30,
+      "from": "s_41a07d443e0fe7b3",
+      "to": "s_8528e30c914ed8f9",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b7ad236d3b02860b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 614,
+      "from": "s_8528e30c914ed8f9",
+      "to": "s_b7ad236d3b02860b",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_812cb9842b220a83"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 121,
+      "from": "s_b7ad236d3b02860b",
+      "to": "s_812cb9842b220a83",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_239a16cf14cedd76"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 35,
+      "from": "s_812cb9842b220a83",
+      "to": "s_239a16cf14cedd76",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_446e4a8ecf41b191"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 90,
+      "from": "s_239a16cf14cedd76",
+      "to": "s_446e4a8ecf41b191",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_ecafd3f172dbdb62"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 49,
+      "from": "s_446e4a8ecf41b191",
+      "to": "s_ecafd3f172dbdb62",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_03209bbce906929c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 58,
+      "from": "s_ecafd3f172dbdb62",
+      "to": "s_03209bbce906929c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_dbcf9d529da495a6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 71,
+      "from": "s_03209bbce906929c",
+      "to": "s_dbcf9d529da495a6",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_5b514ad229ba106d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 67,
+      "from": "s_dbcf9d529da495a6",
+      "to": "s_5b514ad229ba106d",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_82748d2bb9bb29d8"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 36,
+      "from": "s_5b514ad229ba106d",
+      "to": "s_82748d2bb9bb29d8",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_c6f0f9950b7c5faf"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 27,
+      "from": "s_82748d2bb9bb29d8",
+      "to": "s_c6f0f9950b7c5faf",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e248f5bf0ba05a53"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 41,
+      "from": "s_c6f0f9950b7c5faf",
+      "to": "s_e248f5bf0ba05a53",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d5c497a1866af7ee"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 61,
+      "from": "s_e248f5bf0ba05a53",
+      "to": "s_d5c497a1866af7ee",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e3072cb8d7069d1f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 59,
+      "from": "s_d5c497a1866af7ee",
+      "to": "s_e3072cb8d7069d1f",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_9f5dd00433f7e65b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 182,
+      "from": "s_e3072cb8d7069d1f",
+      "to": "s_9f5dd00433f7e65b",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e84635d00f7ea81b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 118,
+      "from": "s_9f5dd00433f7e65b",
+      "to": "s_e84635d00f7ea81b",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b6ada6aef3e8192b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 112,
+      "from": "s_e84635d00f7ea81b",
+      "to": "s_b6ada6aef3e8192b",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_540b118385683f42"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 131,
+      "from": "s_b6ada6aef3e8192b",
+      "to": "s_540b118385683f42",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_41a8fae6ec0028a9"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_540b118385683f42",
+      "to": "s_41a8fae6ec0028a9",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2da93b3171fafd82"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 657,
+      "from": "s_41a8fae6ec0028a9",
+      "to": "s_2da93b3171fafd82",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_8839caf6ad8d02b3"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 180,
+      "from": "s_2da93b3171fafd82",
+      "to": "s_8839caf6ad8d02b3",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_0bf188526434c165"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 300,
+      "from": "s_8839caf6ad8d02b3",
+      "to": "s_0bf188526434c165",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_9dd4394f68f94b8c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 94,
+      "from": "s_0bf188526434c165",
+      "to": "s_9dd4394f68f94b8c",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b701e24e1ab5c03c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 326,
+      "from": "s_9dd4394f68f94b8c",
+      "to": "s_b701e24e1ab5c03c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f303fac0829dee2c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_b701e24e1ab5c03c",
+      "to": "s_f303fac0829dee2c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_0b58280964e7feda"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_f303fac0829dee2c",
+      "to": "s_0b58280964e7feda",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_6dc830d01ee0f40d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_0b58280964e7feda",
+      "to": "s_6dc830d01ee0f40d",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_418c4b4f6f7c611f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 0,
+      "from": "s_6dc830d01ee0f40d",
+      "to": "s_418c4b4f6f7c611f",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_cc4f0d5a06cc146f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_418c4b4f6f7c611f",
+      "to": "s_cc4f0d5a06cc146f",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_dbffc190bdb93654"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 0,
+      "from": "s_cc4f0d5a06cc146f",
+      "to": "s_dbffc190bdb93654",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f151f08aa1c26032"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_dbffc190bdb93654",
+      "to": "s_f151f08aa1c26032",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_dbffc190bdb93654"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 140,
+      "from": "s_f151f08aa1c26032",
+      "to": "s_dbffc190bdb93654",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_aa4f746760a75859"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 16,
+      "from": "s_dbffc190bdb93654",
+      "to": "s_aa4f746760a75859",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_78e22784a09dab26"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 139,
+      "from": "s_aa4f746760a75859",
+      "to": "s_78e22784a09dab26",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_c44d4d532e32d873"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 65,
+      "from": "s_78e22784a09dab26",
+      "to": "s_c44d4d532e32d873",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_96134e6f4b5385a0"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_c44d4d532e32d873",
+      "to": "s_96134e6f4b5385a0",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a2a721988ccc1578"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_96134e6f4b5385a0",
+      "to": "s_a2a721988ccc1578",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_7387475b42d59baa"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_a2a721988ccc1578",
+      "to": "s_7387475b42d59baa",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_30f0e3e4780708f4"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 59,
+      "from": "s_7387475b42d59baa",
+      "to": "s_30f0e3e4780708f4",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_4e5f9467ec36dc6c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 301,
+      "from": "s_30f0e3e4780708f4",
+      "to": "s_4e5f9467ec36dc6c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a29398684062f41b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_4e5f9467ec36dc6c",
+      "to": "s_a29398684062f41b",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_e7bb3eef3a6a3214"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_a29398684062f41b",
+      "to": "s_e7bb3eef3a6a3214",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_ecdc72c5ab7d161d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_e7bb3eef3a6a3214",
+      "to": "s_ecdc72c5ab7d161d",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_16c4cf1c387637a6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 25,
+      "from": "s_ecdc72c5ab7d161d",
+      "to": "s_16c4cf1c387637a6",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_6f4be8e8c6cfd65a"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 256,
+      "from": "s_16c4cf1c387637a6",
+      "to": "s_6f4be8e8c6cfd65a",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_84f55ff120c7b87d"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 337,
+      "from": "s_6f4be8e8c6cfd65a",
+      "to": "s_84f55ff120c7b87d",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_fb637e94bbe51f15"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 72,
+      "from": "s_84f55ff120c7b87d",
+      "to": "s_fb637e94bbe51f15",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_8b1650135553966b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 28,
+      "from": "s_fb637e94bbe51f15",
+      "to": "s_8b1650135553966b",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_c59a3dc477255292"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 39,
+      "from": "s_8b1650135553966b",
+      "to": "s_c59a3dc477255292",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a4f81e2bc1919af2"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 20,
+      "from": "s_c59a3dc477255292",
+      "to": "s_a4f81e2bc1919af2",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_0bec18847fa2e3f7"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 28,
+      "from": "s_a4f81e2bc1919af2",
+      "to": "s_0bec18847fa2e3f7",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_bc9649314290c3cc"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 21,
+      "from": "s_0bec18847fa2e3f7",
+      "to": "s_bc9649314290c3cc",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_773384c300f68437"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 43,
+      "from": "s_bc9649314290c3cc",
+      "to": "s_773384c300f68437",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_7154023351a3c0f8"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 31,
+      "from": "s_773384c300f68437",
+      "to": "s_7154023351a3c0f8",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_229c091cf0ea3fbc"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 39,
+      "from": "s_7154023351a3c0f8",
+      "to": "s_229c091cf0ea3fbc",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_41df2f133aba8105"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 66,
+      "from": "s_229c091cf0ea3fbc",
+      "to": "s_41df2f133aba8105",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b17b13083d6f3fbe"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 37,
+      "from": "s_41df2f133aba8105",
+      "to": "s_b17b13083d6f3fbe",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_22f83735f2afca5c"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 38,
+      "from": "s_b17b13083d6f3fbe",
+      "to": "s_22f83735f2afca5c",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_edfb4bafddec32a5"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 61,
+      "from": "s_22f83735f2afca5c",
+      "to": "s_edfb4bafddec32a5",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_730b3cbf653d653b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 46,
+      "from": "s_edfb4bafddec32a5",
+      "to": "s_730b3cbf653d653b",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_7bb9ed46203d2b55"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 123,
+      "from": "s_730b3cbf653d653b",
+      "to": "s_7bb9ed46203d2b55",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2237753f81036ff4"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 490,
+      "from": "s_7bb9ed46203d2b55",
+      "to": "s_2237753f81036ff4",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_016d6a674596e29a"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 50,
+      "from": "s_2237753f81036ff4",
+      "to": "s_016d6a674596e29a",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f878ac0a78782e91"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 71,
+      "from": "s_016d6a674596e29a",
+      "to": "s_f878ac0a78782e91",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_77ab8c84991e3e57"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 52,
+      "from": "s_f878ac0a78782e91",
+      "to": "s_77ab8c84991e3e57",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a7840edd52c617f6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 55,
+      "from": "s_77ab8c84991e3e57",
+      "to": "s_a7840edd52c617f6",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_c0f1fd3e669047c2"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 79,
+      "from": "s_a7840edd52c617f6",
+      "to": "s_c0f1fd3e669047c2",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2214882d13264b67"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 41,
+      "from": "s_c0f1fd3e669047c2",
+      "to": "s_2214882d13264b67",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d86c229c1b3ed508"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "denied": true,
+      "seconds": 0,
+      "required_seconds": 35
+    }
+  ],
+  "terminal_action": {
+    "type": "move",
+    "seeker": 0,
+    "to": "s_d86c229c1b3ed508"
+  },
+  "format": "transit-seek-solo-v3",
+  "prior": [
+    "s_04e0317091ebaeb1",
+    "s_1f8d834f234a2070",
+    "s_43a55827f1a1889a",
+    "s_6df28b3b2b3a8590",
+    "s_730b3cbf653d653b",
+    "s_73de404d0d39f278",
+    "s_8528e30c914ed8f9",
+    "s_876771d3f3217afc",
+    "s_a8340d9fa2e8ea5f",
+    "s_d08caf1a5cbce2fe",
+    "s_f151f08aa1c26032",
+    "s_f2aea984dd1c3682"
+  ],
+  "rules": {
+    "time_budget_seconds": 10800,
+    "question_cost_seconds": 300,
+    "max_actions": 120
+  },
+  "graph": "74fdbb428b3442b5178173546cb2913d5006a33a5cdf8ff9b9ec88254392f558",
+  "banked_seconds": 720,
+  "survival_seconds": 11520
+}

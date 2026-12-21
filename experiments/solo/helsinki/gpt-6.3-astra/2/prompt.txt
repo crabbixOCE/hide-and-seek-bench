@@ -1,0 +1,20 @@
+Single seeker. Catch the stationary hider. All remaining lettered stops equally likely. Minimize effective survival seconds: capture time (timeout charged full budget) plus permanent bank. Clock costs and bank are separate. A question adds its bank even if uninformative. It also gives the hider 1 resource and draw per 180 bank seconds, capped at 6 resources and 4 cards. Automated hider may tax next ride or question 180s, next two rides 90s, or block a clear. Listed costs include current effects. Destination estimates omit penalties. A letter routes toward that stop up to 3 hops; travel includes scheduled waiting. Options show question cost, bank, then truthful answers for remaining letters in listed order. No tools. Return only JSON. Final decision: choose any option, then the scheduler visits remaining stops in your specified priority order, skipping eliminated stops. Include every remaining letter once. Example format {"choice":"Q0","order":"BAC"}. Remaining clock 10553s. Bank 0s. Stops and travel seconds [('A', 1006), ('C', 919), ('D', 1345), ('E', 1313), ('F', 434)].
+Q0 ask_direction 780 +540 ['south-west', 'south-west', 'south-west', 'south-west', 'north-east']
+Q1 ask_radius 480 +360 [False, False, False, False, False]
+Q2 ask_radius 480 +360 [False, False, False, False, True]
+Q3 ask_radius 480 +360 [True, True, False, False, True]
+Q4 ask_thermometer 330 +180 ['colder', 'colder', 'colder', 'colder', 'warmer']
+Q5 ask_match 480 +360 [False, False, True, True, False]
+Q6 ask_match 480 +360 [True, False, False, False, False]
+Q7 ask_environment 330 +180 [True, True, True, False, True]
+Q8 ask_environment 330 +180 [True, True, True, True, True]
+Q9 ask_environment 330 +180 [True, False, True, True, True]
+Q10 ask_environment 330 +180 [True, False, True, True, True]
+Q11 ask_environment 330 +180 [True, True, True, True, True]
+Q12 ask_environment 330 +180 [True, True, True, True, True]
+Q13 ask_environment 330 +180 [True, True, True, True, True]
+Q14 ask_environment 330 +180 [False, False, True, True, False]
+X15 {'type': 'clear_curse', 'curse': 'interference'} 90
+X16 {'type': 'wait', 'seconds': 60} 60
+X17 {'type': 'wait', 'seconds': 300} 300
+X18 {'type': 'pass'} 60

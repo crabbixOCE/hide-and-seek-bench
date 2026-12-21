@@ -1,0 +1,10 @@
+Single seeker. Catch the stationary hider. All remaining lettered stops equally likely. Minimize effective survival seconds: capture time (timeout charged full budget) plus permanent bank. Clock costs and bank are separate. A question adds its bank even if uninformative. It also gives the hider 1 resource and draw per 180 bank seconds, capped at 6 resources and 4 cards. Automated hider may tax next ride or question 180s, next two rides 90s, or block a clear. Listed costs include current effects. Destination estimates omit penalties. A letter routes toward that stop up to 3 hops; travel includes scheduled waiting. Options show question cost, bank, then truthful answers for remaining letters in listed order. No tools. Return only JSON. Choose one option. Example format {"choice":"Q0"}. Remaining clock 10650s. Bank 180s. Stops and travel seconds [('C', 2250), ('E', 2010), ('F', 2169), ('H', 1970), ('I', 1838), ('J', 2684), ('L', 1505)].
+Q0 ask_direction 600 +540 ['south-east', 'south-east', 'south-east', 'south-west', 'south-east', 'south-east', 'south-west']
+Q1 ask_radius 300 +360 [False, False, False, False, False, False, False]
+Q2 ask_radius 300 +360 [False, False, False, False, False, False, False]
+Q3 ask_radius 300 +360 [False, False, False, False, False, False, False]
+Q4 ask_match 300 +360 [False, False, False, False, False, False, False]
+Q5 ask_match 300 +360 [False, False, False, False, False, False, False]
+X6 {'type': 'wait', 'seconds': 60} 60
+X7 {'type': 'wait', 'seconds': 300} 300
+X8 {'type': 'pass'} 60

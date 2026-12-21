@@ -1,0 +1,17 @@
+Single seeker. Catch the stationary hider. All remaining lettered stops equally likely. Minimize effective survival seconds: capture time (timeout charged full budget) plus permanent bank. Clock costs and bank are separate. A question adds its bank even if uninformative. It also gives the hider 1 resource and draw per 180 bank seconds, capped at 6 resources and 4 cards. Automated hider may tax next ride or question 180s, next two rides 90s, or block a clear. Listed costs include current effects. Destination estimates omit penalties. A letter routes toward that stop up to 3 hops; travel includes scheduled waiting. Options show question cost, bank, then truthful answers for remaining letters in listed order. No tools. Return only JSON. Choose one option. Example format {"choice":"Q0"}. Remaining clock 10800s. Bank 0s. Stops and travel seconds [('A', 1044), ('B', 247), ('C', 686), ('D', 932), ('E', 900), ('F', 424)].
+Q0 ask_direction 600 +540 ['south-west', 'north-east', 'south-west', 'south-west', 'south-west', 'north-east']
+Q1 ask_radius 300 +360 [False, True, False, False, False, False]
+Q2 ask_radius 300 +360 [False, True, False, False, False, False]
+Q3 ask_radius 300 +360 [True, True, True, False, False, True]
+Q4 ask_match 300 +360 [False, False, False, False, False, False]
+Q5 ask_match 300 +360 [True, True, False, False, False, False]
+Q6 ask_environment 150 +180 [True, True, True, True, True, True]
+Q7 ask_environment 150 +180 [True, True, False, True, True, True]
+Q8 ask_environment 150 +180 [True, True, False, True, True, True]
+Q9 ask_environment 150 +180 [True, True, True, True, True, True]
+Q10 ask_environment 150 +180 [True, True, True, True, True, True]
+Q11 ask_environment 150 +180 [True, True, True, True, True, True]
+Q12 ask_environment 150 +180 [False, True, False, True, True, False]
+X13 {'type': 'wait', 'seconds': 60} 60
+X14 {'type': 'wait', 'seconds': 300} 300
+X15 {'type': 'pass'} 60

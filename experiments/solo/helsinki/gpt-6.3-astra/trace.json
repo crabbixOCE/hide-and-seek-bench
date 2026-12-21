@@ -1,0 +1,266 @@
+{
+  "seed": 913,
+  "target": "s_d1e5fb627a68563e",
+  "captured": true,
+  "reason": "capture",
+  "actions": 13,
+  "questions": 1,
+  "elapsed_seconds": 1592,
+  "travel_seconds": 1262,
+  "information_bits": 1.321928095,
+  "remaining_candidates": 1,
+  "hider_resources_earned": 1,
+  "hider_cards_played": 2,
+  "events": [
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_1defe27cfb9e3c57"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "supply"
+      },
+      "seconds": 135,
+      "from": "s_6144419e94edc40d",
+      "to": "s_1defe27cfb9e3c57",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_062fab8c68c859ca"
+      },
+      "hider_action": {
+        "type": "play",
+        "card": "interference",
+        "seeker": 0
+      },
+      "seconds": 112,
+      "from": "s_1defe27cfb9e3c57",
+      "to": "s_062fab8c68c859ca",
+      "mode": "walk",
+      "captured": false,
+      "hider_effect": "armed"
+    },
+    {
+      "type": "ask_environment",
+      "seeker": 0,
+      "action": {
+        "type": "ask_environment",
+        "feature": "amenity",
+        "amenity": "wheelchair boarding accessible"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 330,
+      "modifiers": [
+        {
+          "type": "interference",
+          "seconds": 180
+        }
+      ],
+      "answer": true,
+      "candidates_before": 5,
+      "candidates_after": 2,
+      "information_bits": 1.321928095,
+      "hider_resources_earned": 1,
+      "reserve_seconds": 180
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_3f19edc34bd1f89b"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 16,
+      "from": "s_062fab8c68c859ca",
+      "to": "s_3f19edc34bd1f89b",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_908d3bb2a6d79af0"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 187,
+      "from": "s_3f19edc34bd1f89b",
+      "to": "s_908d3bb2a6d79af0",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f654c4ff49a9acc9"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_908d3bb2a6d79af0",
+      "to": "s_f654c4ff49a9acc9",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_43dff2539ccb42f0"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 87,
+      "from": "s_f654c4ff49a9acc9",
+      "to": "s_43dff2539ccb42f0",
+      "mode": "walk",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_b5a332d3f7b609e6"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 153,
+      "from": "s_43dff2539ccb42f0",
+      "to": "s_b5a332d3f7b609e6",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_a2547f2a93cb1f2f"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_b5a332d3f7b609e6",
+      "to": "s_a2547f2a93cb1f2f",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_6a3ece842883bfab"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_a2547f2a93cb1f2f",
+      "to": "s_6a3ece842883bfab",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_2fd1ef2b9f3671a4"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 60,
+      "from": "s_6a3ece842883bfab",
+      "to": "s_2fd1ef2b9f3671a4",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_f74f6047aa6b16fd"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 120,
+      "from": "s_2fd1ef2b9f3671a4",
+      "to": "s_f74f6047aa6b16fd",
+      "mode": "transit",
+      "captured": false
+    },
+    {
+      "type": "move",
+      "seeker": 0,
+      "action": {
+        "type": "move",
+        "seeker": 0,
+        "to": "s_d1e5fb627a68563e"
+      },
+      "hider_action": {
+        "type": "pass"
+      },
+      "seconds": 32,
+      "from": "s_f74f6047aa6b16fd",
+      "to": "s_d1e5fb627a68563e",
+      "mode": "walk",
+      "captured": true
+    }
+  ],
+  "format": "transit-seek-solo-v3",
+  "prior": [
+    "s_062fab8c68c859ca",
+    "s_20b7efddcac54599",
+    "s_71911fc892a1ef7b",
+    "s_a92a4cc9f0182dbc",
+    "s_d1e5fb627a68563e",
+    "s_f74f6047aa6b16fd"
+  ],
+  "rules": {
+    "time_budget_seconds": 10800,
+    "question_cost_seconds": 300,
+    "max_actions": 120
+  },
+  "graph": "e2d10fad12e32416505faff840c02bcd9f5391ba8bd7c7f772c5e844813c75c9",
+  "banked_seconds": 180,
+  "survival_seconds": 1772
+}

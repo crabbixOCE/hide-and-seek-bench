@@ -1,0 +1,5 @@
+Submit a single-seeker conditional transit plan at /app/plan.json. The hider is at one of A, B, C or D. Your plan must catch all four possible placements within 1,200 seconds of clock time each and at most 1,500 seconds of effective survival time each.
+
+At origin O you may ask once. Set "clue" to "radius" (500 m inclusive, costs 300 s and banks 360 s for the hider) or "route" (shares a line with O, costs 300 s and banks 360 s). Effective survival equals time to capture plus the bank. Stops A and C share a line with O. Distances from O in metres are A 310, B 440, C 650, D 840.
+
+After the answer, follow "yes" or "no", each an array of up to four destination IDs. Each move must use a directed edge. O to X departs at 310 and arrives at 400. O to Y departs at 350 and arrives at 470. Walking edges with durations in seconds are X to A 180, A to B 240, Y to C 200, C to D 260. No other edges exist. A detour adds 180 seconds after the first ride. Capture occurs on arrival and ends that branch immediately. Invalid submissions score zero. Otherwise the reward is the fraction of placements captured within both limits.

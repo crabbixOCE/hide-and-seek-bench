@@ -130,13 +130,15 @@ class Game:
     include the target, seed, hand, or future cards. Hider choices take effect
     after this turn's already-selected seeker action, except for private economy.
     """
+    seeker_count = 2
+
     def __init__(self, network: Network, seed: int, rules: Rules = Rules(), *, starts=None, target=None):
         if not _integer(seed):
             raise ValueError("seed must be an integer")
         self.network, self.rules = network, rules
-        self.positions = list(starts if starts is not None else network.starts())
-        if len(self.positions) != 2 or len(set(self.positions)) != 2 or any(p not in network.nodes for p in self.positions):
-            raise ValueError("two distinct starting stops are required")
+        self.positions = list(starts if starts is not None else network.starts()[:self.seeker_count])
+        if len(self.positions) != self.seeker_count or len(set(self.positions)) != self.seeker_count or any(p not in network.nodes for p in self.positions):
+            raise ValueError("distinct starting stops required for each seeker")
         self.candidates = set(network.nodes) - set(self.positions)
         ordered = sorted(self.candidates)
         if target is None:
@@ -151,7 +153,7 @@ class Game:
         self.travel_seconds = 0
         self.information_bits = 0.0
         self.active_seeker = 0
-        self.last_moves = [None, None]
+        self.last_moves = [None] * self.seeker_count
         self._ready_at = {kind: 0 for kind in clues.COOLDOWNS}
         self.hider_resources = 0
         self.hider_resources_earned = 0
@@ -159,13 +161,16 @@ class Game:
         self._deck_index = 0
         self._hand = []
         self._draw(3)
-        self.curses = [{"detour": False, "interference": False, "ward": False} for _ in range(2)]
+        self.curses = [{"detour": False, "interference": False, "ward": False} for _ in range(self.seeker_count)]
         self.congestion_moves = 0
         self.last_event = None
         self.denied_action = None
         self.done = False
         self.reason = None
         self.events = []
+
+    def payout(self, kind):
+        return 1
 
     def _draw(self, count):
         for _ in range(count):
@@ -224,10 +229,10 @@ class Game:
                 continue
             if card in ("detour", "interference"):
                 actions.extend({"type": "play", "card": card, "seeker": seeker}
-                               for seeker in (0, 1) if not self.curses[seeker][card])
+                               for seeker in range(self.seeker_count) if not self.curses[seeker][card])
             elif card == "ward":
                 actions.extend({"type": "play", "card": card, "seeker": seeker}
-                               for seeker in (0, 1)
+                               for seeker in range(self.seeker_count)
                                if not self.curses[seeker]["ward"] and
                                (self.curses[seeker]["detour"] or self.curses[seeker]["interference"]))
             elif card != "congestion" or not self.congestion_moves:
@@ -379,10 +384,11 @@ class Game:
             if self.curses[seeker]["interference"]:
                 self.curses[seeker]["interference"] = False
                 self._remove_orphan_ward(seeker)
-            earned = min(1, RESOURCE_LIMIT - self.hider_resources)
+            payout = self.payout(kind)
+            earned = min(payout, RESOURCE_LIMIT - self.hider_resources)
             self.hider_resources += earned
             self.hider_resources_earned += earned
-            self._draw(1)
+            self._draw(payout)
             event.update({"answer": answer, "candidates_before": before, "candidates_after": len(self.candidates),
                           "information_bits": round(gain, 9), "hider_resources_earned": earned})
         elif kind == "clear_curse":
@@ -403,7 +409,7 @@ class Game:
             event["hider_effect"] = status
         self.last_event = event
         self.events.append(event)
-        self.active_seeker = 1 - seeker
+        self.active_seeker = (seeker + 1) % self.seeker_count
         if not self.done and self.actions >= self.rules.max_actions:
             self._finish("action_limit")
         elif not self.done and self.elapsed >= self.rules.time_budget_seconds:
