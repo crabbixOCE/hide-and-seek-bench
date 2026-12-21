@@ -1,0 +1,234 @@
+"""Offline, frame-addressable timeline for recorded Transit Seek matches."""
+
+import json
+from bisect import bisect_right
+from dataclasses import dataclass
+from pathlib import Path
+
+from .game import Game, Network, Rules
+from .metrics import measure
+from .runner import RESULTS_FORMAT, verify_replay
+from .solo import Solo
+
+FPS = 30
+
+
+@dataclass(frozen=True)
+class State:
+    seconds: int
+    positions: tuple
+    candidates: frozenset
+    hand: tuple
+    resources: int
+    bonus: int
+    questions: int
+
+    @classmethod
+    def snapshot(cls, game):
+        return cls(
+            game.elapsed,
+            tuple(game.positions),
+            frozenset(game.candidates),
+            tuple(game.hider_observation()["hand"]),
+            game.hider_resources,
+            getattr(game, "bonus", 0),
+            game.questions,
+        )
+
+
+@dataclass(frozen=True)
+class Turn:
+    event: dict
+    before: State
+    after: State
+    draws: tuple
+    wait: int
+    options: dict
+
+    @property
+    def penalty(self):
+        return sum(m["seconds"] for m in self.event.get("modifiers", []))
+
+    def progress(self, fraction):
+        """Return elapsed game seconds and fraction of the physical hop.
+
+        Compress waiting and post-journey penalties independently. A vehicle
+        doesn't leave the stop until its actual departure on the game clock.
+        """
+        duration = self.event["seconds"]
+        if "mode" not in self.event:
+            return self.before.seconds + round(duration * smooth(fraction / 0.55)), 0
+        start = 0.17 if self.wait else 0.04
+        end = 0.68 if self.penalty else 0.84
+        travel = duration - self.wait - self.penalty
+        if fraction < start:
+            return self.before.seconds + round(self.wait * fraction / start), 0
+        if fraction < end:
+            u = smooth((fraction - start) / (end - start))
+            return self.before.seconds + self.wait + round(travel * u), u
+        cost = self.penalty * smooth((fraction - end) / 0.2)
+        return self.after.seconds - self.penalty + round(cost), 1
+
+
+def smooth(t):
+    t = max(0, min(t, 1))
+    return t * t * (3 - 2 * t)
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def replay_turns(net, result, rules, solo, overrides):
+    game = (
+        Solo(net, result["seed"], rules, target=result["target"], prior=result["prior"])
+        if solo
+        else Game(net, result["seed"], rules, target=result["target"])
+    )
+    schedule = net.data.get("schedule")
+    edges = {(e["from"], e["to"]): e for e in net.data["edges"]}
+    before = State.snapshot(game)
+    for index, event in enumerate(result["events"], 1):
+        game.step(event["action"], event["hider_action"])
+        after = State.snapshot(game)
+        # The engine removes the played card before appending successful draws.
+        held = len(before.hand) - int(event["hider_action"]["type"] == "play")
+        wait = 0
+        if event.get("mode") == "transit" and schedule:
+            now = schedule["start_time_seconds"] + before.seconds
+            edge = edges[event["from"], event["to"]]
+            _, departure = min((a, d) for d, a in edge["departures"] if d >= now)
+            wait = departure - now
+        yield Turn(event, before, after, after.hand[held:], wait, overrides.get(str(index), {}))
+        before = after
+
+
+class Replay:
+    def __init__(self, graph, trace, config=None, episode=0):
+        self.config = config or {}
+        self.net = Network(read(graph))
+        report = read(trace)
+        if report.get("format") == RESULTS_FORMAT:
+            verify_replay(self.net, report)
+        if report.get("format") == "solo-series-v3" and report["graph"] != self.net.fingerprint:
+            raise ValueError("series graph mismatch")
+        episodes = report.get("episodes", [report])
+        if not 0 <= episode < len(episodes):
+            raise ValueError("episode index outside report")
+        result = episodes[episode]
+        self.solo = result.get("format") == "transit-seek-solo-v3"
+        if not self.solo:
+            # A legacy report includes extra process metadata outside Game.result.
+            result = {k: v for k, v in result.items() if k not in ("turns", "hide_action")}
+        rules = result.get("rules", report.get("rules", self.config.get("rules")))
+        summary = Path(trace).with_name("summary.json")
+        if rules is None and summary.is_file():
+            # The archived v2 games store their nondefault clocks alongside the traces.
+            data = read(summary)
+            if data.get("graph_sha256") == self.net.fingerprint and data.get("seed") == result["seed"]:
+                rules = data.get("rules")
+        self.rules = Rules(**(rules or {}))
+        self.target = result["target"]
+        self.reason = result["reason"]
+        # measure validates the complete record, including answers, cards and scores.
+        self.stats = measure(self.net, result, self.rules)
+        overrides = self.config.get("events", {})
+        self.turns = list(replay_turns(self.net, result, self.rules, self.solo, overrides))
+        self.schedule = self.net.data.get("schedule", {})
+        zone = self.schedule.get("timezone", "").split("/")[-1].replace("_", " ")
+        self.city = self.config.get("city", zone or Path(graph).stem.replace("_", " ").title())
+        self.frames = round(self.config.get("duration", max(60, 16 + 1.5 * len(self.turns))) * FPS)
+        self.intro = round(self.config.get("intro", 9) * FPS)
+        self.outro = round(self.config.get("outro", 7) * FPS)
+        self.cuts = self._cuts()
+
+    def _cuts(self):
+        """Keep explicit dwells fixed and distribute the remaining frames."""
+        weights = []
+        fixed = {}
+        for i, turn in enumerate(self.turns):
+            e = turn.event
+            if "dwell" in turn.options:
+                fixed[i] = round(turn.options["dwell"] * FPS)
+            if e.get("captured"):
+                weights.append(3)
+            elif "answer" in e or e.get("mode") == "transit":
+                weights.append(2.5)
+            elif "mode" in e:
+                weights.append(1.5)
+            else:
+                weights.append(0.7)
+        free = self.frames - self.intro - self.outro - sum(fixed.values())
+        total = sum(w for i, w in enumerate(weights) if i not in fixed)
+        if min(self.intro, self.outro, free) < 0 or (not total and free):
+            raise ValueError("intro, outro and event dwell times do not fit duration")
+        cuts = [self.intro]
+        used = 0
+        for i, weight in enumerate(weights):
+            if i in fixed:
+                frames = fixed[i]
+            else:
+                frames = round(free * (used + weight) / total) - round(free * used / total)
+                used += weight
+            if frames < 1:
+                raise ValueError("increase duration to allow at least one frame per event")
+            cuts.append(cuts[-1] + frames)
+        return cuts
+
+    def locate(self, frame):
+        """Intro and outro have indices -1 and len(turns), respectively."""
+        if not 0 <= frame < self.frames:
+            raise ValueError("frame outside replay")
+        index = bisect_right(self.cuts, frame) - 1
+        start = self.cuts[index] if index >= 0 else 0
+        end = self.cuts[index + 1] if index < len(self.turns) else self.frames
+        return index, (frame - start) / max(1, end - start - 1)
+
+
+def clock(seconds):
+    return f"{seconds // 3600:02}:{seconds // 60 % 60:02}:{seconds % 60:02}"
+
+
+def span(seconds):
+    if seconds is None:
+        return "—"
+    minutes, seconds = divmod(seconds, 60)
+    if not minutes:
+        return f"{seconds}s"
+    return f"{minutes}m {seconds:02}s" if seconds else f"{minutes} min"
+
+
+def describe(turn):
+    """Question and answer or travel facts. Never infer a player's thoughts."""
+    e = turn.event
+    action = e["action"]
+    kind = action["type"]
+    if e.get("denied"):
+        return "Time limit", f"Needs {span(e['required_seconds'])} to finish"
+    if "answer" in e:
+        if kind == "ask_radius":
+            title = f"Within {action['radius_m']:,} m?"
+        elif kind == "ask_environment":
+            title = action.get("amenity", action["feature"]).capitalize() + "?"
+        elif kind == "ask_match":
+            title = "Any shared route?" if action["attribute"] == "route" else "Same grid cell?"
+        else:
+            title = {
+                "ask_direction": "Which direction?",
+                "ask_thermometer": "Closer or farther?",
+                "ask_relative": "Which seeker is closer?",
+            }[kind]
+        answer = e["answer"]
+        if isinstance(answer, bool):
+            answer = "Yes" if answer else "No"
+        if kind == "ask_relative":
+            answer = {"seeker_0": "Seeker 1", "seeker_1": "Seeker 2", "equal": "Equal"}[answer]
+        return title, answer.capitalize()
+    if "mode" in e:
+        duration = e["seconds"] - turn.wait - turn.penalty
+        if e["mode"] == "transit":
+            return "Ride transit", f"Wait {span(turn.wait)}  ·  Ride {span(duration)}"
+        return "Walk to the next stop", f"On foot for {span(duration)}"
+    if kind == "clear_curse":
+        return "Clear a penalty", f"Removed {e['cleared']}"
+    return kind.capitalize(), span(e["seconds"])

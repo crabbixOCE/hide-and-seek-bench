@@ -13,3 +13,6 @@ transit-seek = "transit_seek.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["transit_seek*"]
+
+[project.optional-dependencies]
+video = ["Pillow>=10.1", "imageio-ffmpeg>=0.5"]

@@ -1,0 +1,31 @@
+{
+  "duration": 60,
+  "intro": 9,
+  "outro": 7,
+  "agents": "Reference seeker   ×   Automated hider",
+  "subtitle": "HSL GTFS timetable   /   413 stops   /   21 Dec 2026",
+  "credit": "Adapted from HSL GTFS   ·   © HSL 2026   ·   CC BY 4.0",
+  "verification": "Separate Harbor controls passed",
+  "theme": {"candidate": "#ffdb72", "seeker": "#50ead8", "hider": "#ff8979"},
+  "outro_camera": {"center_m": [355, 325], "zoom": 1.95},
+  "events": {
+    "1": {"dwell": 3.2, "title": "Wheelchair boarding?", "callout": "Yes   /   255 stops ruled out"},
+    "2": {"dwell": 3.1, "callout": "North-east   /   54 stops left"},
+    "3": {"dwell": 3, "callout": "Yes   /   Interference adds 3 min"},
+    "4": {"callout": "No   /   Outside the 2 km grid cell"},
+    "5": {"callout": "40s walk   /   4m 30s in penalties", "camera": {"center_m": [790, 322], "zoom": 1.55}},
+    "6": {"callout": "No   /   Look beyond the circle"},
+    "7": {"callout": "North-east   /   Only one stop cut"},
+    "8": {"callout": "96s walk   /   4m 30s in penalties"},
+    "9": {"callout": "No   /   Four stops ruled out"},
+    "11": {"callout": "No   /   Seven stops still in play"},
+    "12": {"callout": "Yes   /   Six stops share a route"},
+    "13": {"title": "Walk to the next stop", "callout": "16s walk   /   90s in penalties"},
+    "14": {"dwell": 3.1, "title": "Ride north", "callout": "6s wait   /   2 min ride   /   3 min penalty", "camera": {"center_m": [600, 375], "zoom": 2.05}},
+    "15": {"dwell": 3, "callout": "No   /   Just two stops outside"},
+    "16": {"title": "Walk about 33 metres", "callout": "A new position for the next clue"},
+    "17": {"dwell": 3.5, "callout": "Closer   /   Only one stop fits", "camera": {"center_m": [790, 835], "zoom": 3.5}},
+    "18": {"dwell": 3, "title": "Two rides to the target", "callout": "3m 36s wait   /   1 min ride   /   90s penalty"},
+    "19": {"dwell": 3.4, "title": "The final ride", "hider": "Too late to delay this ride"}
+  }
+}

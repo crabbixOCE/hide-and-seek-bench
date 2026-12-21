@@ -4,6 +4,23 @@ One seeker searches a scheduled transit network for a stationary hider. Question
 
 [Application pilot and limitations](docs/pilot.md) · [Rules](docs/solo.md) · [Data and provenance](docs/provenance.md) · [Harbor](harbor/README.md)
 
+## Helsinki in one minute
+
+[![Watch the silent Helsinki replay. A reference seeker searches a network of 413 stops.](assets/helsinki-gameplay-poster.png)](assets/helsinki-gameplay.mp4)
+
+[Watch or download the silent MP4](assets/helsinki-gameplay.mp4) · [Recorded match](experiments/solo/helsinki/smoke.json) · [Rendering options](docs/video.md)
+
+The reference seeker starts with 412 possible hiding places on the HSL timetable. The red marker reveals the secret stop to the viewer. Each answer narrows the search and gives the automated hider cards and permanent survival credit. Even after identifying the stop, the seeker still has to get there. This full-map demonstration is separate from the [six-stop model pilot](docs/pilot.md).
+
+Rebuild the video and poster from the recorded actions in a virtual environment with Python 3.10+ and the optional video dependencies. The renderer runs offline.
+
+```sh
+python3 -m pip install '.[video]'
+python3 scripts/render_gameplay_video.py --graph datasets/second_city.json \
+  --trace experiments/solo/helsinki/smoke.json --config configs/video_helsinki.json \
+  --output assets/helsinki-gameplay.mp4 --poster assets/helsinki-gameplay-poster.png
+```
+
 ## Run locally
 
 Python 3.10+ and system time zone data suffice. No model calls are needed for these commands.
