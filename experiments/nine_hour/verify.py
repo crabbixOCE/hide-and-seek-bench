@@ -36,7 +36,8 @@ def verify_game(game_no, network):
     hide_decision = decisions[0]
     assert hide_decision["phase"] == "hide"
     hide_call, stop, stop_index = hide_query(RecordedCall(calls[hide_decision["call_id"]]), game_no, hider_model,
-                                              network, initial.positions, initial.candidates, RULES)
+                                              network, initial.positions, initial.candidates, RULES,
+                                              archived="ordered by earliest arrival" in calls[hide_decision["call_id"]]["prompt"])
     assert (hide_call, stop, stop_index) == (hide_decision["call_id"], hide_decision["stop"], hide_decision["stop_index"])
     assert stop == result["target"] and result["seed"] == SEED
     g = Game(network, SEED, RULES, target=stop)

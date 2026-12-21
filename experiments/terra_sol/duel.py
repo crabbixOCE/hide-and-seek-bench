@@ -12,6 +12,7 @@ import copy
 import heapq
 import json
 import math
+import random
 import os
 import subprocess
 import tempfile
@@ -168,11 +169,14 @@ def public_summary(network, observation, events):
     return state
 
 
-def hide_options(network, positions, candidates):
-    """Return every legal hide, ordered by the closer start's arrival time."""
+def hide_options(network, positions, candidates, order_seed=SEED):
+    """Shuffle every legal hide reproducibly. None preserves the archived order."""
     d0, _ = routes(network, positions[0], 0)
     d1, _ = routes(network, positions[1], 0)
     ordered = sorted(candidates, key=lambda sid: (min(d0.get(sid, math.inf), d1.get(sid, math.inf)), sid))
+    if order_seed is not None:
+        ordered = sorted(candidates)
+        random.Random(order_seed).shuffle(ordered)
     result = []
     for sid in ordered:
         node = network.nodes[sid]
@@ -182,9 +186,9 @@ def hide_options(network, positions, candidates):
     return result
 
 
-def hide_offer(network, positions, candidates, rules):
+def hide_offer(network, positions, candidates, rules, order_seed=SEED):
     """Encode the entire offer as indexed rows, without an enormous schema enum."""
-    stops = hide_options(network, positions, candidates)
+    stops = hide_options(network, positions, candidates, order_seed)
     areas = sorted({s["area"] for s in stops if s["area"] is not None})
     area_index = {area: index for index, area in enumerate(areas)}
     rows = [[index, s["stop"], s["x_m"], s["y_m"], area_index.get(s["area"]),
@@ -197,17 +201,21 @@ def hide_offer(network, positions, candidates, rules):
                                               "routes", "seconds_from_0", "seconds_from_1"],
                                  "area_legend": areas, "rows": rows},
                "ordering": "all legal non-starting stops, ordered by earliest arrival from the closer starting seeker"}
+    if order_seed is not None:
+        context["ordering"] = "all legal non-starting stops in shuffled order"
     return context, stops
 
 
-def hide_query(calls, game_no, model, network, positions, candidates, rules):
-    context, stops = hide_offer(network, positions, candidates, rules)
+def hide_query(calls, game_no, model, network, positions, candidates, rules, *, archived=False):
+    context, stops = hide_offer(network, positions, candidates, rules, None if archived else SEED + game_no - 1)
     hide_schema = schema({"stop_index": {"type": "integer"}, "reason": {"type": "string"}})
     request = """You are the hider. Every legal non-starting stop is offered in the
 indexed table; choose exactly one row by returning its integer index. The columns
 and area legend explain each row. Rows are ordered by the closer seeker's earliest
 arrival; null means unreachable on that starting timetable. Seconds are estimates
 without future questions or effects. The choice is yours. Give a brief reason."""
+    if not archived:
+        request = request.replace("Rows are ordered by the closer seeker's earliest\narrival;", "Rows are shuffled;")
     call_id, response = calls.query(game_no, model, "hide", 0, prompt_with(context, request), hide_schema)
     index = response.get("stop_index")
     if type(index) is not int or not 0 <= index < len(stops):
