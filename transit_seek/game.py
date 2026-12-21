@@ -169,6 +169,13 @@ class Game:
         self.reason = None
         self.events = []
 
+    @property
+    def deadline(self):
+        return self.rules.time_budget_seconds
+
+    def _answer(self, action, stop):
+        return clues.answer(self.network, action, self.positions, self.last_moves, self.active_seeker, stop)
+
     def payout(self, kind):
         return 1
 
@@ -242,7 +249,7 @@ class Game:
     def observation(self):
         return {"positions": list(self.positions), "active_seeker": self.active_seeker,
                 "candidates": sorted(self.candidates), "elapsed_seconds": self.elapsed,
-                "time_budget_seconds": self.rules.time_budget_seconds,
+                "time_budget_seconds": self.deadline,
                 "question_cost_seconds": self.rules.question_cost_seconds, "actions": self.actions,
                 "max_actions": self.rules.max_actions, "last_moves": copy.deepcopy(self.last_moves),
                 "cooldowns": self._cooldowns(), "hider_resources": self.hider_resources,
@@ -322,7 +329,7 @@ class Game:
         elif kind == "wait":
             cost = action["seconds"]
         else:
-            cost = min(60, self.rules.time_budget_seconds - self.elapsed)
+            cost = min(60, self.deadline - self.elapsed)
         return cost + sum(seconds for _, seconds in modifiers), modifiers, mode
 
     def _finish(self, reason):
@@ -340,7 +347,7 @@ class Game:
         seeker, kind = self.active_seeker, action["type"]
         pending = self._play_hider(hider_action)
         event = {"type": kind, "seeker": seeker, "action": action, "hider_action": hider_action}
-        if self.elapsed + cost > self.rules.time_budget_seconds:
+        if self.elapsed + cost > self.deadline:
             self.denied_action = copy.deepcopy(action)
             event.update({"denied": True, "seconds": 0, "required_seconds": cost})
             status = self._arm_hider_effect(pending)
@@ -374,10 +381,10 @@ class Game:
                 self.candidates.discard(destination)
         elif kind in clues.COSTS:
             self.questions += 1
-            answer = clues.answer(self.network, action, self.positions, self.last_moves, seeker, self._target)
+            answer = self._answer(action, self._target)
             before = len(self.candidates)
             self.candidates = {sid for sid in self.candidates if
-                               clues.answer(self.network, action, self.positions, self.last_moves, seeker, sid) == answer}
+                               self._answer(action, sid) == answer}
             gain = math.log2(before / len(self.candidates))
             self.information_bits += gain
             self._ready_at[kind] = self.actions + clues.COOLDOWNS[kind]
@@ -412,7 +419,7 @@ class Game:
         self.active_seeker = (seeker + 1) % self.seeker_count
         if not self.done and self.actions >= self.rules.max_actions:
             self._finish("action_limit")
-        elif not self.done and self.elapsed >= self.rules.time_budget_seconds:
+        elif not self.done and self.elapsed >= self.deadline:
             self._finish("time_budget")
 
     def _remove_orphan_ward(self, seeker):

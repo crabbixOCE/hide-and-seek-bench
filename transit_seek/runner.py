@@ -171,6 +171,11 @@ def verify_replay(network, report):
     A process failure is not independently reproducible; its preceding game
     transitions and recorded final state are still checked.
     """
+    if report.get("format") == "transit-seek-solo-v3":
+        from .solo import replay
+
+        replay(network, report)
+        return {"episodes": 1, "verified_episodes": 1, "unverified_process_failures": 0}
     if report.get("format") != RESULTS_FORMAT or report.get("graph_sha256") != network.fingerprint:
         raise ValueError("result format or graph fingerprint does not match")
     rules = Rules(**report["rules"])

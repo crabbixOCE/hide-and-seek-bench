@@ -1,43 +1,56 @@
 # Transit Seek Bench
 
-One seeker searches a scheduled transit network for a stationary hider. Questions narrow the search but give the hider resources and permanent survival credit. Capture requires arriving at the right stop. A deterministic evaluator replays every action.
+Can a model find a hidden stop **and get there in time**? Transit Seek Bench measures deduction and route planning separately on real public transport timetables.
 
-[Application pilot and limitations](docs/pilot.md) · [Rules](docs/solo.md) · [Data and provenance](docs/provenance.md) · [Harbor](harbor/README.md)
+**[▶ Open Interactive Replay & Playable Demo](https://crabbixoce.github.io/hide-and-seek-bench/)** · [Watch the Auckland MP4](assets/auckland-gameplay.mp4) · [Pilot results](docs/pilot.md)
 
-## Helsinki in one minute
+[![Watch the Auckland replay. Sol escapes by transit and Astra searches 1,681 reachable stops.](assets/auckland-gameplay-poster.png)](assets/auckland-gameplay.mp4)
 
-[![Watch the silent Helsinki replay. A reference seeker searches a network of 413 stops.](assets/helsinki-gameplay-poster.png)](assets/helsinki-gameplay.mp4)
+<!-- For native inline GitHub playback, replace the linked poster above with the uploaded MP4's bare https://github.com/user-attachments/assets/... URL on its own line. -->
 
-[Watch or download the silent MP4](assets/helsinki-gameplay.mp4) · [Recorded match](experiments/solo/helsinki/smoke.json) · [Rendering options](docs/video.md)
+In the [featured Auckland match](experiments/solo/auckland_llm/), **GPT-6.2 Sol** walks and rides Auckland transit from **08:00–08:52** using the GTFS timetable. **GPT-6.3 Astra** hunts solo from **09:00–13:24**, using five clues to find Sol among 1,681 reachable stops. Those clues give Sol 30 minutes of permanent survival credit.
 
-The reference seeker starts with 412 possible hiding places on the HSL timetable. The red marker reveals the secret stop to the viewer. Each answer narrows the search and gives the automated hider cards and permanent survival credit. Even after identifying the stop, the seeker still has to get there. This full-map demonstration is separate from the [six-stop model pilot](docs/pilot.md).
+## Play a round
 
-Rebuild the video and poster from the recorded actions in a virtual environment with Python 3.10+ and the optional video dependencies. The renderer runs offline.
+- **Hide.** In Try Seeker, the automated hider gets an hour from 08:00. The demo randomly selects a reachable stop outside the starting hub. The hider stays there during the search.
+- **Deduce.** Ask any available clue. Truthful answers eliminate stops, but questions cost time and give the hider cards, resources and permanent survival credit.
+- **Catch.** Walk or board a scheduled service. Only arrival counts. You have three hours and 100 actions. Minimise search time plus survival credit.
 
-```sh
-python3 -m pip install '.[video]'
-python3 scripts/render_gameplay_video.py --graph datasets/second_city.json \
-  --trace experiments/solo/helsinki/smoke.json --config configs/video_helsinki.json \
-  --output assets/helsinki-gameplay.mp4 --poster assets/helsinki-gameplay-poster.png
-```
+[Full solo rules](docs/solo.md) · [Timed Auckland model match](experiments/solo/auckland_llm/) · [Earlier two-seeker rules](docs/rules.md) · [Helsinki reference video](assets/helsinki-gameplay.mp4)
 
-## Run locally
+## Benchmark evidence
 
-Python 3.10+ and system time zone data suffice. No model calls are needed for these commands.
+The deterministic evaluator replays every attempted action. It measures information gained per question and compares travel after identification with an earliest-arrival oracle. The [pilot](docs/pilot.md) covers small samples and different rule sets. It does not establish a model ranking.
+
+The [Harbor control](harbor/README.md) grades a conditional plan across four synthetic placements. The recorded [oracle](harbor/evidence/oracle.json) scored **1.0** and the [no-op](harbor/evidence/nop.json) scored **0.0**. Run `bash harbor/check.sh` with Docker and Harbor to repeat both checks. This control is separate from the city games.
+
+## Reproduce locally
+
+From the repository root with Python 3.10+ and system time zone data, run these offline checks without model calls.
 
 ```sh
 python3 -m unittest discover -s tests
-python3 -m transit_seek run --graph datasets/second_city.json --seeds 1 --output runs/helsinki.json
-python3 -m transit_seek replay --graph datasets/second_city.json --results runs/helsinki.json
-python3 -m transit_seek run --graph datasets/auckland_isthmus_2026-12-18.json --placement deep --seeds 1
-python3 -m experiments.solo.run
-python3 -m experiments.solo.report
+python3 -m experiments.nine_hour.verify
+python3 -m experiments.solo.auckland_llm.run
+python3 -m transit_seek replay --graph datasets/second_city.json --results experiments/solo/helsinki/smoke.json
 ```
 
-Use `--placement uniform` for a random non-start stop or `--placement deep` for a random stop in the most time-consuming reachable quartile at departure. The reference seeker uses expected information per second and a static routing heuristic. The evaluator enforces scheduled travel. The `search` policy omits questions.
+Serve the committed browser app with `python3 -m http.server 8000 --directory docs` and open [localhost:8000](http://localhost:8000/). GitHub Pages can serve the same `docs/` folder directly. Run `python3 scripts/build_pages_demo.py` to regenerate the bundles. Node enables additional browser-engine parity tests.
 
-The earlier [three-hour](experiments/terra_sol/README.md) and [nine-hour](experiments/nine_hour/README.md) experiments used [two-seeker rules](docs/rules.md). The archived CLI lives at `python3 -m transit_seek.legacy_cli`. Historical experiment commands may use paid inference. The active CLI runs one seeker and can verify v2 reports.
+<details>
+<summary>Rebuild the Auckland video and poster</summary>
 
-## Data
+```sh
+python3 -m pip install '.[video]'
+python3 scripts/render_gameplay_video.py --graph datasets/auckland_isthmus_2026-12-18.json \
+  --trace experiments/solo/auckland_llm/astra_vs_sol.json --config configs/video_auckland.json \
+  --output assets/auckland-gameplay.mp4 --poster assets/auckland-gameplay-poster.png
+```
 
-The derived graphs use [Auckland Transport](https://at.govt.nz/about-us/at-data-sources/general-transit-feed-specification/) and [Helsinki Region Transport](https://www.hsl.fi/en/hsl/open-data) (© HSL 2026) schedules under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both were clipped, projected, pseudonymised and converted to scheduled graphs. See [source credits, changes and rebuilds](docs/provenance.md). These are research scenarios. A straight-line walking link may be impractical, and the timetable omits vehicle continuity and transfer restrictions.
+[Rendering options](docs/video.md)
+
+</details>
+
+## Two cities, one evaluator
+
+The same importer and evaluator run on [Auckland Transport GTFS](https://at.govt.nz/about-us/at-data-sources/general-transit-feed-specification/) (1,762 stops) and [Helsinki Region Transport GTFS](https://www.hsl.fi/en/hsl/open-data) (© HSL 2026, 413 stops). Both feeds are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We clipped, projected and pseudonymised stops, derived features and added estimated walking links. Walks use straight-line distances. The simulation omits vehicle continuity and transfer restrictions. See [provenance and rebuilds](docs/provenance.md).

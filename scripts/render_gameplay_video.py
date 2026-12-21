@@ -39,7 +39,7 @@ def encode(renderer, path):
         "-c:v",
         "libx264",
         "-crf",
-        "17",
+        "19",
         "-preset",
         "medium",
         "-pix_fmt",
@@ -58,8 +58,8 @@ def encode(renderer, path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--graph", type=Path, required=True)
-    p.add_argument("--trace", type=Path, required=True)
+    p.add_argument("--graph", type=Path)
+    p.add_argument("--trace", type=Path)
     p.add_argument("--episode", type=int, default=0, help="zero-based index in a series")
     p.add_argument("--config", type=Path, help="optional presentation JSON")
     p.add_argument("--output", type=Path, help="silent H.264 MP4")
@@ -72,13 +72,21 @@ def main():
         p.error("use --frame and --png together")
     if not (args.dry_run or args.output or args.poster or args.png):
         p.error("choose --dry-run, --output, --poster or --frame with --png")
-    replay = Replay(args.graph, args.trace, read(args.config) if args.config else {}, args.episode)
+    config = read(args.config) if args.config else {}
+    root = Path(__file__).resolve().parents[1]
+    graph = args.graph or (root / config["graph"] if "graph" in config else None)
+    trace = args.trace or (root / config["trace"] if "trace" in config else None)
+    if not graph or not trace:
+        p.error("provide --graph and --trace or specify both in the config")
+    replay = Replay(graph, trace, config, args.episode)
     print(
         json.dumps(
             {
                 "city": replay.city,
+                "graph_sha256": replay.net.fingerprint,
                 "fps": FPS,
                 "frames": replay.frames,
+                "hide_cuts": replay.hide_cuts if replay.hiding else [],
                 "cuts": replay.cuts,
                 "stats": replay.stats,
             },

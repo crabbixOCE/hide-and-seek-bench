@@ -217,7 +217,10 @@ def _question_gain(network, observation, action):
     if action.get("type") not in clues.COSTS:
         return None
     candidates = observation["candidates"]
-    answers = Counter(clues.answer(network, action, observation["positions"],
+    positions = observation["positions"]
+    if action["type"] == "ask_relative" and len(positions) == 1:
+        positions = [positions[0], observation["start"]]
+    answers = Counter(clues.answer(network, action, positions,
                                    observation["last_moves"], observation["active_seeker"], sid)
                       for sid in candidates)
     return sum(-(count / len(candidates)) * math.log2(count / len(candidates)) for count in answers.values())
@@ -260,3 +263,20 @@ def baseline_hider_action(network, observation):
         if action.get("type") != "pass":
             return dict(action)
     return {"type": "pass"}
+
+
+def baseline_hide_transit(network, observation):
+    """Choose the next edge toward a far reachable stop, then lock on arrival."""
+    from .routing import routes
+
+    here, start = observation["hiding_stop"], observation["start"]
+    distances, previous = routes(network, start, 0)
+    target = min((s for s, t in distances.items()
+                  if s != start and t <= observation["hide_budget_seconds"]),
+                 key=lambda s: (-distances[s], s))
+    while target in previous and previous[target] != here:
+        target = previous[target]
+    move = {"type": "hider_move", "to": target}
+    if target in previous and move in observation["legal_actions"]:
+        return move
+    return {"type": "lock_in"}

@@ -2,10 +2,10 @@
   "duration": 60,
   "intro": 9,
   "outro": 7,
-  "agents": "Reference seeker   ×   Automated hider",
-  "subtitle": "HSL GTFS timetable   /   413 stops   /   21 Dec 2026",
+  "seeker": "Reference policy",
+  "hider": "Automated policy",
+  "subtitle": "413 GTFS stops",
   "credit": "Adapted from HSL GTFS   ·   © HSL 2026   ·   CC BY 4.0",
-  "verification": "Separate Harbor controls passed",
   "theme": {"candidate": "#ffdb72", "seeker": "#50ead8", "hider": "#ff8979"},
   "outro_camera": {"center_m": [355, 325], "zoom": 1.95},
   "events": {

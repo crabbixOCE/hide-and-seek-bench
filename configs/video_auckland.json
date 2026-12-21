@@ -1,0 +1,61 @@
+{
+  "graph": "datasets/auckland_isthmus_2026-12-18.json",
+  "trace": "experiments/solo/auckland_llm/astra_vs_sol.json",
+  "graph_sha256": "74fdbb428b3442b5178173546cb2913d5006a33a5cdf8ff9b9ec88254392f558",
+  "city": "Auckland Isthmus",
+  "duration": 60,
+  "intro": 6.4,
+  "escape": 11,
+  "outro": 5.4,
+  "seeker": "GPT-6.3 Astra",
+  "hider": "GPT-6.2 Sol",
+  "seeker_name": "Astra",
+  "hider_name": "Sol",
+  "credit": "Adapted from Auckland Transport GTFS   ·   CC BY 4.0",
+  "landmarks": {
+    "s_ced2bf6bead3ff37": "Queens Arcade",
+    "s_8839caf6ad8d02b3": "Meadowbank Station",
+    "s_0bf188526434c165": "Glen Innes Station",
+    "s_79a4cc4f061ca63c": "Newmarket Station",
+    "s_c661f0a080671c19": "Kepa Road",
+    "s_7acc458b43bb2015": "Remuera Shopping Centre",
+    "s_08e0690b8136d87c": "Tahapa Crescent",
+    "s_b3b6fd6f17a56e9b": "Temple Street",
+    "s_d9c25daeedaabd21": "Mount Carmel School",
+    "s_f6e3661a91237443": "Bonnie Brae Reserve"
+  },
+  "stops": {
+    "s_41a8fae6ec0028a9": "Waitemata Train Station",
+    "s_2da93b3171fafd82": "Orakei Train Station",
+    "s_09363246ea0f2d32": "Meadowbank Station",
+    "s_5ae878cd7c4d74ca": "Mount Carmel School"
+  },
+  "escape_camera": {
+    "1": {"center_m": [1000, 3000], "zoom": 3.2},
+    "4": {"center_m": [3410, 1720], "zoom": 11.5}
+  },
+  "events": {
+    "1": {"dwell": 1.3, "title": "Astra leaves Queens Arcade", "callout": "First, a 1m 49s walk to Waitemata Train Station."},
+    "2": {"dwell": 1.2, "title": "Next stop, Parnell"},
+    "3": {"dwell": 1.2, "through": 6, "title": "On to Clovernook Road", "callout": "Detour adds 3 minutes to the ride to Newmarket."},
+    "7": {"dwell": 2.4, "title": "Which way from Clovernook Road?"},
+    "8": {"dwell": 1.3, "title": "Back to Westfield Newmarket"},
+    "9": {"dwell": 1.5, "through": 11, "camera": {"center_m": [1440, 2450], "zoom": 2.35}, "title": "Astra doubles back on foot", "callout": "Congestion adds 90 seconds to each of two walks."},
+    "12": {"dwell": 2.6, "through": 35, "title": "East to Kepa Road", "callout": "Astra rules out 15 more stops along the way."},
+    "36": {"dwell": 2.3, "title": "Which way from Kepa Road?"},
+    "37": {"dwell": 2.3},
+    "38": {"dwell": 1.2, "title": "Astra crosses to another Kepa Road stop"},
+    "39": {"dwell": 1.8, "through": 46, "camera": {"center_m": [2750, 1610], "zoom": 3.3}, "title": "Back west to Upland Road", "callout": "Detour costs 3 minutes. Interference is still active."},
+    "47": {"dwell": 1.2, "title": "Astra clears Interference", "callout": "90 seconds now avoids a 3-minute penalty on the next clue."},
+    "48": {"dwell": 2.2, "title": "Warmer or colder at Upland Road?"},
+    "49": {"dwell": 2.3, "title": "Is Sol in the same 2 km grid cell?"},
+    "50": {"dwell": 1.2, "title": "Astra switches stops on Upland Road"},
+    "51": {"dwell": 1.5, "title": "A long wait for the 781"},
+    "52": {"dwell": 1.5, "through": 55, "camera": {"center_m": [4100, 1600], "zoom": 3.8}, "title": "Through Meadowbank to Glen Innes", "callout": "Astra rides past the cluster of seven possible stops."},
+    "56": {"dwell": 1.5, "through": 67, "title": "Back towards Meadowbank", "callout": "Astra walks between rides, then takes the 782 west."},
+    "68": {"dwell": 1.9, "through": 74, "camera": {"center_m": [3610, 1660], "zoom": 14}, "title": "Astra checks the last seven stops", "callout": "Six visits narrow the search to Bonnie Brae Reserve."},
+    "75": {"dwell": 1.7, "through": 77, "title": "One stop left. Can Astra reach it?", "callout": "A 45m 53s wait for the 782 to Tahapa Crescent."},
+    "78": {"dwell": 1.2, "through": 79, "camera": {"center_m": [3470, 1530], "zoom": 18}, "title": "The 782 to Mount Carmel School", "callout": "A 10-second walk connects Astra to the final ride."},
+    "80": {"title": "Last ride to Bonnie Brae Reserve"}
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1017">
+  <title>Transit Seek Bench · Interactive replay &amp; playable demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo/style.css">
+  <script defer src="demo/engine.js"></script>
+  <script defer src="demo/map.js"></script>
+  <script defer src="demo/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M6 26V14Q6 6 14 6H26M6 26L26 6M16 16L26 26"/><g fill="#0a1017"><circle cx="6" cy="26" r="4"/><circle cx="26" cy="6" r="4"/><circle cx="26" cy="26" r="4"/></g></svg>
+    Transit Seek <span>Bench</span></div>
+  <nav aria-label="Mode"><button id="replay" aria-pressed="true">Replay explorer</button><button id="play" aria-pressed="false">Try Seeker</button></nav>
+  <div class="links"><button id="guide">How to play</button><a href="https://github.com/crabbixoce/hide-and-seek-bench">GitHub ↗</a></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1 id="city">Auckland Isthmus</h1><div id="meta">Loading network…</div></div>
+    <div id="matchBox"><label for="match">Recorded match · Seeker vs Hider</label>
+      <select id="match">
+        <option value="astra-vs-sol">Auckland · Solo Timed Hiding · GPT-6.3 Astra vs GPT-6.2 Sol</option>
+        <option value="game-3">Auckland · 9h · GPT-6.3 Astra vs GPT-6.2 Sol</option>
+        <option value="game-1">Auckland · 9h · GPT-6.1 Terra vs GPT-6.2 Sol</option>
+        <option value="game-2">Auckland · 9h · GPT-6.2 Sol vs GPT-6.1 Terra</option>
+        <option value="smoke">Helsinki · Solo Reference Capture</option>
+      </select>
+    </div>
+    <div id="playBox" hidden>
+      <select id="region" aria-label="Playable city"><option value="auckland">Auckland Isthmus</option><option value="helsinki">Helsinki</option></select>
+      <button id="restart">New game</button>
+    </div>
+  </div>
+  <p id="loading" role="status">Loading recorded turns…</p>
+  <div class="layout" id="board" hidden>
+    <div class="panel" id="mainPanel">
+      <div id="metrics">
+        <div><label>Local clock</label><strong id="clock"></strong></div>
+        <div><label>Candidates</label><strong id="count"></strong></div>
+        <div title="Average log₂ reduction in candidate count per question"><label>Bits / question</label><strong id="bits"></strong></div>
+        <div title="Elapsed after one candidate remained, compared with the fastest solo journey at that time"><label>Post-ID / Oracle</label><strong id="oracle"></strong></div>
+      </div>
+      <div id="scene">
+        <canvas id="map" aria-label="Projected stops, seeker paths and clue geometry. Connected stops are also listed below."></canvas>
+        <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit city" aria-label="Fit city"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+        <button id="locate">Find me</button>
+        <div id="tip" hidden></div>
+      </div>
+      <div class="legend">
+        <span class="player"><b>1</b> Seeker</span><span class="player second" id="two"><b>2</b> Seeker</span>
+        <span><i></i> Candidate</span><span class="out"><i></i> Eliminated</span>
+        <label class="switch"><input type="checkbox" id="reveal"> Reveal hider</label>
+      </div>
+      <div id="secret" hidden></div>
+      <div id="transport">
+        <strong id="phase" hidden></strong>
+        <div id="track"><div id="ticks"></div><input type="range" aria-label="Replay turn" id="scrub" min="0" value="0"></div>
+        <div class="controls">
+          <button id="back" aria-label="Previous turn">❮</button><button id="start" class="primary">▶ Play</button><button id="next" aria-label="Next turn">❯</button>
+          <select id="speed" aria-label="Playback speed"><option>1×</option><option>2×</option><option>4×</option><option>8×</option></select>
+          <button id="jump">Next clue ↦</button>
+          <span id="turn"></span>
+        </div>
+      </div>
+      <div id="playTools" hidden>
+        <div class="row"><strong id="here"></strong><button id="hintButton" aria-pressed="false">Show hint</button></div>
+        <div id="hint" hidden></div>
+        <div id="instruction">Ask a question or move to a linked stop. Arrive at the hider before time runs out.</div>
+      </div>
+      <div id="outcome" role="status" hidden></div>
+    </div>
+    <aside>
+      <section class="panel">
+        <div class="row"><h2>Questions</h2><span id="asked"></span></div>
+        <div id="questions"></div>
+        <div id="questionNote"></div>
+      </section>
+      <section class="panel">
+        <div class="row"><h2>Hider hand</h2><span id="resources"></span></div>
+        <div id="hand"></div>
+        <div class="detail"><label>Active curses</label><div id="curses"></div></div>
+        <div class="detail"><label>Played cards</label><div id="played"></div></div>
+        <div class="detail" id="bankBox"><label>Survival bonus</label><div id="bank"></div></div>
+      </section>
+    </aside>
+    <section id="travel" class="panel" hidden>
+      <div class="row"><h2>Connected stops</h2><span id="left"></span></div>
+      <div id="actions"></div>
+      <div id="moves"></div>
+    </section>
+    <section class="panel" id="history">
+      <div class="row"><h2>Turn feed</h2><span id="position"></span></div>
+      <ol id="feed" aria-live="polite"></ol>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  Adapted GTFS schedules from <a href="https://at.govt.nz/about-us/at-data-sources/general-transit-feed-specification/">Auckland Transport</a> and
+  <a href="https://www.hsl.fi/en/hsl/open-data">© HSL 2026, Helsinki Region Transport</a> under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Clipped, projected, pseudonymised and linked with estimated walks.
+  <a href="https://github.com/crabbixoce/hide-and-seek-bench/blob/main/docs/provenance.md">Data notes ↗</a>
+</footer>
+<dialog id="help">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>How to play</h2>
+  <p>The hider gets one hour from 08:00. We draw a random reachable non-hub stop. Find the stationary hider in 3 hours and up to 100 actions. Only arriving at the stop counts. A missed visit removes that stop. Try <b>Direction</b> first, then pick a connected stop.</p>
+  <p>Each truthful answer removes incompatible stops. Cooldowns count other completed turns. Relative compares the two seekers in archived Auckland recordings. In solo games it compares you with the starting hub. The Helsinki recording uses the earlier five-question rules.</p>
+  <p>Movement uses the earliest scheduled arrival, including waits, or a faster walk. An action beyond the deadline ends play. Use Find me to zoom in, drag to pan, or choose from the list.</p>
+  <p>Every solo clue grants resources, draws and permanent survival credit. Direction pays 9 minutes, Match and Radius pay 6, others pay 3. Minimise elapsed time plus credit. The bank never changes departures.</p>
+  <p>Cards arm after the current turn. Detour delays the next move and Interference the next question by 3 minutes. Congestion adds 90 seconds to two moves. Clearing costs 90 seconds. Ward blocks one personal clear. Supply grants two resources and Recon draws twice.</p>
+  <p>Reveal hider shows Sol’s escape route. The archived Auckland games use two alternating seekers, nine hours and no survival bonus. Timeline marks indicate questions. Post-ID compares time since identification with a solo journey ignoring curses and other turns.</p>
+  <p>This is a local simulation. The reveal switch hides the marker, but anyone inspecting the page can read the secret.</p>
+</dialog>
+</body></html>
