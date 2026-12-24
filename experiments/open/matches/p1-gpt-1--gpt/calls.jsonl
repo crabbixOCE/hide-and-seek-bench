@@ -1,0 +1,57 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.15}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The south-east quadrant still leaves many destinations. A follow-up question is likely, so I'll add three minutes to it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "A quadrant from Symonds Street will separate the main outbound corridors before I commit to a bus."}, "error": null, "seconds": 2.07}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.7}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "With over nine kilometres to cover, the seeker will need transport. A three-minute delay could cost them a departure."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "9000", "why": "Nine kilometres separates the inner suburbs from distant southern and eastern destinations where a train may be faster."}, "error": null, "seconds": 1.81}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Station", "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1049", "within_m": 3500, "limit": 35}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.7}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "The seeker is still at the starting stop with a detour pending. I'll build up power for the next few questions."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S471", "why": "Glen Innes is closer for eastern stops, while much of the southern fringe is closer to Symonds Street."}, "error": null, "seconds": 2.95}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1964", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S651", "why": "The detour still leaves time to catch the 09:34 train serving both the eastern and southern search areas."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Sylvia Park Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1964", "to_stop": "S1517", "why": "Sylvia Park sits just beyond the nine-kilometre boundary. A quadrant here will separate Ōtāhuhu, the eastern suburbs and the industrial areas."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 11.98}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker has reached Sylvia Park but still needs to narrow down the area north-east of the station. I'll slow the next question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The station is near the middle of the remaining arc of stops, so a direction here should identify the next local corridor."}, "error": null, "seconds": 2.19}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1085", "within_m": 2700, "limit": 65}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.96}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Leaving the train platform and catching a connection could take two moves. Congestion delays both."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S471", "why": "This splits the northeast sector between the Panmure side and stops nearer Glen Innes, helping choose where to leave the train."}, "error": null, "seconds": 2.59}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1516", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1516", "why": "Changing platforms now fits both congestion delays before the 10:22 northbound train."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2426", "from_stop": "S1516"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2426", "to_stop": "S471", "why": "Glen Innes is the closer rail hub for the remaining stops and has local buses toward the coast."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Point England"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1147", "within_m": 1150, "limit": 48}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 14.38}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker has reached Glen Innes and ruled out route 74. I'll delay their next move by three minutes while they search locally."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "74", "why": "Route 74 covers the long line of eligible stops through Point England and toward Panmure."}, "error": null, "seconds": 2.16}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S416", "within_m": 2000, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.91}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "The seeker hasn't moved since the last detour. Supply leaves enough power to play both remaining delay cards if needed."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S230", "why": "Caen Road should be closer for the remaining Panmure and southern Pilkington Road stops, while Glen Innes favours route 76."}, "error": null, "seconds": 2.25}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1401", "route": "76", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2638"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1277", "within_m": 1500, "limit": 25}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.62}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker still has more than two kilometres to cover. I'll slow their next question while the detour covers their next move."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2070", "why": "This radius includes all the likely route 76 stops but excludes most of Glendowie, including Glendowie College and Roberta Reserve."}, "error": null, "seconds": 2.26}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S508", "within_m": 1000, "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1401", "route": "744", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1401", "why": "The 10:46 bus reaches Glendowie directly, and the short walk fits even with the detour."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2587", "from_stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1401", "after": "08:20", "route": "744", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1584", "from_stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2587", "to_stop": "S1243", "why": "Riddell Road covers several eligible stops within 100 metres, including the Rochdale Avenue junction and one Grantham Road stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S475", "why": "Glendowie College is just 104 metres away, narrowly outside the last check and reachable from the morning bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1255", "why": "This checks both Colchester Avenue stops on the way north along the morning 744 route."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1256", "why": "Whitehaven Road is the last pair of stops on the 744 before it crosses north of the starting point."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S508", "why": "Grantham Road is the next unchecked stop east and an easy walk from the 08:54 arrival."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 25.63}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

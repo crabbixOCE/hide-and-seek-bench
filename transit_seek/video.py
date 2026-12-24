@@ -2,13 +2,13 @@
 
 import json
 from bisect import bisect_right
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 from .game import Game, Network, Rules
 from .metrics import measure
 from .runner import RESULTS_FORMAT, verify_replay
-from .solo import replay_start
+from .solo import Solo
 
 FPS = 30
 
@@ -95,21 +95,6 @@ def scheduled_wait(schedule, edges, event, elapsed):
     return departure - now
 
 
-def hiding_turns(game, schedule, edges):
-    # replay_start has already checked the private path, including auto-lock.
-    # Hold the opening hand fixed until the first hunt action.
-    opening = State.snapshot(game)
-    before = replace(opening, seconds=0)
-    for event in game.hiding_events:
-        if event["type"] == "lock_in":
-            after = replace(before, seconds=opening.seconds)
-        else:
-            after = replace(before, seconds=event["arrive_elapsed"], positions=(event["to"],))
-        wait = scheduled_wait(schedule, edges, event, before.seconds)
-        yield Turn(event, before, after, (), wait, {})
-        before = after
-
-
 def replay_turns(game, result, schedule, edges, overrides):
     before = State.snapshot(game)
     for index, event in enumerate(result["events"], 1):
@@ -173,57 +158,21 @@ class Replay:
         self.rules = Rules(**(rules or {}))
         self.target = result["target"]
         self.reason = result["reason"]
-        self.hide_budget = result.get("hide_budget_seconds", 0)
         self.schedule = self.net.data.get("schedule", {})
         edges = {(e["from"], e["to"]): e for e in self.net.data["edges"]}
         game = (
-            replay_start(self.net, result)
+            Solo(self.net, result["seed"], self.rules, target=self.target, prior=result["prior"])
             if self.solo
             else Game(self.net, result["seed"], self.rules, target=self.target)
         )
-        self.hiding = list(hiding_turns(game, self.schedule, edges)) if self.hide_budget else []
         self.turns = list(replay_turns(game, result, self.schedule, edges, self.config.get("events", {})))
-        if self.hiding:
-            # The legacy evaluator assumes a fixed target and a baseline hider.
-            # Validate the full two-player recording with its actual card choices.
-            if game.result() != result:
-                raise ValueError("timed solo replay mismatch")
-            self.stats = {
-                "initial": len(self.turns[0].before.candidates),
-                "remaining": len(game.candidates),
-                "captured": result["captured"],
-                "questions": game.questions,
-                "elapsed_s": game.elapsed,
-                "hide_s": game.hide_elapsed,
-                "seek_s": game.elapsed - self.hide_budget,
-                "banked_s": game.bonus,
-                "survival_s": result["survival_seconds"],
-                "cards_played": result["hider_cards_played"],
-            }
-        else:
-            self.stats = measure(self.net, result, self.rules)
+        self.stats = measure(self.net, result, self.rules)
         zone = (self.schedule.get("timezone") or "").split("/")[-1].replace("_", " ")
         self.city = self.config.get("city", zone or Path(graph).stem.replace("_", " ").title())
-        default_duration = max(60, 16 + 1.5 * len(self.turns) + len(self.hiding))
+        default_duration = max(60, 16 + 1.5 * len(self.turns))
         self.frames = round(self.config.get("duration", default_duration) * FPS)
         self.intro = round(self.config.get("intro", 9) * FPS)
         self.outro = round(self.config.get("outro", 7) * FPS)
-        self.hide_cuts = [self.intro]
-        if self.hiding:
-            # Give short transfers a readable minimum and hold on lock-in.
-            weights = [
-                2 if t.event["type"] == "lock_in" else 1.35 if t.event["mode"] == "transit" else 1
-                for t in self.hiding
-            ]
-            frames = round(FPS * self.config.get("escape", max(11, len(weights))))
-            spare = frames - len(weights)
-            if spare < 0:
-                raise ValueError("increase escape duration to fit hiding events")
-            total = sum(weights)
-            used = 0
-            for j, weight in enumerate(weights, 1):
-                used += weight
-                self.hide_cuts.append(self.intro + j + round(spare * used / total))
         self.scenes = []
         while len(self.scenes) < len(self.turns):
             first = len(self.scenes)
@@ -265,11 +214,11 @@ class Replay:
                 weights.append(1.5)
             else:
                 weights.append(0.7)
-        free = self.frames - self.hide_cuts[-1] - self.outro - sum(fixed.values())
+        free = self.frames - self.intro - self.outro - sum(fixed.values())
         total = sum(w for i, w in enumerate(weights) if i not in fixed)
         if min(self.intro, self.outro, free) < 0 or (not total and free):
             raise ValueError("intro, outro and event dwell times do not fit duration")
-        cuts = [self.hide_cuts[-1]]
+        cuts = [self.intro]
         used = 0
         for i, weight in enumerate(weights):
             if i in fixed:
@@ -283,15 +232,10 @@ class Replay:
         return cuts
 
     def locate(self, frame):
-        """Hunt indices stay zero-based. The escape occupies -len(hiding)..-1."""
-
         if not 0 <= frame < self.frames:
             raise ValueError("frame outside replay")
         if frame < self.intro:
-            index, start, end = -len(self.hiding) - 1, 0, self.intro
-        elif frame < self.cuts[0]:
-            j = bisect_right(self.hide_cuts, frame) - 1
-            index, start, end = j - len(self.hiding), self.hide_cuts[j], self.hide_cuts[j + 1]
+            index, start, end = -1, 0, self.intro
         else:
             index = bisect_right(self.cuts, frame) - 1
             start = self.cuts[index]

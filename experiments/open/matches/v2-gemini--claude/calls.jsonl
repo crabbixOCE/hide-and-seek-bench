@@ -1,0 +1,172 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 20, "near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Glendowie"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Waikowhai"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Blockhouse Bay"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "St Heliers"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Karanga-a-Hape"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:02", "limit": 10, "stop": "S1402"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:02", "limit": 10, "stop": "S1427"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:03", "limit": 10, "stop": "S1451"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:01", "limit": 10, "stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:07", "limit": 10, "stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:07", "limit": 10, "stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1402", "trip": "T1173"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1427", "trip": "T1250"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S651", "trip": "T1102"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S652", "trip": "T1145"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S736", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 10, "stop": "S480"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S472", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S480", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Riddell"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Karaka Bay"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 10, "stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:31", "limit": 10, "stop": "S1450"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:31", "limit": 10, "stop": "S1426"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S21", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1584"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1564"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 15, "stop": "S21"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 15, "stop": "S17"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:42", "limit": 10, "stop": "S1336"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:47", "limit": 10, "stop": "S1440"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:42", "limit": 10, "stop": "S736"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Rosebank"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1336", "trip": "T1508"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1440", "trip": "T1766"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1668", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S1668"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 20, "near": "S736", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 5, "name": "Avondale Train Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 5, "name": "Onehunga Train Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 5, "name": "Mt Albert Train Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 20, "near": "S237", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S237"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S637"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Halsey Drive"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S549", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1427", "trip": "T1334"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S549"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S550"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S778", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1427", "why": "Walking to Stop B Grafton Bridge to catch the outbound 25L bus to the remote southwest Lynfield peninsula, far from all train stations."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"to_stop": "S778", "trip": "T1334", "why": "Riding the 25L all the way down to Manukau Domain on the southern tip of Lynfield, over 9 km from the start and more than 4.3 km from any train station."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Locking in at Manukau Domain (S778), an isolated stop on the Manukau Harbour over 9.2 km from the start and 4.4+ km from every train station, reachable primarily by the slow 25L bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "Central start; station question partitions the isthmus well."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Train Station", "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S652", "after": "09:10", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S652", "why": "Catch southbound train toward the area beyond 5 km."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1769", "from_stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1769", "to_stop": "S386", "why": "Ellerslie is central to the southeastern ring where the hider likely is."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 18.49}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "none", "why": "Keeping veto to deny a high-value question later when the seeker gets closer; no need to play a card while the seeker is stranded out of range at Ellerslie."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "From Ellerslie, the nearest-station answer narrows to a southern/eastern sector."}, "error": null, "seconds": 8.06}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.44}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'no' to reach(Avondale) truthfully—this actively misleads the seeker away from the southwest/west and lets us draw 2 cards while saving our veto."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "none", "why": "Keeping a second veto over bonus5 because vetoing a 10-minute question or key narrowing question saves far more than 5 minutes, and we have room in our 4-card hand."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "reach", "value": "Avondale", "why": "Hider is >5 km from both city and Ellerslie: west, far east or far south. Reachability of Avondale separates west from the others."}, "error": null, "seconds": 10.9}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Sylvia Park Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.48}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'no' to reach(Otahuhu) truthfully; we are far from Otahuhu and this lets us draw 2 more cards while saving both vetoes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "move_along", "play": "none", "why": "Keeping move_along in hand for later when the seeker is trying to triangulate near Lynfield; playing it at a train station would be easily bypassed by riding one stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "reach", "value": "Otahuhu", "why": "Remaining regions are far east (St Heliers/Glendowie) or far south (Otahuhu/Mangere); Otahuhu reachability splits them."}, "error": null, "seconds": 17.99}
+{"role": "seeker", "tool": "departures", "args": {"limit": 20}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S386", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1425", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1400", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2264", "from_stop": "S1400"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S18", "within_m": 100}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2264", "to_stop": "S18", "why": "Head into the Kohimarama/St Heliers/Glendowie zone that fits all answers so far."}, "error": "you cannot board that trip here at or after your current time", "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1400", "why": "Board the 782 bus toward Kohimarama."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2264", "to_stop": "S18", "why": "Head into the Kohimarama/St Heliers/Glendowie zone that fits all answers so far."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 26.06}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'no' truthfully to radar(2000) from Kohimarama Road—the seeker is over 13 km away in the wrong direction and has already burned 98 minutes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus15", "play": "none", "why": "Keeping bonus15 for 15 guaranteed endgame minutes, filling our 4-card hand; saving move_along for when the seeker is actually near us rather than wasting it as they leave Kohimarama."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "2000", "why": "Confirm the hider is in the eastern bays region around here."}, "error": null, "seconds": 18.74}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.21}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'out of range' truthfully to station from Kohimarama Road, letting us draw 3 cards while the seeker remains 13 km away."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "10:53", "limit": 10, "stop": "S18"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S18", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "close_route", "play": "move_along", "why": "Keeping close_route (to shut down 25L later when the seeker approaches Lynfield) and playing move_along to prevent the seeker from asking another question from Kohimarama while keeping our 4-card hand at two vetoes, close_route, and bonus15."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "Not within 2 km; checking whether the hider is still east (Glendowie side) or far away west/south."}, "error": null, "seconds": 39.74}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Blockhouse Bay", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mangere", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Hillsborough", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S19", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S18", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2638", "from_stop": "S18"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1043", "within_m": 900, "route": "76"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1044", "after": "11:15", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1043", "after": "11:15", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2638", "to_stop": "S131", "why": "Hider is >5 km from all my positions, so southwest; heading for the western train line via Orakei."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1043", "why": "Catch westbound train."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2762", "from_stop": "S1043"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2762", "to_stop": "S130", "why": "Avondale is a good base for the southwest (Blockhouse Bay, Lynfield, Hillsborough)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark Avondale for a later thermometer."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 42.1}
+{"role": "hider", "tool": "answer", "args": {"choice": "veto", "why": "Vetoing radar(5000) from Avondale Station to deny the seeker's first positive hit of the game, waste 10 minutes, and push the next radar cost up to 15 minutes with under two hours left."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "5000", "why": "Test whether the hider is in the Blockhouse Bay/Lynfield/Hillsborough area around Avondale."}, "error": null, "seconds": 8.69}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S130", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S197", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S196", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1318", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T3210", "from_stop": "S1318"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1318", "why": "Board 67A toward Mt Roskill."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1393", "within_m": 50}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1749", "within_m": 50}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T3210", "to_stop": "S1749", "why": "Move ~2.6 km east-southeast from the Avondale thermometer mark."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.26}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'warmer' to this cheap 3-minute thermometer rather than wasting our last veto; this lets us draw 2 cards and gives us an opportunity to play close_route if needed."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S1749", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "12:19", "limit": 10, "stop": "S1749"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "none", "why": "Keeping bonus10 to bring our guaranteed bonus to 25 minutes; holding close_route so we don't tip off our route before the seeker narrows down Lynfield."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Is the hider nearer Mt Roskill than Avondale?"}, "error": null, "seconds": 20.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1750", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "24B", "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "New mark at Mt Roskill Woolworths to test east vs west next."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T3310", "from_stop": "S1749"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S920", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T3310", "to_stop": "S920", "why": "Move ~2 km southeast for a thermometer reading toward Hillsborough/Mt Roskill south."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 21.95}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'colder' truthfully to the 6-minute thermometer; saving our veto for a higher-cost question like radar(5000), station, or clue, and drawing 2 more cards."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S920", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "12:44", "limit": 10, "stop": "S921"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "close_route", "route": "67A", "why": "Closing 67A to block the 12:59 westbound bus out of Mount Roskill School Campus (forcing a 30-minute wait until the 13:14 67B) while keeping a second veto alongside bonus15 and bonus10."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Is the hider east (Mt Roskill/Hillsborough) or west (Lynfield/New Windsor)?"}, "error": null, "seconds": 34.62}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S921", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S920", "within_m": 800}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S835", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S28", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T3315", "from_stop": "S28"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1667", "within_m": 1200, "route": "27W"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "68", "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S920", "within_m": 1500, "route": "25B"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S330", "after": "12:50", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S329", "after": "12:50", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S329", "why": "Hider lies in the New Windsor/Lynfield wedge; 25B runs there."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T3500", "from_stop": "S329"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 43.39}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Using the wait for the bus: compares here vs Woolworths Mt Roskill to split the wedge."}, "error": "call start_thermometer first, then travel", "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark here before riding into Lynfield."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "wait", "args": {"minutes": 9, "why": "Wait for 25B."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T3500", "to_stop": "S569", "why": "Haycock Ave is central to the remaining Lynfield/New Windsor wedge."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.73}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'no' truthfully to radar(1000) from Haycock Avenue with under 30 minutes left; this gives us 2 card draws to hunt for more bonus minutes while keeping both vetoes ready."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "veto", "keep": "bonus10", "play": "none", "why": "Keeping bonus10 (discarding one veto) to raise our guaranteed bonus to 35 minutes with under 30 minutes left in the hunt, while keeping one veto to block any final narrowing question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "1000", "why": "Check whether the hider is within 1 km of the wedge's centre."}, "error": null, "seconds": 18.4}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.22}
+{"role": "hider", "tool": "departures", "args": {"after": "13:39", "limit": 10, "stop": "S569"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "13:39", "limit": 10, "stop": "S764"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answering 'warmer' truthfully with under 21 minutes left—the seeker is 1.8 km away with no direct bus to Manukau Domain, so we can safely draw 2 cards to try for a fourth bonus card."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "veto", "keep": "bonus5", "play": "none", "why": "Keeping bonus5 and discarding veto to lock in 40 guaranteed bonus minutes; with under 21 minutes left and the seeker 1.8 km away with no direct bus to Manukau Domain, they cannot reach us by 14:00."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Splits the remaining north cluster (Stoddard Rd) from the south cluster (Lynfield south)."}, "error": null, "seconds": 25.13}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S433", "within_m": 1200, "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S292", "why": "Commodore Drive fits every answer (>1 km from Haycock, warmer vs Denbigh, poor links to Avondale/Otahuhu)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S631", "why": "Last-minute try at the nearest neighbouring candidate stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "wait", "args": {"minutes": 1, "why": "Time is up; let the clock run out."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 18.75}

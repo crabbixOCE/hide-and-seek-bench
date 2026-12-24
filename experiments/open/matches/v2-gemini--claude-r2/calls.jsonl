@@ -1,0 +1,87 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.06}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "bonus15", "play": "none", "why": "Keep bonus15, the highest value bonus card drawn, to maximize final score."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "Station question narrows the hider to a Voronoi cell around a station, or tells us they're beyond 5 km."}, "error": null, "seconds": 6.4}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Train Station", "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "after": "09:10", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S651", "why": "Get to the train to reach a more southern/central vantage point."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1719"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1827", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1827", "to_stop": "S1085", "why": "Panmure is central to the southeast portion of the >5km region; a station question there will tell if the hider is east/south or west."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 21.86}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1085", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "veto", "play": "none", "why": "Keep veto to deny a high-value or expensive question later; closing E-W at Panmure might just push the seeker onto bus 74 toward Onehunga and closer to us."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "Check which station the hider is nearest, if within 5 km of Panmure."}, "error": null, "seconds": 19.04}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1084", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1085", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1964", "to_stop": "S1050", "why": "Check the southern possibility (Onehunga/Mangere/Otahuhu) with a radar from Otahuhu before committing west."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.66}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Let the seeker burn their one-time 5000m radar on a 'no' from far away in Otahuhu, and draw 2 cards."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "veto", "play": "none", "why": "Keep a second veto over bonus5; a veto can waste 10+ minutes of seeker time and deny key endgame information."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "5000", "why": "Hider is >5km from both K Rd and Panmure; a 5km radar here tests the southern region."}, "error": null, "seconds": 12.99}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1049", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2426", "from_stop": "S1049"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2456", "from_stop": "S1049"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S980", "after": "10:36", "route": "O-W", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2426", "to_stop": "S943", "why": "Hider is >5km from K Rd, Panmure and Otahuhu, so most likely in the west; Mt Albert is a central western vantage point."}, "error": "you cannot board that trip here at or after your current time", "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1049", "why": "Switch to the westbound platform."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2426", "to_stop": "S943", "why": "Hider is >5km from K Rd, Panmure and Otahuhu, so most likely in the west; Mt Albert is a central western vantage point."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 21.17}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Answer 'out of range' to draw 3 cards and save both vetoes for positive or high-information questions like clue or in-range station/radar."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "bonus15", "play": "none", "why": "Keep the second bonus15 to reach 30 bonus minutes held alongside two vetoes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "From Mt Albert, the station answer should pin the hider to a western station cell."}, "error": null, "seconds": 21.31}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mangere", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Howick", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "New Lynn", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Henderson", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "St Heliers", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glendowie", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Lynfield", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Hillsborough", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S943", "within_m": 500, "limit": 20}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S875", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S876", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2851", "from_stop": "S875"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Three Kings Plaza", "limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Royal Oak", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Free mark at Mt Albert so I can do a cheap thermometer from Three Kings."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S875", "why": "Board route 66 heading toward Three Kings/Royal Oak, the middle of the remaining region."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 43.36}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2851", "to_stop": "S1598", "why": "Three Kings is central to the remaining south-central/southwest region."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.02}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Let the seeker burn their one-time 2000m radar on a 'no' from Three Kings Plaza, draw 2 cards, and save both vetoes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1598", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "11:47", "stop": "S1598"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "veto", "keep": "bonus10", "play": "none", "why": "Lock in 40 guaranteed bonus minutes (two bonus15 and one bonus10) while keeping one veto for a critical question like clue, since the seeker still has no hits at 11:47."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "2000", "why": "Remaining region is the south-central/southwest band; 2km radar from Three Kings splits it."}, "error": null, "seconds": 28.54}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark Three Kings; heading east to Royal Oak to split the remaining east (Royal Oak/One Tree Hill) and west (Hillsborough/Waikowhai) pockets."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2960", "to_stop": "S1462", "why": "Royal Oak is ~2km east of Three Kings, enough for a thermometer splitting east vs west."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.52}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Never spend a veto on a cheap 3-minute thermometer; answer 'colder' to draw 2 cards and save the veto for an expensive or high-info question."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "move_along", "play": "move_along", "why": "Keep and immediately play move_along for free without losing any held cards, preventing the seeker from asking another question while waiting at Royal Oak."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Is the hider east (Royal Oak/One Tree Hill side) or west (Hillsborough/Waikowhai)?"}, "error": null, "seconds": 10.25}
+{"role": "seeker", "tool": "departures", "args": {"limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "27H", "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S596", "after": "12:10", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S595", "after": "12:10", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S595", "why": "Catch 27H south to Hillsborough/Waikowhai, the remaining southwest pocket."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T3096", "from_stop": "S595"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T3096", "to_stop": "S591", "why": "Hillsborough Heights is central to the remaining southwest coastal strip."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 22.31}
+{"role": "hider", "tool": "departures", "args": {"after": "12:49", "stop": "S591"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Let the seeker burn their one-time 1000m radar on a 'no', draw 2 cards, and save our veto for clue or a positive hit."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S591", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "12:49", "stop": "S590"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"discard": "none", "keep": "close_route", "play": "close_route", "route": "25L", "why": "Keep and immediately play close_route on 25L (the only westbound bus from Hillsborough Heights Village) for 30 minutes without losing any held bonus or veto cards."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "1000", "why": "Splitting the southwest strip around Hillsborough Heights."}, "error": null, "seconds": 51.29}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S591", "within_m": 3500, "limit": 200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S778", "within_m": 1500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S55", "within_m": 1500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S591", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S590", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S549", "why": "Only Halsey Drive/Manukau Domain (west) and Aldersgate Rd (east) fit every answer; the 25L closure points west."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S778", "why": "Check Manukau Domain, the other western candidate."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 35.76}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

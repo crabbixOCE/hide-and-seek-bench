@@ -1,0 +1,25 @@
+{
+ "seeker": "gemini-4-neon",
+ "hider": "gemini-4-neon",
+ "effort": "medium",
+ "reason": "caught",
+ "hunt_seconds": 7916,
+ "bank_seconds": 2160,
+ "score_seconds": 10076,
+ "questions": 8,
+ "tool_calls": {
+  "seeker": 70,
+  "hider": 36
+ },
+ "rejected": 1,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "hider": 0,
+  "seeker": 0
+ },
+ "wall_seconds": 521,
+ "journey": "p1-hide-gemini-1"
+}

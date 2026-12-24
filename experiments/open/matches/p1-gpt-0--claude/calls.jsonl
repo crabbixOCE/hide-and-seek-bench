@@ -1,0 +1,53 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.96}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The southwest quadrant still covers many stops. Another question is likely, so I’ll add three minutes to it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Start with a quadrant to halve the search space."}, "error": null, "seconds": 2.3}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.72}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker now knows they need to travel several kilometres. Delaying departure could cost them a useful bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3000", "why": "Check whether hider is near (within 3 km) or far out southwest."}, "error": null, "seconds": 2.31}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "25B", "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 15}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1540", "from_stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1427", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1427", "why": "Outbound Dominion Rd buses leave from Stop B; head southwest."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2020", "from_stop": "S1427"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2020", "to_stop": "S147", "why": "Move deep into the SW sector along Dominion Rd, then re-question."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 23.33}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "From Balmoral the seeker may change routes or walk to a connection. A three-minute delay could make them miss it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Re-triangulate from Balmoral."}, "error": null, "seconds": 2.52}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.0}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The next departure is already delayed. Interference will also slow the next attempt to narrow down the distance."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3500", "why": "Distinguish near Mt Roskill vs far Lynfield/New Lynn/Blockhouse Bay."}, "error": null, "seconds": 2.61}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.91}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Ruling out the 25B may prompt a transfer. Congestion can delay both legs of that journey."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "25B", "why": "25B covers Lynfield/Blockhouse Bay; a yes narrows hugely."}, "error": null, "seconds": 2.8}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "New Lynn", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "22N", "limit": 100}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2291", "from_stop": "S147"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2256", "to_stop": "S329", "why": "Get to Denbigh Ave junction, a hub toward Avondale (67A/B) and Lynfield, then re-question."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 18.38}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker has reached a junction with several bus options. A full three-minute delay now could disrupt a westbound connection."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Determine whether hider is toward Avondale (NW), Lynfield/Blockhouse Bay (W/SW), or Hillsborough (S)."}, "error": null, "seconds": 2.16}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "With a departure delay already in place, I can refill power and make room for a new card."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2500", "why": "Split near (Hillsborough/Lynfield edge) from far (Blockhouse Bay/Waikowhai coast)."}, "error": null, "seconds": 1.96}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S329", "within_m": 6000, "limit": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.01}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker has ruled out two routes but still needs to identify the right corridor. Their next question will cost three extra minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "25L", "why": "25L sweeps Hillsborough and Lynfield, much of the remaining SW zone."}, "error": null, "seconds": 2.25}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "27W", "limit": 100}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2481", "from_stop": "S329"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2481", "to_stop": "S736", "why": "Head to Blockhouse Bay, the main remaining SW area."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 14.23}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The direction has flipped, so the seeker may backtrack in short stages. Congestion delays the next two moves."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Locate hider relative to Blockhouse Bay."}, "error": null, "seconds": 2.54}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S736", "within_m": 1800, "limit": 150}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.54}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker has identified route 191. This may be the last chance to delay their approach to Terry Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "191", "why": "Remaining candidates in the narrow box are mostly 191 stops (Terry St, Maui Pomare, Mulgan) vs 24B Sunset Village."}, "error": null, "seconds": 2.07}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "191", "limit": 100}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1582", "why": "Only four 191 stops fit all clues; sweep them on foot starting with Terry St."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.65}

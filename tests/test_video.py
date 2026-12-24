@@ -17,75 +17,17 @@ class VideoTests(unittest.TestCase):
     def setUpClass(cls):
         cls.replay = Replay(HELSINKI, TRACE, read(ROOT / "configs/video_helsinki.json"))
 
-        config = read(ROOT / "configs/video_auckland.json")
-        cls.timed = Replay(ROOT / config["graph"], ROOT / config["trace"], config)
+        config = {
+            "trace": "experiments/nine_hour/game-1.json",
+            "events": {"1": {"title": "For a different match"}},
+            "landmarks": {"s_ced2bf6bead3ff37": "Queens Arcade"},
+        }
         cls.showcase = Replay(AUCKLAND, ROOT / "experiments/nine_hour/game-3.json", config)
-
-    def test_timed_hider_transit(self):
-        r = self.timed
-        data = read(ROOT / "experiments/solo/auckland_llm/astra_vs_sol.json")
-        self.assertEqual([t.event for t in r.hiding], data["hiding_events"])
-        self.assertEqual(r.target, "s_f6e3661a91237443")
-        self.assertEqual((r.intro, r.cuts[0], r.cuts[-1], r.frames), (192, 522, 1638, 1800))
-        self.assertEqual(r.locate(0), (-10, 0))
-        for j, t in enumerate(r.hiding):
-            self.assertEqual(r.locate(r.hide_cuts[j]), (j - 9, 0))
-            self.assertEqual(r.locate(r.hide_cuts[j + 1] - 1), (j - 9, 1))
-            self.assertEqual(t.progress(0)[0], t.before.seconds)
-            self.assertEqual(t.progress(1)[0], t.after.seconds)
-        self.assertEqual([t.wait for t in r.hiding], [0, 491, 0, 0, 393, 1260, 0, 50, 0])
-        self.assertEqual(
-            [t.after.seconds for t in r.hiding], [109, 960, 1140, 1167, 1680, 3060, 3070, 3120, 3600]
-        )
-        self.assertEqual(r.hiding[-1].before.positions, (r.target,))
-        self.assertEqual(r.turns[0].before.positions, (data["start"],))
-        self.assertEqual(r.turns[0].before.seconds, 3600)
-        self.assertEqual(r.locate(r.cuts[0]), (0, 0))
-        self.assertEqual(r.stats["initial"], 1681)
-        clues = [t for t in r.turns if "answer" in t.event]
-        self.assertEqual(
-            [(len(t.before.candidates), len(t.after.candidates)) for t in clues],
-            [(1675, 300), (285, 59), (59, 34), (29, 14), (14, 7)],
-        )
-        self.assertEqual([t.after.bonus for t in clues], [540, 1080, 1260, 1440, 1800])
-        self.assertEqual(
-            [t.event["hider_action"]["card"] for t in r.turns if "card" in t.event["hider_action"]],
-            [
-                "supply",
-                "detour",
-                "congestion",
-                "interference",
-                "detour",
-                "supply",
-                "congestion",
-                "interference",
-            ],
-        )
-        self.assertEqual(
-            (r.stats["seek_s"], r.stats["banked_s"], r.stats["survival_s"]), (15840, 1800, 17640)
-        )
-        self.assertEqual(clock(r.schedule["start_time_seconds"] + r.stats["elapsed_s"]), "13:24:00")
-        self.assertTrue(r.turns[-1].event["captured"])
-
-    def test_timed_tampering_rejected(self):
-        data = read(ROOT / self.timed.config["trace"])
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "bad.json"
-            data["hiding_events"][0]["seconds"] += 1
-            path.write_text(json.dumps(data))
-            with self.assertRaisesRegex(ValueError, "hiding replay mismatch"):
-                Replay(AUCKLAND, path)
-            data["hiding_events"][0]["seconds"] -= 1
-            data["events"][6]["reserve_seconds"] += 1
-            path.write_text(json.dumps(data))
-            with self.assertRaisesRegex(ValueError, "event mismatch"):
-                Replay(AUCKLAND, path)
 
     def test_showcase_matches_archive(self):
         r = self.showcase
         summary = read(ROOT / "experiments/nine_hour/summary.json")
         self.assertEqual(r.net.fingerprint, summary["graph_sha256"])
-        self.assertFalse(r.hiding)
         self.assertNotIn("events", r.config)
         self.assertEqual(r.stats["initial"], 1760)
         self.assertEqual(
@@ -132,13 +74,11 @@ class VideoTests(unittest.TestCase):
     def test_frames_are_seekable(self):
         from transit_seek.video_render import Renderer
 
-        for r in (self.showcase, self.replay, self.timed):
+        for r in (self.showcase, self.replay):
             renderer = Renderer(r)
             poster = renderer.poster()
             frames = [r.frames - 1, r.cuts[-2], r.cuts[1], r.cuts[0], 0]
-            if r.hiding:
-                frames.extend(r.hide_cuts)
-                frames.extend(r.cuts[j + 1] - 1 for j, t in enumerate(r.turns) if "answer" in t.event)
+            frames.extend(r.cuts[j + 1] - 1 for j, t in enumerate(r.turns) if "answer" in t.event)
             for frame in frames:
                 image = renderer.frame(frame)
                 self.assertEqual(image.size, (1280, 720))
@@ -148,7 +88,6 @@ class VideoTests(unittest.TestCase):
     def test_cuts_and_actual_draws(self):
         r = self.replay
         self.assertEqual(r.frames, 60 * FPS)
-        self.assertFalse(r.hiding)
         self.assertEqual(r.locate(0), (-1, 0))
         self.assertEqual(r.locate(r.frames - 1), (19, 1))
         self.assertEqual(r.cuts[1] - r.cuts[0], 96)

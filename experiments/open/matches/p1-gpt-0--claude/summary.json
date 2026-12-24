@@ -1,0 +1,25 @@
+{
+ "seeker": "claude-opus-5-5",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium",
+ "reason": "caught",
+ "hunt_seconds": 9092,
+ "bank_seconds": 4320,
+ "score_seconds": 13412,
+ "questions": 10,
+ "tool_calls": {
+  "seeker": 32,
+  "hider": 21
+ },
+ "rejected": 0,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "hider": 0,
+  "seeker": 0
+ },
+ "wall_seconds": 146,
+ "journey": "p1-hide-gpt-0"
+}

@@ -6,3 +6,7 @@ __pycache__/
 build/
 dist/
 runs/
+experiments/open/logs/
+experiments/open/matches/smoke1/
+experiments/open/matches/hide-claude-0/
+experiments/open/matches/hide-gemini-0/

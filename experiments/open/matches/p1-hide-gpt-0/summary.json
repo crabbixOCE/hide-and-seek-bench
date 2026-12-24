@@ -1,0 +1,21 @@
+{
+ "seeker": null,
+ "hider": "gpt-6.3-astra",
+ "effort": "medium",
+ "reason": "hiding only",
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "tool_calls": {
+  "hider": 20
+ },
+ "rejected": 0,
+ "foreign_tools": {
+  "hider": []
+ },
+ "exit_codes": {
+  "hider": 0
+ },
+ "wall_seconds": 50
+}

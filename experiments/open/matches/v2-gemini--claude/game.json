@@ -1,0 +1,687 @@
+{
+ "format": "transit-seek-open-v2",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 778,
+ "reason": "time ran out",
+ "caught": false,
+ "hunt_seconds": 18000,
+ "bonus_seconds": 2400,
+ "score_seconds": 20400,
+ "questions": 11,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400,
+  "deck_seed": 2735269853
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29019,
+   "why": "Walking to Stop B Grafton Bridge to catch the outbound 25L bus to the remote southwest Lynfield peninsula, far from all train stations.",
+   "origin": 1520,
+   "to": 1427,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29019,
+   "end": 31783,
+   "why": "Riding the 25L all the way down to Manukau Domain on the southern tip of Lynfield, over 9 km from the start and more than 4.3 km from any train station.",
+   "trip": "T1334",
+   "route": "25L",
+   "towards": "City Centre To Lynfield Via Dominion Rd",
+   "origin": 1427,
+   "to": 778,
+   "depart": 29869,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 31783,
+   "end": 31783,
+   "why": "Locking in at Manukau Domain (S778), an isolated stop on the Manukau Harbour over 9.2 km from the start and 4.4+ km from every train station, reachable primarily by the slow 25L bus.",
+   "stop": 778
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32400,
+   "end": 32700,
+   "why": "Central start; station question partitions the isthmus well.",
+   "kind": "station",
+   "value": null,
+   "stop": 1520,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 32700,
+   "end": 32700,
+   "drawn": [
+    "bonus15",
+    "bonus5",
+    "bonus10"
+   ],
+   "keep": "none",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [],
+   "stop": 1520,
+   "why": "",
+   "auto": true
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 32700,
+   "end": 33127,
+   "why": "Catch southbound train toward the area beyond 5 km.",
+   "origin": 1520,
+   "to": 652,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 33127,
+   "end": 34200,
+   "why": "Ellerslie is central to the southeastern ring where the hider likely is.",
+   "trip": "T1769",
+   "route": "S-C",
+   "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+   "origin": 652,
+   "to": 386,
+   "depart": 33300,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 34200,
+   "end": 34800,
+   "why": "From Ellerslie, the nearest-station answer narrows to a southern/eastern sector.",
+   "kind": "station",
+   "value": null,
+   "stop": 386,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 34800,
+   "end": 34800,
+   "drawn": [
+    "veto",
+    "close_route",
+    "bonus5"
+   ],
+   "keep": "veto",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto"
+   ],
+   "stop": 386,
+   "why": "Keeping veto to deny a high-value question later when the seeker gets closer; no need to play a card while the seeker is stranded out of range at Ellerslie.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 34800,
+   "end": 35100,
+   "why": "Hider is >5 km from both city and Ellerslie: west, far east or far south. Reachability of Avondale separates west from the others.",
+   "kind": "reach",
+   "value": "Avondale",
+   "stop": 386,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 35100,
+   "end": 35100,
+   "choice": "answer",
+   "why": "Answering 'no' to reach(Avondale) truthfully—this actively misleads the seeker away from the southwest/west and lets us draw 2 cards while saving our veto.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 35100,
+   "end": 35100,
+   "drawn": [
+    "bonus5",
+    "veto"
+   ],
+   "keep": "veto",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "veto"
+   ],
+   "stop": 386,
+   "why": "Keeping a second veto over bonus5 because vetoing a 10-minute question or key narrowing question saves far more than 5 minutes, and we have room in our 4-card hand.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 35100,
+   "end": 35700,
+   "why": "Remaining regions are far east (St Heliers/Glendowie) or far south (Otahuhu/Mangere); Otahuhu reachability splits them.",
+   "kind": "reach",
+   "value": "Otahuhu",
+   "stop": 386,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 35700,
+   "end": 35700,
+   "choice": "answer",
+   "why": "Answering 'no' to reach(Otahuhu) truthfully; we are far from Otahuhu and this lets us draw 2 more cards while saving both vetoes.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 35700,
+   "end": 35700,
+   "drawn": [
+    "move_along",
+    "move_along"
+   ],
+   "keep": "move_along",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "veto",
+    "move_along"
+   ],
+   "stop": 386,
+   "why": "Keeping move_along in hand for later when the seeker is trying to triangulate near Lynfield; playing it at a train station would be easily bypassed by riding one stop.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 35700,
+   "end": 35787,
+   "why": "Board the 782 bus toward Kohimarama.",
+   "origin": 386,
+   "to": 1400,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 35787,
+   "end": 37980,
+   "why": "Head into the Kohimarama/St Heliers/Glendowie zone that fits all answers so far.",
+   "trip": "T2264",
+   "route": "782",
+   "towards": "Sylvia Park To Mission Bay Via Ellerslie And Meadowbank",
+   "origin": 1400,
+   "to": 18,
+   "depart": 36600,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 37980,
+   "end": 38280,
+   "why": "Confirm the hider is in the eastern bays region around here.",
+   "kind": "radar",
+   "value": 2000,
+   "stop": 18,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 38280,
+   "end": 38280,
+   "choice": "answer",
+   "why": "Answering 'no' truthfully to radar(2000) from Kohimarama Road—the seeker is over 13 km away in the wrong direction and has already burned 98 minutes.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 38280,
+   "end": 38280,
+   "drawn": [
+    "bonus15",
+    "bonus10"
+   ],
+   "keep": "bonus15",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "veto",
+    "move_along",
+    "bonus15"
+   ],
+   "stop": 18,
+   "why": "Keeping bonus15 for 15 guaranteed endgame minutes, filling our 4-card hand; saving move_along for when the seeker is actually near us rather than wasting it as they leave Kohimarama.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 38280,
+   "end": 39180,
+   "why": "Not within 2 km; checking whether the hider is still east (Glendowie side) or far away west/south.",
+   "kind": "station",
+   "value": null,
+   "stop": 18,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 39180,
+   "end": 39180,
+   "choice": "answer",
+   "why": "Answering 'out of range' truthfully to station from Kohimarama Road, letting us draw 3 cards while the seeker remains 13 km away.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 39180,
+   "end": 39180,
+   "drawn": [
+    "close_route",
+    "bonus5",
+    "move_along"
+   ],
+   "keep": "close_route",
+   "play": "move_along",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "veto",
+    "bonus15",
+    "close_route"
+   ],
+   "stop": 18,
+   "why": "Keeping close_route (to shut down 25L later when the seeker approaches Lynfield) and playing move_along to prevent the seeker from asking another question from Kohimarama while keeping our 4-card hand at two vetoes, close_route, and bonus15.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 39180,
+   "end": 40123,
+   "why": "Hider is >5 km from all my positions, so southwest; heading for the western train line via Orakei.",
+   "trip": "T2638",
+   "route": "76",
+   "towards": "Glen Innes To Britomart Via Orakei",
+   "origin": 18,
+   "to": 131,
+   "depart": 39588,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 40123,
+   "end": 40662,
+   "why": "Catch westbound train.",
+   "origin": 131,
+   "to": 1043,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 40662,
+   "end": 42660,
+   "why": "Avondale is a good base for the southwest (Blockhouse Bay, Lynfield, Hillsborough).",
+   "trip": "T2762",
+   "route": "E-W",
+   "towards": "Manukau 1 To Swanson 1 Via Waitemata 4",
+   "origin": 1043,
+   "to": 130,
+   "depart": 40740,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 42660,
+   "end": 42660,
+   "why": "Mark Avondale for a later thermometer.",
+   "stop": 130
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 42660,
+   "end": 43260,
+   "why": "Test whether the hider is in the Blockhouse Bay/Lynfield/Hillsborough area around Avondale.",
+   "kind": "radar",
+   "value": 5000,
+   "stop": 130,
+   "answer": "veto"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 43260,
+   "end": 43260,
+   "choice": "veto",
+   "why": "Vetoing radar(5000) from Avondale Station to deny the seeker's first positive hit of the game, waste 10 minutes, and push the next radar cost up to 15 minutes with under two hours left.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 43260,
+   "end": 43687,
+   "why": "Board 67A toward Mt Roskill.",
+   "origin": 130,
+   "to": 1318,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 43687,
+   "end": 44196,
+   "why": "Move ~2.6 km east-southeast from the Avondale thermometer mark.",
+   "trip": "T3210",
+   "route": "67A",
+   "towards": "New Lynn To Otahuhu Via Onehunga",
+   "origin": 1318,
+   "to": 1749,
+   "depart": 43750,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 44196,
+   "end": 44376,
+   "why": "Is the hider nearer Mt Roskill than Avondale?",
+   "kind": "thermometer",
+   "value": 130,
+   "stop": 1749,
+   "answer": "warmer"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 44376,
+   "end": 44376,
+   "choice": "answer",
+   "why": "Answering 'warmer' to this cheap 3-minute thermometer rather than wasting our last veto; this lets us draw 2 cards and gives us an opportunity to play close_route if needed.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 44376,
+   "end": 44376,
+   "drawn": [
+    "bonus10",
+    "close_route"
+   ],
+   "keep": "bonus10",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "bonus15",
+    "close_route",
+    "bonus10"
+   ],
+   "stop": 1749,
+   "why": "Keeping bonus10 to bring our guaranteed bonus to 25 minutes; holding close_route so we don't tip off our route before the seeker narrows down Lynfield.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 44376,
+   "end": 44376,
+   "why": "New mark at Mt Roskill Woolworths to test east vs west next.",
+   "stop": 1749
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 44376,
+   "end": 45511,
+   "why": "Move ~2 km southeast for a thermometer reading toward Hillsborough/Mt Roskill south.",
+   "trip": "T3310",
+   "route": "67B",
+   "towards": "New Lynn To Onehunga Only",
+   "origin": 1749,
+   "to": 920,
+   "depart": 45096,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 45511,
+   "end": 45871,
+   "why": "Is the hider east (Mt Roskill/Hillsborough) or west (Lynfield/New Windsor)?",
+   "kind": "thermometer",
+   "value": 1749,
+   "stop": 920,
+   "answer": "colder"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 45871,
+   "end": 45871,
+   "choice": "answer",
+   "why": "Answering 'colder' truthfully to the 6-minute thermometer; saving our veto for a higher-cost question like radar(5000), station, or clue, and drawing 2 more cards.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 45871,
+   "end": 45871,
+   "drawn": [
+    "veto",
+    "veto"
+   ],
+   "keep": "veto",
+   "play": "close_route",
+   "route": "67A",
+   "discard": "none",
+   "hand": [
+    "veto",
+    "bonus15",
+    "bonus10",
+    "veto"
+   ],
+   "stop": 920,
+   "why": "Closing 67A to block the 12:59 westbound bus out of Mount Roskill School Campus (forcing a 30-minute wait until the 13:14 67B) while keeping a second veto alongside bonus15 and bonus10.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 45871,
+   "end": 46664,
+   "why": "Hider lies in the New Windsor/Lynfield wedge; 25B runs there.",
+   "origin": 920,
+   "to": 329,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 46664,
+   "end": 46664,
+   "why": "Mark here before riding into Lynfield.",
+   "stop": 329
+  },
+  {
+   "role": "seeker",
+   "type": "wait",
+   "start": 46664,
+   "end": 47204,
+   "why": "Wait for 25B."
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 47204,
+   "end": 47704,
+   "why": "Haycock Ave is central to the remaining Lynfield/New Windsor wedge.",
+   "trip": "T3500",
+   "route": "25B",
+   "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+   "origin": 329,
+   "to": 569,
+   "depart": 47256,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 47704,
+   "end": 48604,
+   "why": "Check whether the hider is within 1 km of the wedge's centre.",
+   "kind": "radar",
+   "value": 1000,
+   "stop": 569,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 48604,
+   "end": 48604,
+   "choice": "answer",
+   "why": "Answering 'no' truthfully to radar(1000) from Haycock Avenue with under 30 minutes left; this gives us 2 card draws to hunt for more bonus minutes while keeping both vetoes ready.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 48604,
+   "end": 48604,
+   "drawn": [
+    "bonus10",
+    "close_route"
+   ],
+   "keep": "bonus10",
+   "play": "none",
+   "route": null,
+   "discard": "veto",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "veto",
+    "bonus10"
+   ],
+   "stop": 569,
+   "why": "Keeping bonus10 (discarding one veto) to raise our guaranteed bonus to 35 minutes with under 30 minutes left in the hunt, while keeping one veto to block any final narrowing question.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 48604,
+   "end": 49144,
+   "why": "Splits the remaining north cluster (Stoddard Rd) from the south cluster (Lynfield south).",
+   "kind": "thermometer",
+   "value": 329,
+   "stop": 569,
+   "answer": "warmer"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 49144,
+   "end": 49144,
+   "choice": "answer",
+   "why": "Answering 'warmer' truthfully with under 21 minutes left—the seeker is 1.8 km away with no direct bus to Manukau Domain, so we can safely draw 2 cards to try for a fourth bonus card.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 49144,
+   "end": 49144,
+   "drawn": [
+    "move_along",
+    "bonus5"
+   ],
+   "keep": "bonus5",
+   "play": "none",
+   "route": null,
+   "discard": "veto",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus5"
+   ],
+   "stop": 569,
+   "why": "Keeping bonus5 and discarding veto to lock in 40 guaranteed bonus minutes; with under 21 minutes left and the seeker 1.8 km away with no direct bus to Manukau Domain, they cannot reach us by 14:00.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 49144,
+   "end": 50091,
+   "why": "Commodore Drive fits every answer (>1 km from Haycock, warmer vs Denbigh, poor links to Avondale/Otahuhu).",
+   "origin": 569,
+   "to": 292,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 50091,
+   "end": 50392,
+   "why": "Last-minute try at the nearest neighbouring candidate stop.",
+   "origin": 292,
+   "to": 631,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "wait",
+   "start": 50392,
+   "end": 50400,
+   "why": "Time is up; let the clock run out.",
+   "incomplete": true
+  }
+ ],
+ "seeker": "claude-opus-5-5",
+ "hider": "gemini-4-neon",
+ "effort": "medium"
+}

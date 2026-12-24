@@ -1,0 +1,104 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 40}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "within_m": 400, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1402", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1173", "from_stop": "S1402"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1402", "why": "Catch 27W south to Waikowhai/Hillsborough, far from start."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1173", "to_stop": "S590", "why": "Go to the far southwest end, a quiet residential area."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S590", "within_m": 1000, "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1668", "why": "Quieter single-route stop by the park, harder to pin down."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Far southwest, about 8.8 km from the start, at a stop served by only one route."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 12}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.77}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus15", "play": "none", "why": "Bonus15 is worth the most."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "The station answer can identify a central neighbourhood or rule out the entire inner five kilometres."}, "error": null, "seconds": 2.25}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Station", "limit": 55}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 180}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1518", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1521", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1801"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1519", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "A short trip towards Grafton will separate western hiding places from most southern and eastern ones."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1521", "why": "Cross to catch the outbound 70."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1801", "to_stop": "S497", "why": "Grafton gives rail options in both directions just beyond the thermometer minimum."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 20.93}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "none", "why": "Guaranteed 10 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "A colder answer points towards the west or northwest."}, "error": null, "seconds": 3.56}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.19}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "none", "why": "More guaranteed bonus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "reach", "value": "Avondale", "why": "Test the southwestern bus corridors where a southeast move could still be warmer."}, "error": null, "seconds": 1.65}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S499", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S500", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1955"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S500", "why": "Get onto the southbound platform for the 09:25 train."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Keep a baseline for distinguishing distant southwest from east if the station search misses."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1955", "to_stop": "S386", "why": "Ellerslie covers much of the eastern and southern network and connects to Panmure."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.43}
+{"role": "hider", "tool": "cards", "args": {"keep": "close_route", "play": "none", "why": "Save a close_route to block 27H when the seeker closes in."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "The nearest station can narrow a large part of the isthmus to a single catchment."}, "error": null, "seconds": 3.67}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.23}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "move_along", "discard": "close_route", "why": "A certain 10 minutes is worth more than the close_route; playing move_along now makes the seeker travel before asking again."}, "error": "you do not hold move_along", "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "none", "discard": "close_route", "why": "A certain 10 minutes beats a close_route that may not pay off."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Warmer favours the outer east or far south, colder favours Mount Roskill and Hillsborough."}, "error": null, "seconds": 8.81}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S386", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1425", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "The trip to Panmure is almost due east, making this a useful longitude test."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1425", "why": "Reach the eastbound 70 stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2075", "to_stop": "S1438", "why": "Panmure offers quick trains north and south after the test."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 17.04}
+{"role": "hider", "tool": "cards", "args": {"keep": "none", "play": "none", "why": "My hand is already the best possible set of bonuses."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "The two stops have identical northings, so warmer means east of x 4622.5."}, "error": null, "seconds": 2.88}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1028", "within_m": 3900, "limit": 26}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "36"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1049", "within_m": 1250, "limit": 35}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.48}
+{"role": "hider", "tool": "answer", "args": {"choice": "T2374", "why": "Either minute tells them little. I chose the later one."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "close_route", "play": "close_route", "route": "70", "why": "Slow the seeker leaving Panmure, without giving up any bonus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "clue", "why": "A departure minute can identify individual stops on the few remaining corridors around Hillsborough, Mount Roskill and Beach Road."}, "error": null, "seconds": 5.25}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S166", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S167", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2677"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Norana"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1085", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2325", "from_stop": "S1085"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"route": "74", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1438", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.76}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus15", "play": "none", "discard": "bonus10", "why": "Swap a bonus10 for a bonus15."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "reach", "value": "Otahuhu", "why": "Norana Avenue and Harania Creek both match 10:51 and are within walking range of Otahuhu. A no would strongly favour the southwest."}, "error": null, "seconds": 2.6}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1460", "route": "74", "limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2527", "from_stop": "S1460"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Hillsborough"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1231", "within_m": 1560, "limit": 90}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S590", "after": "10:39", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S591", "after": "10:39", "limit": 7}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2653"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1667", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1666", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2440", "from_stop": "S565"}, "error": "that trip does not call there", "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2440", "from_stop": "S566"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S490", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2374", "from_stop": "S490"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2505", "from_stop": "S1666"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2595", "from_stop": "S491"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2585"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2515", "from_stop": "S345"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Canberra"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1460", "why": "Transfer to the 74 for Onehunga and the 68 towards Waikowhai."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 42.77}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1458", "after": "11:12", "route": "68", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2527", "to_stop": "S1492", "why": "The remaining 10:51 departures cluster around Waikowhai and Melrose Road, both accessible by way of Onehunga."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S921", "after": "10:40", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S570", "after": "10:40", "limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2886"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1668", "after": "08:25", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1458", "why": "Board the next westbound 68 at Stop C."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2886", "to_stop": "S1667", "why": "Getting off here tests two matching departures and leaves the park and Melrose Road within walking range."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 20.91}
+{"role": "hider", "tool": "cards", "args": {"keep": "none", "play": "none", "why": "Keeping my strong set of bonuses."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": "1000", "why": "Waikowhai Park is 901 metres away while 70 Melrose Road is about 1286 metres away."}, "error": null, "seconds": 3.78}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1668", "why": "The park fits the radar and the 10:51:05 departure on the 27H."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.53}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

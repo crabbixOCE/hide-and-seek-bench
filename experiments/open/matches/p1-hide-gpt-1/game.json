@@ -1,0 +1,89 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 508,
+ "reason": "hiding only",
+ "caught": false,
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29264,
+   "why": "The 08:10 train gets to Glen Innes in time for a connection to Glendowie.",
+   "origin": 1520,
+   "to": 651,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29264,
+   "end": 30600,
+   "why": "Glen Innes gives access to several eastern suburbs with infrequent local buses.",
+   "trip": "T1102",
+   "route": "E-W",
+   "towards": "Henderson 2 To Sylvia Park 2 Via Waitemata 1",
+   "origin": 651,
+   "to": 472,
+   "depart": 29400,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 30600,
+   "end": 30629,
+   "why": "Stop A has the 744 to Riddell Road at 08:45.",
+   "origin": 472,
+   "to": 1401,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 30629,
+   "end": 32040,
+   "why": "Riddell Road leaves six minutes to walk beyond the 744 corridor and reach a stop on the hourly loop.",
+   "trip": "T1584",
+   "route": "744",
+   "towards": "Panmure To St Heliers Via Glen Innes",
+   "origin": 1401,
+   "to": 1243,
+   "depart": 31500,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 32040,
+   "end": 32163,
+   "why": "Grantham Road is 136 metres from the closest 744 stop, just outside the capture radius.",
+   "origin": 1243,
+   "to": 508,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32163,
+   "end": 32163,
+   "why": "The 783 runs hourly in each direction. A seeker arriving by a frequent service faces a substantial walk and several nearby stops to distinguish.",
+   "stop": 508
+  }
+ ],
+ "seeker": null,
+ "hider": "gpt-6.3-astra",
+ "effort": "medium"
+}

@@ -1,0 +1,89 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 586,
+ "reason": "hiding only",
+ "caught": false,
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29227,
+   "why": "Head to the train station for a fast escape out of the centre.",
+   "origin": 1520,
+   "to": 652,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29227,
+   "end": 31140,
+   "why": "Southern line train to Otahuhu, the far south edge of the isthmus.",
+   "trip": "T1145",
+   "route": "S-C",
+   "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+   "origin": 652,
+   "to": 1050,
+   "depart": 29700,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 31140,
+   "end": 31195,
+   "why": "Get to bus stop B.",
+   "origin": 1050,
+   "to": 1436,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 31195,
+   "end": 31500,
+   "why": "Ride the infrequent Highbrook bus to the edge of the map.",
+   "trip": "T1602",
+   "route": "351",
+   "towards": "Otahuhu Station To Botany Via Highbrook",
+   "origin": 1436,
+   "to": 430,
+   "depart": 31200,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 31500,
+   "end": 32107,
+   "why": "A stop served only by the infrequent 327, far from the trains and the main bus corridor.",
+   "origin": 430,
+   "to": 586,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32107,
+   "end": 32107,
+   "why": "Out at the south-eastern edge of Otahuhu, on a stop served only by the infrequent 327 and far from the city start.",
+   "stop": 586
+  }
+ ],
+ "seeker": null,
+ "hider": "claude-opus-5-5",
+ "effort": "medium"
+}

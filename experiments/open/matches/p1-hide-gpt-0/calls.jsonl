@@ -1,0 +1,20 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 18}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1451", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1471", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1138", "from_stop": "S1451"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1612", "within_m": 1300, "limit": 45}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1521", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1182", "from_stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1733", "after": "08:40", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1732", "after": "08:40", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1620", "from_stop": "S1732"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S808", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1402", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1451", "why": "Grafton Bridge gives me time to catch the westbound 24R and reach a neighbourhood served by an hourly bus."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1138", "to_stop": "S1730", "why": "Whitney Street puts the 191 within a short walk and leaves plenty of time for the connection."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1582", "why": "The 1,125 metre walk takes less than 17 minutes and gets me to the same stop as the 191 before the deadline."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1582", "within_m": 750}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Terry Street has no other stop within the 100 metre capture radius. Only the hourly 191 serves it, and the seeker may spend time checking nearby corridors."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}

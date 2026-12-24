@@ -1,0 +1,565 @@
+{
+ "format": "transit-seek-open-v2",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 1633,
+ "reason": "caught",
+ "caught": true,
+ "hunt_seconds": 11749,
+ "bonus_seconds": 900,
+ "score_seconds": 12649,
+ "questions": 8,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400,
+  "deck_seed": 3374595868
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29019,
+   "why": "Grafton Bridge gives me an outbound 25B into a dense cluster of stops in Mount Roskill.",
+   "origin": 1520,
+   "to": 1427,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29019,
+   "end": 30787,
+   "why": "May Road School is beyond the initial 5 km radar and within a short walk of an inbound-only stop.",
+   "trip": "T1250",
+   "route": "25B",
+   "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+   "origin": 1427,
+   "to": 821,
+   "depart": 29389,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 30787,
+   "end": 30932,
+   "why": "Turner Reserve is over 100 metres from the outbound stops, so a seeker riding the same bus must get off and search on foot or double back.",
+   "origin": 821,
+   "to": 1633,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 30932,
+   "end": 30932,
+   "why": "Several nearby roads have plausible hiding spots, and even a 500 m radar hit here leaves plenty of stops to check.",
+   "stop": 1633
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 32400,
+   "end": 32400,
+   "why": "Mark starting position at Symonds Street/Karangahape Road before moving so we can use a thermometer later if needed.",
+   "stop": 1520
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32400,
+   "end": 32700,
+   "why": "Test whether the hider is within 5 km of the start and, if so, immediately narrow down to the nearest of the 13 central train stations while saving radar(5000) for later.",
+   "kind": "station",
+   "value": null,
+   "stop": 1520,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 32700,
+   "end": 32700,
+   "drawn": [
+    "close_route",
+    "move_along",
+    "move_along"
+   ],
+   "keep": "move_along",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "move_along"
+   ],
+   "stop": 1520,
+   "why": "I’ll save the distance restriction for when the seeker is close enough that moving away costs time.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32700,
+   "end": 33000,
+   "why": "Bisect the >5 km outer isthmus into east/southeast (can reach Panmure in 30 min) versus west/southwest before committing to a travel direction.",
+   "kind": "reach",
+   "value": "Panmure",
+   "stop": 1520,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 33000,
+   "end": 33000,
+   "drawn": [
+    "veto",
+    "move_along"
+   ],
+   "keep": "veto",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "move_along",
+    "veto"
+   ],
+   "stop": 1520,
+   "why": "A veto can deny a station fix or force an expensive repeat question later.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 33000,
+   "end": 33104,
+   "why": "Walk to Whitaker Place to catch southbound bus 25B along Dominion Road toward Mount Roskill, central to the remaining south/west area.",
+   "origin": 1520,
+   "to": 1723,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 33104,
+   "end": 34500,
+   "why": "Ride bus 25B south to Mount Roskill Shops (central to west and south Auckland, and right on crosstown route 66) to narrow down the hider's location.",
+   "trip": "T1935",
+   "route": "25B",
+   "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+   "origin": 1723,
+   "to": 922,
+   "depart": 33390,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 34500,
+   "end": 34800,
+   "why": "Check whether the hider is within 5 km of Mount Roskill Shops, covering almost all of west, southwest, and south Auckland outside the initial 5 km circle.",
+   "kind": "radar",
+   "value": 5000,
+   "stop": 922,
+   "answer": "yes"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 34800,
+   "end": 34800,
+   "choice": "answer",
+   "why": "A 5 km circle here covers much of southwest Auckland. A smaller radar will be more valuable to block.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 34800,
+   "end": 34800,
+   "drawn": [
+    "veto",
+    "bonus10"
+   ],
+   "keep": "veto",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "move_along",
+    "veto",
+    "veto"
+   ],
+   "stop": 922,
+   "why": "Two vetoes can push radar prices up by more than ten minutes while keeping my distance uncertain.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 34800,
+   "end": 34800,
+   "why": "Mark Mount Roskill Shops as the new thermometer origin so a short trip east or west can bisect the 5 km circle for only 3 minutes.",
+   "stop": 922
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 34800,
+   "end": 35126,
+   "why": "Ride 25L south for 5.5 minutes to Dominion Road/Richardson Road (1.8 km south of Mt Roskill Shops) to run a 3-minute thermometer bisecting north/west versus south/southwest.",
+   "trip": "T1977",
+   "route": "25L",
+   "towards": "City Centre To Lynfield Via Dominion Rd",
+   "origin": 922,
+   "to": 345,
+   "depart": 34800,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 35126,
+   "end": 35306,
+   "why": "Determine whether the hider is closer to Dominion Road/Richardson Road (-3604, -3380) or Mount Roskill Shops (-3144, -1637), bisecting the 5 km circle north vs south.",
+   "kind": "thermometer",
+   "value": 922,
+   "stop": 345,
+   "answer": "warmer"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 35306,
+   "end": 35306,
+   "choice": "answer",
+   "why": "Warmer could encourage the seeker to continue southwest past me. The thermometer is still cheap to repeat.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 35306,
+   "end": 35306,
+   "drawn": [
+    "bonus10",
+    "bonus5"
+   ],
+   "keep": "bonus10",
+   "play": "move_along",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "veto",
+    "bonus10"
+   ],
+   "stop": 345,
+   "why": "The seeker is within 900 metres. Moving them along now prevents an immediate radar check and could send them farther down Dominion Road.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 35306,
+   "end": 35306,
+   "why": "Mark Dominion Road/Richardson Road as the thermometer origin so moving east or west by >1 km satisfies move_along and bisects the southern strip east vs west.",
+   "stop": 345
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 35306,
+   "end": 35390,
+   "why": "Walk 93 m to Richardson Road/Dominion Road to board westbound route 68 toward White Swan Road/Hillsborough Road, clearing move_along and setting up an east-west thermometer.",
+   "origin": 345,
+   "to": 1230,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 35390,
+   "end": 36042,
+   "why": "Ride westbound route 68 to White Swan Road/Hillsborough Road (1.57 km west of S345) to clear move_along and bisect the southern strip east vs west with a thermometer.",
+   "trip": "T2108",
+   "route": "68",
+   "towards": "Onehunga Station To New Lynn",
+   "origin": 1230,
+   "to": 1724,
+   "depart": 35640,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36042,
+   "end": 36402,
+   "why": "Determine whether the hider is closer to White Swan Road/Hillsborough Road (-5175, -3425) or Dominion Road/Richardson Road (-3604, -3380), bisecting the southern strip at x ≈ -4389.",
+   "kind": "thermometer",
+   "value": 345,
+   "stop": 1724,
+   "answer": "veto"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 36402,
+   "end": 36402,
+   "choice": "veto",
+   "why": "Colder would eliminate a large stretch of White Swan Road. Repeating this thermometer also requires moving again.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36402,
+   "end": 36942,
+   "why": "Re-ask the east-west thermometer (S345 vs S1724) after the veto to cleanly bisect the southern strip at x ≈ -4389 for 9 minutes, cheaper and cleaner than radar(2000).",
+   "kind": "thermometer",
+   "value": 345,
+   "stop": 1724,
+   "answer": "colder"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 36942,
+   "end": 36942,
+   "choice": "answer",
+   "why": "They could repeat the thermometer in place after all. I’ll save my remaining veto for a more expensive question.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 36942,
+   "end": 36942,
+   "drawn": [
+    "close_route",
+    "bonus5"
+   ],
+   "keep": "bonus5",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "veto",
+    "bonus10",
+    "bonus5"
+   ],
+   "stop": 1724,
+   "why": "Several buses serve this junction, so a single closure has limited value. The bonus brings me to 15 minutes.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 36942,
+   "end": 36979,
+   "why": "Cross the road (40 m) to catch eastbound route 68 (T2396 at 10:18:47) into the remaining Waikowhai/Hillsborough/Onehunga region.",
+   "origin": 1724,
+   "to": 1725,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 36979,
+   "end": 37971,
+   "why": "Ride eastbound route 68 to St David's in the Fields (-2092, -3695, served by 27H and 68) in the heart of the Waikowhai/Hillsborough/Onehunga region to run radar(2000).",
+   "trip": "T2396",
+   "route": "68",
+   "towards": "New Lynn To Onehunga Station",
+   "origin": 1725,
+   "to": 1332,
+   "depart": 37127,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 37971,
+   "end": 38571,
+   "why": "Test whether the hider is within 2 km of St David's in the Fields (-2092, -3695), cleanly separating Waikowhai/Hillsborough (within 2 km) from Onehunga (outside 2 km).",
+   "kind": "radar",
+   "value": 2000,
+   "stop": 1332,
+   "answer": "veto"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 38571,
+   "end": 38571,
+   "choice": "veto",
+   "why": "A miss here would rule out much of Hillsborough and point back toward May Road. A repeat costs 15 minutes.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 38571,
+   "end": 38571,
+   "why": "Mark St David's in the Fields as thermometer origin in case we need a thermometer later.",
+   "stop": 1332
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 38571,
+   "end": 39171,
+   "why": "Use our 10-minute clue (cheaper than 15-minute radar) to get an exact departure minute from the hider's stop, which we can match against the handful of routes in the Waikowhai/Hillsborough/Onehunga area.",
+   "kind": "clue",
+   "value": null,
+   "stop": 1332,
+   "answer": "11:15"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 39171,
+   "end": 39171,
+   "choice": "T2794",
+   "why": "11:15 is a common quarter-hour departure time and could fit several routes.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 39171,
+   "end": 39171,
+   "drawn": [
+    "bonus15",
+    "bonus10",
+    "veto"
+   ],
+   "keep": "veto",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus10",
+    "bonus5",
+    "veto"
+   ],
+   "stop": 1332,
+   "why": "With radar already costing 15 minutes, a veto could force a 20-minute repeat or leave the seeker guessing among stops matching the clue.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 39171,
+   "end": 39636,
+   "why": "Walk 516 m SW to Richardson Road/Hillsborough Road (S1231), which has an 11:15:53 departure on route 68 and is right next to S1388/S1237.",
+   "origin": 1332,
+   "to": 1231,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 39636,
+   "end": 39851,
+   "why": "Walk 238 m west to Staveley Avenue (S1388), which has an 11:15:03 route 68 departure and is 48 m from S1237 (11:15:47 on 27W), checking two 11:15 candidates in 3.5 minutes.",
+   "origin": 1231,
+   "to": 1388,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 39851,
+   "end": 40467,
+   "why": "Walk 684 m north to Arundel Street (S94, 11:15:30 on 27W), right next to Melrose Road (S834, 11:15:55 on 27W), checking two 11:15 candidates in 12.5 minutes without waiting for a bus.",
+   "origin": 1388,
+   "to": 94,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 40467,
+   "end": 40599,
+   "why": "Walk 146 m (2.2 min) to Melrose Road (S834), which has an 11:15:55 departure on 27W.",
+   "origin": 94,
+   "to": 834,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 40599,
+   "end": 41559,
+   "why": "Walk 1066 m SE to Hillsborough Park (S593, 11:15:29 on route 68), which also positions us right before the 11:35:07 eastbound route 68 to Onehunga if needed.",
+   "origin": 834,
+   "to": 593,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 41559,
+   "end": 41600,
+   "why": "Cross the road (46 m) to Hillsborough Park eastbound (S594) to catch the 11:35:07 route 68 bus to Onehunga and check Stop C Onehunga (S1458, 11:15:00 on 67A).",
+   "origin": 593,
+   "to": 594,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 41600,
+   "end": 42237,
+   "why": "Ride eastbound route 68 to Stop G Onehunga (122 m from Stop C Onehunga, which has an 11:15:00 departure on 67A).",
+   "trip": "T2836",
+   "route": "68",
+   "towards": "New Lynn To Onehunga Station",
+   "origin": 594,
+   "to": 1495,
+   "depart": 41707,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 42237,
+   "end": 42347,
+   "why": "Walk 122 m to Stop C Onehunga (S1458), which had an 11:15:00 departure on route 67A.",
+   "origin": 1495,
+   "to": 1458,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 42347,
+   "end": 43850,
+   "why": "Ride westbound route 68 to Richardson Road/May Road School (S1234), only 331 m from Turner Reserve (S1633, 11:15:07 on 25B) and 600 m from Roma Road (S1263, 11:15:52 on 25B).",
+   "trip": "T3102",
+   "route": "68",
+   "towards": "Onehunga Station To New Lynn",
+   "origin": 1458,
+   "to": 1234,
+   "depart": 42720,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 43850,
+   "end": 44149,
+   "why": "Walk 331 m north to Turner Reserve (S1633), which has an 11:15:07 departure on 25B.",
+   "origin": 1234,
+   "to": 1633,
+   "penalty": 0
+  }
+ ],
+ "seeker": "gemini-4-neon",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium"
+}

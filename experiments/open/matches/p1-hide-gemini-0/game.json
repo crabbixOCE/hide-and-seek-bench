@@ -1,0 +1,89 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 508,
+ "reason": "hiding only",
+ "caught": false,
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29264,
+   "why": "Walk to Karanga-a-Hape Train Station to catch the 08:10 eastbound E-W train out to the eastern suburbs.",
+   "origin": 1520,
+   "to": 651,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29264,
+   "end": 30600,
+   "why": "Take the fast eastbound E-W train to Glen Innes to quickly cover distance toward the remote eastern suburbs.",
+   "trip": "T1102",
+   "route": "E-W",
+   "towards": "Henderson 2 To Sylvia Park 2 Via Waitemata 1",
+   "origin": 651,
+   "to": 472,
+   "depart": 29400,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 30600,
+   "end": 30629,
+   "why": "Walk to Stop A at Glen Innes Station to transfer onto the low-frequency 744 bus into Glendowie.",
+   "origin": 472,
+   "to": 1401,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 30629,
+   "end": 32040,
+   "why": "Ride the 30-minute-frequency 744 bus deep into Glendowie (Riddell Road) to reach an isolated, low-frequency area far from the start.",
+   "trip": "T1584",
+   "route": "744",
+   "towards": "Panmure To St Heliers Via Glen Innes",
+   "origin": 1401,
+   "to": 1243,
+   "depart": 31500,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 32040,
+   "end": 32163,
+   "why": "Walk 136 m off the 744 corridor to Grantham Road (S508), which is served only by the hourly 783 loop and sits over 100 m from any 744 stop.",
+   "origin": 1243,
+   "to": 508,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32163,
+   "end": 32163,
+   "why": "Lock in at Grantham Road (S508) in Glendowie, 9.5 km east of the start, served solely by the hourly 783 circuit and over 100 m from the 30-minute 744 corridor.",
+   "stop": 508
+  }
+ ],
+ "seeker": null,
+ "hider": "gemini-4-neon",
+ "effort": "medium"
+}

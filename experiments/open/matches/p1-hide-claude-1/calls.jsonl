@@ -1,0 +1,23 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 40}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "within_m": 500, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"name": "Karanga-a-Hape Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S651", "after": "08:05", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S652", "after": "08:05", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T981", "from_stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1145", "from_stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S652", "why": "Head to the train station for a fast escape out of the centre."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1145", "to_stop": "S1050", "why": "Southern line train to Otahuhu, the far south edge of the isthmus."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1050", "within_m": 600, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1479", "after": "08:40", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1436", "after": "08:40", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1411", "after": "08:40", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1459", "after": "08:40", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1602"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1602", "to_stop": "S430", "why": "Ride the infrequent Highbrook bus to the edge of the map."}, "error": "you cannot board that trip here at or after your current time", "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1436", "why": "Get to bus stop B."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1602", "to_stop": "S430", "why": "Ride the infrequent Highbrook bus to the edge of the map."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S430", "within_m": 1000, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S586", "why": "A stop served only by the infrequent 327, far from the trains and the main bus corridor."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Out at the south-eastern edge of Otahuhu, on a stop served only by the infrequent 327 and far from the city start."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
