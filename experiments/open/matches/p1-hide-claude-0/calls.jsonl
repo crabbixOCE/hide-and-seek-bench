@@ -1,0 +1,13 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1471", "after": "08:05", "limit": 15}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1451", "after": "08:05", "limit": 15}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1175", "from_stop": "S1471"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1471", "why": "Catch the outbound 309 south to get far from the city centre start."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1175", "to_stop": "S1026", "why": "Ride to the far southern edge of the isthmus at Onehunga."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1026", "within_m": 850, "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S264", "why": "Move off the Onehunga hub to a quieter stop served only by less frequent routes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Quiet stop east of Onehunga, far south of the start and away from train/frequent bus hubs."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

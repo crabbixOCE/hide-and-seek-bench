@@ -1,0 +1,25 @@
+{
+ "seeker": "claude-opus-5-5",
+ "hider": "gemini-4-neon",
+ "effort": "medium",
+ "reason": "seeker stopped",
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "tool_calls": {
+  "seeker": 0,
+  "hider": 2
+ },
+ "rejected": 0,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "seeker": 1,
+  "hider": 0
+ },
+ "wall_seconds": 18,
+ "journey": "p1-hide-gemini-1"
+}

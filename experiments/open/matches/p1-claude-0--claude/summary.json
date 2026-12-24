@@ -1,0 +1,25 @@
+{
+ "seeker": "claude-opus-5-5",
+ "hider": "claude-opus-5-5",
+ "effort": "medium",
+ "reason": "caught",
+ "hunt_seconds": 11024,
+ "bank_seconds": 4140,
+ "score_seconds": 15164,
+ "questions": 12,
+ "tool_calls": {
+  "seeker": 35,
+  "hider": 26
+ },
+ "rejected": 2,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "hider": 0,
+  "seeker": 0
+ },
+ "wall_seconds": 185,
+ "journey": "p1-hide-claude-0"
+}

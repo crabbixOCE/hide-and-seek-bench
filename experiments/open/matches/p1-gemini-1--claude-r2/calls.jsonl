@@ -1,0 +1,75 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.03}
+{"role": "hider", "tool": "departures", "args": {"after": "09:10", "limit": 10, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker only knows the general south-east direction and is almost certain to ask another question soon, so interference guarantees an extra three minutes while keeping detour ready to disrupt a key transit connection later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Start by getting the broad quadrant."}, "error": null, "seconds": 23.76}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Now that the seeker knows I am more than 4 km south-east of Symonds Street, they will likely move soon; detour is more power-efficient than congestion and pushes their next walk or ride back by three minutes, potentially making them miss an outbound bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "4000", "why": "Gauge distance: within 4 km covers Newmarket/Remuera/Epsom."}, "error": null, "seconds": 18.8}
+{"role": "seeker", "tool": "departures", "args": {"limit": 20}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1521", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1986", "from_stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1521", "why": "Outbound 70 stop across the road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1986", "to_stop": "S1425", "why": "Head south-east to Ellerslie, a central point in the >4km SE zone."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.93}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "10:01", "limit": 10, "stop": "S1425"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "With four power and two supply cards in hand, playing congestion makes full use of my power to disrupt both the seeker's immediate departure from Ellerslie (including the 10:01 route 70) and their subsequent transfer or train connection."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Re-triangulate from Ellerslie."}, "error": null, "seconds": 23.84}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Congestion is already active on the seeker's next two moves, so interference avoids any overlap and guarantees an extra three minutes on their next question while keeping detour ready for after they travel."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3000", "why": "Check if near Sylvia Park/Panmure versus further out."}, "error": null, "seconds": 12.22}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Congestion is already active on the seeker's next two moves, so playing supply avoids any overlap, clears a hand slot to draw new cards, and builds power up to five for future disruption."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "70", "why": "70 runs to Pakuranga/Botany in the SE; test it."}, "error": null, "seconds": 12.81}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Otahuhu"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Howick"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Pakuranga"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Sylvia Park"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.32}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "At full power and a full hand, playing congestion frees three power and a hand slot for upcoming draws while stacking additional departure delays onto the seeker's upcoming journey away from Ellerslie."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Congestion is already waiting on the seeker's moves, so at full power and a full hand I play detour to stack a three-minute delay on their next departure and free a hand slot for future draws."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1049", "why": "Split the SE zone: nearer Ellerslie (Sylvia Park/Mt Wellington) vs nearer Otahuhu."}, "error": null, "seconds": 15.83}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1425", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S385", "after": "10:22", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S386", "after": "10:22", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2275", "from_stop": "S386"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S386", "why": "Catch the southbound train toward Otahuhu."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2275", "to_stop": "S1050", "why": "Hider is closer to Otahuhu than Ellerslie."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.29}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker has reached Otahuhu Train Station and is now close, so playing congestion at full power spends three power without capping and delays both their walk to a bus stop and their next bus boarding by 90 seconds each, while keeping detour ready for the next question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Locate relative to Otahuhu station."}, "error": null, "seconds": 10.36}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.08}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1050", "route": "327", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "10:54", "limit": 10, "route": "327", "stop": "S1479"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "10:54", "limit": 10, "route": "327", "stop": "S1436"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The 11:00 route 327 departure from Otahuhu Station is only six minutes away and runs every 30 minutes, so stacking detour onto the active congestion guarantees the seeker misses it if they move now, while still applying a full three-minute delay if they ask another question first."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "1500", "why": "Test if hider is in Otahuhu town centre area."}, "error": null, "seconds": 26.25}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1051", "within_m": 2500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.13}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Both congestion and detour are already queued on the seeker's next moves, and after getting a no on route 323 they will almost certainly ask more questions, so interference guarantees an extra three minutes while freeing power and a hand slot."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "323", "why": "323 covers Mt Wellington Hwy/Hillside/Mataroa/Vestey in the candidate zone."}, "error": null, "seconds": 7.35}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S46", "within_m": 2500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.73}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Both congestion and detour are already active on the seeker's upcoming moves, so playing supply tops up power to six and frees a hand slot to draw interference on the next question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2000", "why": "Split remaining candidates (inner Otahuhu east / Bert Henham vs further Panama Rd / Fencible / Sylvia Park Rd)."}, "error": null, "seconds": 5.62}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Both congestion and detour remain queued while the seeker is still asking questions at Otahuhu Station, so cycling supply frees a hand slot to try drawing interference next turn."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "32", "why": "Distinguish Mt Wellington Hwy corridor (32) from eastern Otahuhu (327) etc."}, "error": null, "seconds": 11.69}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1479", "route": "327", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "327", "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1436", "route": "327", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2957"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1436", "why": "Go to the 327 stop; absorb pending penalties on this short walk."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2957", "to_stop": "S419", "why": "Fencible Place is central among remaining 327 candidates."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.95}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S419", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker is now within 500 m and may walk straight to nearby stops without asking another question, so detour guarantees a full three-minute delay on their next walk, strictly dominating congestion if they reach me in one move and avoiding the risk of interference going unused."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "500", "why": "Check if hider is among the nearby 327 stops."}, "error": null, "seconds": 18.27}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S947", "why": "Murdoch Street is the nearest candidate (222 m)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S206", "why": "Brady Road next candidate."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S117", "why": "Avenue Road candidate."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1624", "why": "Trenwith Street, last remaining candidate."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.22}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

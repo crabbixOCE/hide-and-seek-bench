@@ -1,0 +1,113 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Britomart"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Onehunga"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "St Heliers"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Avondale"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Panmure"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Newmarket"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Parnell"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Orakei"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 38.49}
+{"role": "hider", "tool": "respond", "args": {"card": "none", "why": "Only a detour in hand and not enough power to play it, so I'll hold it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1096", "why": "Splitting the Auckland isthmus cleanly east vs west along x ≈ -106 before boarding a bus from Symonds St/K Rd."}, "error": null, "seconds": 2.67}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:05", "limit": 20, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 15, "near": "S1520", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:05", "limit": 10, "stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 15, "near": "S1520", "within_m": 350}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1521", "trip": "T1801"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1521", "why": "Walking 72 m across Symonds St to catch outbound Route 70 heading east-southeast toward Newmarket."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1446", "trip": "T1801", "why": "Riding Route 70 to Newmarket, the main central transit hub for the eastern half of the Auckland isthmus."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 45.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Otahuhu"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Glen Innes"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Sylvia Park"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.54}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker now knows I'm far off and will have to travel, so a 3-minute delay on their next trip is worth it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "5000", "why": "Splitting the eastern half of the isthmus into inner suburbs (within 5 km of Newmarket) versus outer eastern/southern suburbs (Onehunga, Panmure, Glen Innes, St Heliers, Sylvia Park, Otahuhu)."}, "error": null, "seconds": 2.99}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.53}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Building up power so I can play congestion and interference later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1018", "why": "Splitting the outer eastern/southern suburbs north vs south along y ≈ -900 (Glen Innes/St Heliers/Kohimarama vs Panmure/Sylvia Park/Onehunga/Otahuhu) so we pick the right transit corridor from Newmarket."}, "error": null, "seconds": 2.73}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:24", "limit": 10, "stop": "S980"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:24", "limit": 10, "stop": "S981"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:24", "limit": 10, "stop": "S982"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:24", "limit": 10, "stop": "S1446"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S982", "trip": "T1911"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Penrose Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S982", "why": "Walking to Newmarket Train Station Platform 4 to catch the 09:37 Southern Line train to Penrose, consuming the detour penalty on the walk while leaving plenty of margin before departure."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1132", "trip": "T1911", "why": "Riding the Southern Line train to Penrose Train Station (3428, -2300), which sits right in the center of our remaining southeastern search area (Onehunga, Penrose, Mt Wellington, Panmure, Sylvia Park, Otahuhu)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 15, "near": "S1132", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 45.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.29}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker is still moving around, so delaying their next two trips is the strongest play."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2500", "why": "Checking if the hider is within 2.5 km of Penrose Train Station (covering Penrose, Te Papapa, Mt Wellington, and Sylvia Park) versus further out (Onehunga, Panmure, Otahuhu)."}, "error": null, "seconds": 2.13}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 12.29}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delaying the seeker's next trip again."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1418", "why": "Separating Onehunga/west (closer to Penrose) from Panmure/Otahuhu/east (closer to Sylvia Park) before boarding our next train or bus from Penrose."}, "error": null, "seconds": 1.97}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Pakuranga Plaza"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:57", "limit": 10, "stop": "S1132"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:57", "limit": 10, "stop": "S1127"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:57", "limit": 10, "stop": "S1128"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1127", "trip": "T2072"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:09", "limit": 10, "stop": "S1049"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:09", "limit": 10, "stop": "S1050"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1049", "trip": "T2426"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1050", "trip": "T2045", "why": "Taking the 10:02 Southern Line train to Otahuhu (arriving 10:09), where a cheap thermometer vs Penrose will immediately tell us if the hider is in Otahuhu or north toward Sylvia Park/Panmure/Pakuranga—and if north, we can still catch the 10:16 Eastern Line train straight to Sylvia Park or Panmure."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 39.99}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S1050", "within_m": 2000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S1084", "within_m": 2000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S1075", "within_m": 2000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S1515", "within_m": 2000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1049", "why": "Moving to Otahuhu Train Station Platform 1 to catch the 10:31 Eastern Line train north toward Sylvia Park and Panmure, clearing our last congestion penalty."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "value": "S1132", "why": "Testing whether the hider is closer to Otahuhu Station (Otahuhu/south) or closer to Penrose Station (Panmure/Mt Wellington/Pakuranga/north) before the 10:16 Eastern Line train departs."}, "error": null, "seconds": 600.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:23", "limit": 10, "stop": "S1411"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:23", "limit": 10, "stop": "S1479"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1411", "trip": "T2498"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1411", "trip": "T2557"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1084", "trip": "T2541", "why": "Taking the 10:31 Eastern Line train to Panmure Train Station (arriving 10:40) to sweep Panmure and Pakuranga, which are directly reachable via Routes 70 and 72X from the starting stop and have a very compact set of stops."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:40", "limit": 15, "stop": "S1438"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 20, "near": "S509", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1438", "trip": "T2381"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1438", "why": "Walking 84 m to Stop B Panmure Station to catch the 10:50 Route 70 bus across the bridge to Pakuranga."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1605", "trip": "T2381", "why": "Riding Route 70 to Ti Rakau Park, the far eastern edge of Pakuranga on the map, to sweep all 12 Pakuranga stops on foot heading west back toward Williams Avenue."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S509", "why": "Sweeping Pakuranga: walking 548 m to Grassways Avenue, the easternmost stop on the map."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1350", "why": "Sweeping Pakuranga: walking 388 m to St Kentigern College (covers both S1350 and S1349)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1734", "why": "Sweeping Pakuranga: walking 360 m to William Roberts Road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1073", "why": "Sweeping Pakuranga: walking 342 m to Pakuranga Plaza (S1073)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1074", "why": "Sweeping Pakuranga: walking 125 m to Pakuranga Plaza (S1074)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1075", "why": "Sweeping Pakuranga: walking 149 m to Pakuranga Plaza (S1075, also covering S1076)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1736", "why": "Sweeping Pakuranga: walking 419 m to Williams Avenue (S1736)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1735", "why": "Finishing the Pakuranga sweep by walking 150 m to inbound Williams Avenue (S1735) to catch the next bus back to Panmure."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:36", "limit": 10, "stop": "S1735"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1735", "trip": "T3010"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1735", "trip": "T2987"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1508", "trip": "T3010", "why": "Taking Route 711 back across the bridge to Sunset View Road (11:43) to sweep all Panmure stops south of y ≈ -850 on foot."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1082", "why": "Sweeping Panmure: walking 359 m to Panmure Town Centre (S1082)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1083", "why": "Checking S1083 (Panmure Town Centre, 103 m from S1082) so we do not miss it by 3 metres."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S229", "why": "Sweeping Panmure: walking 272 m to Caen Road (covers S229 and S230)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1080", "why": "Sweeping Panmure: walking 446 m to Panmure Library (covers S1080 and S1081)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S639", "why": "Sweeping Panmure: walking 211 m to Jellicoe Road (covers S639 and S640)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "12:04", "limit": 10, "stop": "S1460"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "12:04", "limit": 10, "stop": "S1438"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1460", "trip": "T3182"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1460", "trip": "T3432"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 20, "near": "S1274", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S377", "why": "Walking 637 m to Ellerslie Panmure Highway (S377) to check it and catch the 12:15 Route 74 bus to Panmure District School."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1079", "trip": "T3182", "why": "Riding Route 74 one stop to Panmure District School (S1079) to check it before catching Route 323 south to Panama Road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1274", "trip": "T3432", "why": "Taking Route 323 south to Runa Place (S1274, arriving 12:47) to sweep the remote Panama Road peninsula and then walk south to Seaside Park and Otahuhu East."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1418", "why": "Comparing Otahuhu Station against Sylvia Park to split Otahuhu/south (y < -4600) from Sylvia Park/Mt Wellington/Panmure/Pakuranga (y > -4600), since the previous thermometer response timed out."}, "error": null, "seconds": 600.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S180", "why": "Sweeping Panama Road peninsula: walking 317 m to Bernard Street (covers S180 and S181)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S20", "why": "Sweeping Panama Road peninsula: walking 321 m to 378 Panama Road (S20, also covers Kealy Road S656)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1299", "why": "Walking 813 m south to Seaside Park (S1299), a remote peninsula stop in Otahuhu East."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 20, "near": "S1299", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S207", "why": "Sweeping Otahuhu East along Route 327: walking 194 m to Brady Road (covers S206 and S207)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S947", "why": "Sweeping Otahuhu East along Route 327: walking 210 m to Murdoch Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S419", "why": "Sweeping Otahuhu East along Route 327: walking 211 m to Fencible Place (covers S418 and S419)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S117", "why": "Sweeping Otahuhu East along Route 327: walking 251 m to Avenue Road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 20, "near": "S1624", "within_m": 1200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1624", "why": "Sweeping Otahuhu heading west toward Otahuhu Town Centre: walking 213 m to Trenwith Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S586", "why": "Sweeping Otahuhu heading west: walking 331 m to High Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2000", "why": "Checking if the hider is within 2 km of Otahuhu Station (covering all of Otahuhu) before deciding whether to board the 10:31 Eastern Line train north."}, "error": null, "seconds": 432.31}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

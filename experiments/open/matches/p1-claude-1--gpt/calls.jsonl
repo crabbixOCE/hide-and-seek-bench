@@ -1,0 +1,62 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.83}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Seeker will likely travel next after a direction answer; a 3-minute delay on their next trip is good value."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "A quadrant will separate the main corridors leaving Symonds Street and help choose the first bus."}, "error": null, "seconds": 3.12}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panmure", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Onehunga Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.91}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Seeker is asking several questions in a row; making the next one 3 minutes longer is good value."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "6200", "why": "This separates the outer bays, Panmure and Onehunga from the inner suburbs."}, "error": null, "seconds": 3.42}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glen Innes Station", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "St Heliers", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.64}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Two power available; delaying the seeker's next trip by 3 minutes is the best use."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "A detour is already pending, so build power for congestion."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1336", "why": "The dividing line runs near Ellerslie and separates eastern destinations from the southern suburbs."}, "error": null, "seconds": 4.58}
+{"role": "seeker", "tool": "departures", "args": {"limit": 12}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1689", "from_stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Britomart Train", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "E-W", "limit": 15}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S652", "route": "E-W", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "route": "E-W", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S651", "why": "The 09:34 train reaches both Glen Innes and Panmure. Even with the detour I can catch it by a few seconds."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1964", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1964", "to_stop": "S472", "why": "Glen Innes gives a useful second bearing and has frequent buses in several directions."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 21.59}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Plenty of power; congestion delays the seeker's next two trips."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "A bearing here distinguishes the bays, Glendowie, Point England and the suburbs southwest of the station."}, "error": null, "seconds": 2.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Otahuhu Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.92}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Seeker asks questions often; making the next one take 3 minutes longer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1050", "why": "This checks whether the hider is deep south around Mount Wellington, Penrose or Otahuhu."}, "error": null, "seconds": 2.14}
+{"role": "seeker", "tool": "departures", "args": {"route": "E-W", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Sylvia Park Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.66}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delay the seeker's next move by 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "5700", "why": "While waiting for the next train I can split the remaining area between Sylvia Park and the Otahuhu end."}, "error": null, "seconds": 1.89}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2205", "to_stop": "S1050", "why": "Otahuhu is the best rail access to the far end of the search area and has buses back toward Penrose."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1050", "within_m": 2000, "limit": 35}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 7.14}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Delay the seeker's next two trips."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Congestion is already waiting, so build power instead."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The station divides the local bus routes into distinct quadrants, including the industrial area to the northwest."}, "error": null, "seconds": 4.56}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S102", "within_m": 1200, "limit": 50}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.38}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker's next question will take 3 minutes longer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S804", "why": "The midpoint toward Mataroa Road splits the nearby town centre stops from the outer stops to the north and east."}, "error": null, "seconds": 2.48}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "327", "limit": 25}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1436", "route": "327", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1436", "why": "Moving to the 327 platform now clears the congestion delay and keeps the 11:00 departure available."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 11.18}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delay the seeker's next trip by 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "value": "S1050", "why": "The short southeast walk should make the eastern 327 stops closer and the northern routes farther away."}, "error": null, "seconds": 2.07}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2957"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1437", "why": "The detour costs the 11:00 bus. Walking to the town centre gets me close to both sides of the 327 loop sooner."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 10.38}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Delay the seeker's next two trips."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S117", "why": "Avenue Road separates Church Street and Princes Street from Water Street, High Street and Albert Street."}, "error": null, "seconds": 2.56}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1694", "within_m": 720}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1694", "why": "Water Street is the closest remaining candidate and sits between the other two. Walking the stops costs less than another question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S586", "why": "High Street is just 176 metres away and fits the eastern bearing and both distance comparisons."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 7.71}

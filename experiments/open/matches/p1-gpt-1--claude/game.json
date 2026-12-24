@@ -1,0 +1,239 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 508,
+ "reason": "seeker stopped",
+ "caught": false,
+ "hunt_seconds": 4680,
+ "bank_seconds": 2340,
+ "score_seconds": 20340,
+ "questions": 6,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29264,
+   "why": "The 08:10 train gets to Glen Innes in time for a connection to Glendowie.",
+   "origin": 1520,
+   "to": 651,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29264,
+   "end": 30600,
+   "why": "Glen Innes gives access to several eastern suburbs with infrequent local buses.",
+   "trip": "T1102",
+   "route": "E-W",
+   "towards": "Henderson 2 To Sylvia Park 2 Via Waitemata 1",
+   "origin": 651,
+   "to": 472,
+   "depart": 29400,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 30600,
+   "end": 30629,
+   "why": "Stop A has the 744 to Riddell Road at 08:45.",
+   "origin": 472,
+   "to": 1401,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 30629,
+   "end": 32040,
+   "why": "Riddell Road leaves six minutes to walk beyond the 744 corridor and reach a stop on the hourly loop.",
+   "trip": "T1584",
+   "route": "744",
+   "towards": "Panmure To St Heliers Via Glen Innes",
+   "origin": 1401,
+   "to": 1243,
+   "depart": 31500,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 32040,
+   "end": 32163,
+   "why": "Grantham Road is 136 metres from the closest 744 stop, just outside the capture radius.",
+   "origin": 1243,
+   "to": 508,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32163,
+   "end": 32163,
+   "why": "The 783 runs hourly in each direction. A seeker arriving by a frequent service faces a substantial walk and several nearby stops to distinguish.",
+   "stop": 508
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32400,
+   "end": 33000,
+   "why": "Get the broad quadrant first.",
+   "kind": "direction",
+   "value": null,
+   "stop": 1520,
+   "answer": "south-east",
+   "penalty": 0,
+   "bank": 540
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 33000,
+   "end": 33000,
+   "card": "interference",
+   "why": "The south-east sector leaves many possible stops. Another question is likely, so interference should add three minutes."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33000,
+   "end": 33480,
+   "why": "Split near vs far southeast.",
+   "kind": "radius",
+   "value": 4000.0,
+   "stop": 1520,
+   "answer": "no",
+   "penalty": 180,
+   "bank": 900
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 33480,
+   "end": 33480,
+   "card": "detour",
+   "why": "A three-minute delay could cost the seeker a departure from Symonds Street. I have a second detour available for later."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33480,
+   "end": 33780,
+   "why": "Ellerslie is central to the SE candidate area; bisect distance.",
+   "kind": "compare",
+   "value": 385,
+   "stop": 1520,
+   "answer": "the other stop",
+   "penalty": 0,
+   "bank": 1080
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 33780,
+   "end": 33780,
+   "card": "supply",
+   "why": "The seeker is still at the starting stop with a detour pending. Supply gives me enough power for congestion and frees space in my hand."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33780,
+   "end": 34080,
+   "why": "Separates Ellerslie/Greenlane area from Panmure/Penrose/Onehunga/Otahuhu before choosing a train line.",
+   "kind": "radius",
+   "value": 7000.0,
+   "stop": 1520,
+   "answer": "no",
+   "penalty": 0,
+   "bank": 1440
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 34080,
+   "end": 34080,
+   "card": "interference",
+   "why": "The seeker has asked four questions from the same stop. Interference will slow the next question while the detour covers travel."
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 34080,
+   "end": 34687,
+   "why": "Head to the rail station to go southeast.",
+   "origin": 1520,
+   "to": 652,
+   "penalty": 180
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 34687,
+   "end": 36000,
+   "why": "Ellerslie is central among Penrose, Onehunga, Panmure candidates.",
+   "trip": "T2045",
+   "route": "S-C",
+   "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+   "origin": 652,
+   "to": 386,
+   "depart": 35100,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36000,
+   "end": 36780,
+   "why": "From Ellerslie, quadrant distinguishes Onehunga (SW), Panmure/Glen Innes (E), Penrose/Otahuhu (S/SE).",
+   "kind": "direction",
+   "value": null,
+   "stop": 386,
+   "answer": "north-east",
+   "penalty": 180,
+   "bank": 1980
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 36780,
+   "end": 36780,
+   "card": "congestion",
+   "why": "The seeker has reached Ellerslie. Getting north-east from the station may involve a walk and a transfer, giving congestion two chances to disrupt a connection."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36780,
+   "end": 37080,
+   "why": "Splits Panmure/Mt Wellington area from Glen Innes/Pt England.",
+   "kind": "radius",
+   "value": 4000.0,
+   "stop": 386,
+   "answer": "no",
+   "penalty": 0,
+   "bank": 2340
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 37080,
+   "end": 37080,
+   "card": "detour",
+   "why": "The seeker still has over four kilometres to cover. A longer delay leaving Ellerslie could make them miss a service."
+  }
+ ],
+ "seeker": "claude-opus-5-5",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium"
+}

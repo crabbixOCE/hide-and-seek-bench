@@ -1,0 +1,25 @@
+{
+ "seeker": "gemini-4-neon",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium",
+ "reason": "caught",
+ "hunt_seconds": 8311,
+ "bank_seconds": 1980,
+ "score_seconds": 10291,
+ "questions": 7,
+ "tool_calls": {
+  "seeker": 57,
+  "hider": 18
+ },
+ "rejected": 0,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "hider": 0,
+  "seeker": 0
+ },
+ "wall_seconds": 354,
+ "journey": "p1-hide-gpt-1"
+}

@@ -1,0 +1,173 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 18}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1192", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1427", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1250", "from_stop": "S1427"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1726", "within_m": 1250, "limit": 40}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1633", "after": "09:00", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1427", "why": "Grafton Bridge gives me an outbound 25B into a dense cluster of stops in Mount Roskill."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1250", "to_stop": "S821", "why": "May Road School is beyond the initial 5 km radar and within a short walk of an inbound-only stop."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1633", "why": "Turner Reserve is over 100 metres from the outbound stops, so a seeker riding the same bus must get off and search on foot or double back."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Several nearby roads have plausible hiding spots, and even a 500 m radar hit here leaves plenty of stops to check."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "name": "Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "name": "Train Station", "near": "S1520", "within_m": 5000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark starting position at Symonds Street/Karangahape Road before moving so we can use a thermometer later if needed."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 25.16}
+{"role": "hider", "tool": "cards", "args": {"keep": "move_along", "play": "none", "why": "I’ll save the distance restriction for when the seeker is close enough that moving away costs time."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "station", "why": "Test whether the hider is within 5 km of the start and, if so, immediately narrow down to the nearest of the 13 central train stations while saving radar(5000) for later."}, "error": null, "seconds": 2.63}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Otahuhu Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Panmure Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Penrose Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Sylvia Park Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Te Papapa Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 22.1}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "none", "why": "A veto can deny a station fix or force an expensive repeat question later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "reach", "value": "Panmure", "why": "Bisect the >5 km outer isthmus into east/southeast (can reach Panmure in 30 min) versus west/southwest before committing to a travel direction."}, "error": null, "seconds": 0.63}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1827"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1671"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "near": "S1520", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "stop": "S1723"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1723", "trip": "T1935"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Mount Roskill Shops"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Stoddard Road Shopping Centre"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1723", "why": "Walk to Whitaker Place to catch southbound bus 25B along Dominion Road toward Mount Roskill, central to the remaining south/west area."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "near": "S922", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S922", "trip": "T1935", "why": "Ride bus 25B south to Mount Roskill Shops (central to west and south Auckland, and right on crosstown route 66) to narrow down the hider's location."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 43.36}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.62}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "A 5 km circle here covers much of southwest Auckland. A smaller radar will be more valuable to block."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "none", "why": "Two vetoes can push radar prices up by more than ten minutes while keeping my distance uncertain."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": 5000, "why": "Check whether the hider is within 5 km of Mount Roskill Shops, covering almost all of west, southwest, and south Auckland outside the initial 5 km circle."}, "error": null, "seconds": 6.9}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark Mount Roskill Shops as the new thermometer origin so a short trip east or west can bisect the 5 km circle for only 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S882"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S820"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S922"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S820", "trip": "T1939"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S922", "trip": "T1977"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Dominion Road/Richardson Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Mount Albert Road/Owairaka Avenue Shops"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Sandringham Road", "near": "S922", "within_m": 2000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S345", "trip": "T1977", "why": "Ride 25L south for 5.5 minutes to Dominion Road/Richardson Road (1.8 km south of Mt Roskill Shops) to run a 3-minute thermometer bisecting north/west versus south/southwest."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 28.8}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "Warmer could encourage the seeker to continue southwest past me. The thermometer is still cheap to repeat."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus10", "play": "move_along", "why": "The seeker is within 900 metres. Moving them along now prevents an immediate radar check and could send them farther down Dominion Road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Determine whether the hider is closer to Dominion Road/Richardson Road (-3604, -3380) or Mount Roskill Shops (-3144, -1637), bisecting the 5 km circle north vs south."}, "error": null, "seconds": 5.75}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S345"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S346"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark Dominion Road/Richardson Road as the thermometer origin so moving east or west by >1 km satisfies move_along and bisects the southern strip east vs west."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 15, "near": "S345", "within_m": 600}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Blockhouse Bay"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 10, "name": "Hillsborough"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1230"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1229"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1230", "trip": "T2108"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1229", "trip": "T2173"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "White Swan Road/Hillsborough Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Lynfield College"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1230", "why": "Walk 93 m to Richardson Road/Dominion Road to board westbound route 68 toward White Swan Road/Hillsborough Road, clearing move_along and setting up an east-west thermometer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1724", "trip": "T2108", "why": "Ride westbound route 68 to White Swan Road/Hillsborough Road (1.57 km west of S345) to clear move_along and bisect the southern strip east vs west with a thermometer."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 39.58}
+{"role": "hider", "tool": "answer", "args": {"choice": "veto", "why": "Colder would eliminate a large stretch of White Swan Road. Repeating this thermometer also requires moving again."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Determine whether the hider is closer to White Swan Road/Hillsborough Road (-5175, -3425) or Dominion Road/Richardson Road (-3604, -3380), bisecting the southern strip at x ≈ -4389."}, "error": null, "seconds": 2.71}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1724"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1725"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 10.08}
+{"role": "hider", "tool": "answer", "args": {"choice": "answer", "why": "They could repeat the thermometer in place after all. I’ll save my remaining veto for a more expensive question."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "bonus5", "play": "none", "why": "Several buses serve this junction, so a single closure has limited value. The bonus brings me to 15 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "why": "Re-ask the east-west thermometer (S345 vs S1724) after the veto to cleanly bisect the southern strip at x ≈ -4389 for 9 minutes, cheaper and cleaner than radar(2000)."}, "error": null, "seconds": 5.4}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1725", "why": "Cross the road (40 m) to catch eastbound route 68 (T2396 at 10:18:47) into the remaining Waikowhai/Hillsborough/Onehunga region."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1725", "trip": "T2396"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Richardson Road/Hillsborough Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "St David's in the Fields"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Onehunga Bay Reserve"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1332", "trip": "T2396", "why": "Ride eastbound route 68 to St David's in the Fields (-2092, -3695, served by 27H and 68) in the heart of the Waikowhai/Hillsborough/Onehunga region to run radar(2000)."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 41.78}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.19}
+{"role": "hider", "tool": "answer", "args": {"choice": "veto", "why": "A miss here would rule out much of Hillsborough and point back toward May Road. A repeat costs 15 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radar", "value": 2000, "why": "Test whether the hider is within 2 km of St David's in the Fields (-2092, -3695), cleanly separating Waikowhai/Hillsborough (within 2 km) from Onehunga (outside 2 km)."}, "error": null, "seconds": 2.78}
+{"role": "seeker", "tool": "start_thermometer", "args": {"why": "Mark St David's in the Fields as thermometer origin in case we need a thermometer later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1332"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8, "stop": "S1331"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 13.45}
+{"role": "hider", "tool": "departures", "args": {"stop": "S345", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "answer", "args": {"choice": "T2794", "why": "11:15 is a common quarter-hour departure time and could fit several routes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "cards", "args": {"keep": "veto", "play": "none", "why": "With radar already costing 15 minutes, a veto could force a 20-minute repeat or leave the seeker guessing among stops matching the clue."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "clue", "why": "Use our 10-minute clue (cheaper than 15-minute radar) to get an exact departure minute from the hider's stop, which we can match against the handful of routes in the Waikowhai/Hillsborough/Onehunga area."}, "error": null, "seconds": 6.21}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 15, "near": "S1495", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:50", "limit": 10, "stop": "S1332"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:50", "limit": 10, "stop": "S1331"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:50", "limit": 10, "stop": "S590"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:50", "limit": 10, "stop": "S591"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:50", "limit": 10, "stop": "S1028"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2619"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2724"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2779"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2658"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2810"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2516"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2803"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2733"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1495"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1410"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1458"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1027"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S456"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2781"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Staveley Avenue"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Glenveagh Drive"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Arundel Street"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Melrose Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Oriana Avenue"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Canberra Avenue"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:10", "limit": 5, "route": "74", "stop": "S1495"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S833"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 43.41}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S833", "trip": "T2596"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2664"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2818"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Richardson Road/Whitmore Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Onehunga Pool"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1435"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1488"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1478"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1231", "why": "Walk 516 m SW to Richardson Road/Hillsborough Road (S1231), which has an 11:15:53 departure on route 68 and is right next to S1388/S1237."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1388", "why": "Walk 238 m west to Staveley Avenue (S1388), which has an 11:15:03 route 68 departure and is 48 m from S1237 (11:15:47 on 27W), checking two 11:15 candidates in 3.5 minutes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 41.81}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S94", "why": "Walk 684 m north to Arundel Street (S94, 11:15:30 on 27W), right next to Melrose Road (S834, 11:15:55 on 27W), checking two 11:15 candidates in 12.5 minutes without waiting for a bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S92"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S1492"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 6, "stop": "S353"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S834", "why": "Walk 146 m (2.2 min) to Melrose Road (S834), which has an 11:15:55 departure on 27W."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2598"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2656"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S593", "why": "Walk 1066 m SE to Hillsborough Park (S593, 11:15:29 on route 68), which also positions us right before the 11:35:07 eastbound route 68 to Onehunga if needed."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:00", "limit": 8, "stop": "S354"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S594", "why": "Cross the road (46 m) to Hillsborough Park eastbound (S594) to catch the 11:35:07 route 68 bus to Onehunga and check Stop C Onehunga (S1458, 11:15:00 on 67A)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 5, "stop": "S594"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2518"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1495", "trip": "T2836", "why": "Ride eastbound route 68 to Stop G Onehunga (122 m from Stop C Onehunga, which has an 11:15:00 departure on 67A)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1458", "why": "Walk 122 m to Stop C Onehunga (S1458), which had an 11:15:00 departure on route 67A."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 6, "stop": "S1458"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 43.35}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1458", "trip": "T3102"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Waikowhai Intermediate"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "McAlister Place"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "White Swan Road/Richardson Road Shops"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:05", "limit": 6, "stop": "S823"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "May Road/May Road School"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "11:05", "limit": 6, "stop": "S822"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S822", "trip": "T2794"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Turner Reserve"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 5, "name": "Roma Road"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 41.78}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1234", "trip": "T3102", "why": "Ride westbound route 68 to Richardson Road/May Road School (S1234), only 331 m from Turner Reserve (S1633, 11:15:07 on 25B) and 600 m from Roma Road (S1263, 11:15:52 on 25B)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1633", "why": "Walk 331 m north to Turner Reserve (S1633), which has an 11:15:07 departure on 25B."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.96}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

@@ -1,0 +1,50 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 30, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 25, "near": "S1520", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Glendowie"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "St Heliers"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Blockhouse Bay"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Karanga"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Panmure"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Onehunga"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Sylvia Park"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:05", "limit": 15, "stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:05", "limit": 15, "stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 30, "route": "783"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 30, "route": "775"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S651", "trip": "T1102"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S471", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 20, "stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 20, "stop": "S1450"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 20, "stop": "S1426"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1584"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1564"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:45", "limit": 15, "stop": "S1416"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:45", "limit": 15, "stop": "S1440"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 25, "near": "S480", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 15, "stop": "S480"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:30", "limit": 15, "stop": "S1243"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Waikowhai"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Rosebank"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:00", "limit": 15, "stop": "S480"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:00", "limit": 15, "stop": "S481"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:20", "limit": 15, "stop": "S1243"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:00", "limit": 15, "stop": "S151"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1508"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S652", "trip": "T981"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1243", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S163", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S130", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Point England"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Lynfield"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Pt Chevalier"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S508", "within_m": 150}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 15, "stop": "S508"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S651", "why": "Walk to Karanga-a-Hape Train Station to catch the 08:10 eastbound E-W train out to the eastern suburbs."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"to_stop": "S472", "trip": "T1102", "why": "Take the fast eastbound E-W train to Glen Innes to quickly cover distance toward the remote eastern suburbs."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1401", "why": "Walk to Stop A at Glen Innes Station to transfer onto the low-frequency 744 bus into Glendowie."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"to_stop": "S1243", "trip": "T1584", "why": "Ride the 30-minute-frequency 744 bus deep into Glendowie (Riddell Road) to reach an isolated, low-frequency area far from the start."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S508", "why": "Walk 136 m off the 744 corridor to Grantham Road (S508), which is served only by the hourly 783 loop and sits over 100 m from any 744 stop."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Lock in at Grantham Road (S508) in Glendowie, 9.5 km east of the start, served solely by the hourly 783 circuit and over 100 m from the 30-minute 744 corridor."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}

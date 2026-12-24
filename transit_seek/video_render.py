@@ -19,12 +19,6 @@ MUTED = "#adbed0"
 DEFAULT = {"candidate": "#ffce61", "seeker": "#50ead8", "hider": "#ff8b7d"}
 
 
-def compact(seconds):
-    hours, rest = divmod(seconds, 3600)
-    minutes, seconds = divmod(rest, 60)
-    return " ".join(f"{n}{unit}" for n, unit in zip((hours, minutes, seconds), "hms") if n) or "0m"
-
-
 def mix(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
@@ -116,16 +110,11 @@ class Renderer:
         self.cameras = []
         camera = {"center_m": center, "zoom": 1} | config.get("camera", {})
         self.cameras.append(camera)
-        self.escape_views = [camera]
-        for j in range(1, len(replay.hiding)):
-            change = config.get("escape_camera", {}).get(str(j), {})
-            self.escape_views.append(self.escape_views[-1] | change)
-        self.escape_views.append(camera)
         for turn in replay.turns:
             camera = camera | turn.options.get("camera", {})
             self.cameras.append(camera)
         self.cameras.append(camera | config.get("outro_camera", {}))
-        for view in self.cameras + self.escape_views:
+        for view in self.cameras:
             if not math.isfinite(view["zoom"]) or view["zoom"] <= 0:
                 raise ValueError("camera zoom must be positive and finite")
         self.edges = sorted(
@@ -142,15 +131,10 @@ class Renderer:
         self.hider = config.get("hider_name", "Hider")
         self.landmarks = config.get("landmarks", {})
         self.names = self.landmarks | config.get("stops", {})
-        self.hub = replay.turns[0].before.positions[0]
-        self.hunt_start = self.start + replay.hide_budget
         self.stop = self.landmarks.get(replay.target, "Hidden stop")
 
     def _project(self, i, u):
-        if -len(self.r.hiding) <= i < 0:
-            j = len(self.r.hiding) + i
-            a, b = self.escape_views[j : j + 2]
-        elif i < 0:
+        if i < 0:
             a = b = self.cameras[0]
         else:
             a, b = self.cameras[i : i + 2]
@@ -226,12 +210,10 @@ class Renderer:
                 if e["answer"] == "equal":
                     return
                 closer = int(e["answer"][-1])
-                refs = turn.before.positions + (self.hub,) if self.r.solo else turn.before.positions
+                refs = turn.before.positions
                 x, y = self.points[refs[closer]]
                 px, py = self.points[refs[1 - closer]]
                 c.line([(x, y), (px, py)], color + "aa", 1.5)
-                if self.r.solo:
-                    c.dot(self.points[self.hub], 8, INK, color, 2)
             else:
                 prev = next(
                     t
@@ -306,7 +288,7 @@ class Renderer:
         target = self.points[self.r.target]
         if reveal:
             place(target, self.stop, self.gold if captured else self.red)
-        if len(visible) == 3 and self.landmarks and not self.r.hiding:
+        if len(visible) == 3 and self.landmarks:
             # Two adjacent platforms can occupy the same pixel at city scale.
             for name in dict.fromkeys(self.landmarks.get(s) for s in sorted(visible)):
                 if name:
@@ -336,21 +318,15 @@ class Renderer:
                     break
 
     def _map(self, c, i, turn, u, progress, move, phase, captured, intro, outro):
-        prelude = bool(self.r.hiding) and i < 0
-        lock = turn.event["type"] == "lock_in"
         who = turn.event.get("seeker", 0)
         here = self.points[turn.before.positions[who]]
-        if not intro and not outro and not prelude:
+        if not intro and not outro:
             self._geometry(c, turn, here, u, i)
-        if prelude:
-            # Reveal the reachable set together when the hiding window closes.
-            visible = turn.before.candidates if lock and u >= 0.55 else frozenset()
-        else:
-            keep = turn.before.candidates if intro else turn.after.candidates
-            old = sorted(turn.before.candidates - keep)
-            visible = keep.union(old[round(progress * len(old)) :])
+        keep = turn.before.candidates if intro else turn.after.candidates
+        old = sorted(turn.before.candidates - keep)
+        visible = keep.union(old[round(progress * len(old)) :])
         count = len(visible)
-        reveal = lock or (not prelude and (intro or count == 1))
+        reveal = intro or count == 1
         radius = 3.3 if count > 350 else 4.5 if count > 60 else 6 if count > 10 else 8
 
         def candidates():
@@ -363,9 +339,9 @@ class Renderer:
         if count > 60:
             candidates()
         positions = [self.points[s] for s in turn.before.positions]
-        path = self.r.hiding if prelude else self.r.turns
-        last = i + len(path) if prelude else i
-        trail = self.red if prelude else self.blue
+        path = self.r.turns
+        last = i
+        trail = self.blue
         for j, t in enumerate(path[: last + 1]):
             if "mode" not in t.event:
                 continue
@@ -380,42 +356,36 @@ class Renderer:
         if count <= 60:
             candidates()
         target = self.points[self.r.target]
-        if lock:
-            positions = [self.points[self.hub]] if count else []
         markers = positions + ([target] if reveal else [])
         self._labels(c, markers, visible, reveal, captured)
 
         def pulse(p, color):
             c.dot(p, 17 + phase * 13, None, color + f"{int(190 * (1 - phase)):02x}", 2)
 
-        if reveal or (prelude and not lock):
-            p = target if reveal else positions[0]
+        if reveal:
+            p = target
             color = self.gold if captured else self.red
             pulse(p, color)
             c.dot(p, 15, INK, color, 2)
             c.icon(*p, color, True)
-        if not prelude or lock:
-            focus = self.r.scenes[max(0, min(i, len(self.r.turns) - 1))][0]
-            for j, p in enumerate(positions):
-                if captured and j == who:
-                    continue
-                if math.dist(p, target) < 30 and reveal:
-                    badge = (p[0] - 34, p[1] - 15)
-                    c.line([p, badge], self.blue, 2)
-                    c.dot(p, 3, self.blue)
-                    p = badge
-                if intro or j == self.r.turns[focus].event["seeker"]:
-                    pulse(p, self.blue)
-                c.dot(p, 15, self.blue, INK, 3)
-                if self.r.solo:
-                    c.dot(p, 5, INK)
-                else:
-                    c.text(*p, j + 1, 17, INK, "Black", "m")
+        focus = self.r.scenes[max(0, min(i, len(self.r.turns) - 1))][0]
+        for j, p in enumerate(positions):
+            if captured and j == who:
+                continue
+            if math.dist(p, target) < 30 and reveal:
+                badge = (p[0] - 34, p[1] - 15)
+                c.line([p, badge], self.blue, 2)
+                c.dot(p, 3, self.blue)
+                p = badge
+            if intro or j == self.r.turns[focus].event["seeker"]:
+                pulse(p, self.blue)
+            c.dot(p, 15, self.blue, INK, 3)
+            if self.r.solo:
+                c.dot(p, 5, INK)
+            else:
+                c.text(*p, j + 1, 17, INK, "Black", "m")
         c.rect((16, 98, 169, 128), INK, 7)
-        if prelude and not count:
-            c.icon(33, 113, self.red, True)
-            c.text(49, 113, self.hider + (" locked in" if lock else " · Hider"), 15, limit=111)
-        elif count > 1:
+        if count > 1:
             c.dot((32, 113), 5, self.gold)
             c.text(46, 113, "Candidate stop", 15)
         else:
@@ -514,7 +484,7 @@ class Renderer:
             key = "ask_" + kind
             cost = clues.cost(key, self.r.rules.question_cost_seconds)
             active = question and question.event["type"] == key
-            disabled = self.r.solo and not self.r.hiding and kind == "relative"
+            disabled = self.r.solo and kind == "relative"
             cooling = key in turn.before.cooldowns and not active
             dim = disabled or cooling
             fg = INK if active else "#72869a" if dim else WHITE
@@ -532,15 +502,11 @@ class Renderer:
         if captured:
             hint = f"Search complete   ·   {state.questions} questions asked"
         elif intro:
-            hint = (
-                "Six clue categories. Each question costs time."
-                if self.r.hiding
-                else "Every clue costs time on the game clock."
-            )
+            hint = "Every clue costs time on the game clock."
         elif turn.before.cooldowns:
             hint = "Dimmed questions are cooling down."
         elif len(state.candidates) == 1:
-            deadline = clock(self.hunt_start + self.r.rules.time_budget_seconds)[:5]
+            deadline = clock(self.start + self.r.rules.time_budget_seconds)[:5]
             hint = f"One stop left. Reach it by {deadline}."
         else:
             hint = (
@@ -551,7 +517,7 @@ class Renderer:
         c.text(
             825,
             327,
-            "Relative requires two seekers." if self.r.solo and intro and not self.r.hiding else hint,
+            "Relative requires two seekers." if self.r.solo and intro else hint,
             16,
             MUTED,
         )
@@ -579,11 +545,7 @@ class Renderer:
             self._symbol(c, x + 20, y, name, accent)
             c.text(x + 39, y, name.capitalize(), 17, fg, "Heavy", limit=117)
             c.text(x + 199, y, f"×{n}" if n else "–", 17, accent, "Black", "r")
-        line = (
-            "Each clue earns cards and permanent bonus time."
-            if self.r.hiding
-            else "Questions earn cards and resources."
-        )
+        line = "Questions earn cards and resources."
         if draws:
             line = "Drew " + " + ".join(d.capitalize() for d in draws)
         elif question and not intro:
@@ -598,9 +560,7 @@ class Renderer:
             c.text(1256, 600, f"+{state.bonus // 60}m banked", 19, self.gold, "Black", "r")
         else:
             c.text(824, 580, line, 17, self.red if draws else MUTED, "Bold", limit=430)
-        if captured and self.r.hiding:
-            message = f"{self.hider} played {self.r.stats['cards_played']} cards during the hunt."
-        elif played:
+        if played:
             supply = (
                 played.after.resources
                 - played.before.resources
@@ -653,66 +613,12 @@ class Renderer:
         c.rect((0, BOTTOM, MAP, HEIGHT), INK)
         c.line([(0, BOTTOM), (MAP, BOTTOM)], LINE)
         c.rect((27, 615, 31, 699), accent, 2)
-        if self.r.hiding:
-            width = min(720, font(14, "Black").getlength(tag) / S + 24)
-            c.rect((48, 607, 48 + width, 633), accent + "22", 12)
-            c.text(60, 620, tag, 14, accent, "Black", limit=696)
-        else:
-            c.text(49, 622, tag, 15, accent, "Black", limit=727)
+        c.text(49, 622, tag, 15, accent, "Black", limit=727)
         c.text(48, 656, title, 30, WHITE, "Black", limit=727)
         c.text(49, 692, detail, 20, MUTED, "Bold", limit=727)
 
-    def _escape_tag(self):
-        return f"PHASE 1  ·  HIDER ESCAPE  ({clock(self.start)[:5]}–{clock(self.hunt_start)[:5]})"
-
-    def _escape(self, c, turn):
-        e = turn.event
-        if e["type"] == "lock_in":
-            title = f"{self.hider} locks in at {self.stop}"
-            detail = (
-                f"{clock(self.start + turn.before.seconds)[:5]}   ·   "
-                f"{len(turn.before.candidates):,} reachable stops for {self.seeker} to search"
-            )
-        else:
-            dest = self.names.get(e["to"], "the next stop")
-            if e["mode"] == "walk":
-                title = f"Walk to {dest}"
-                if self.names.get(e["from"]) == dest:
-                    title = f"Change stops at {dest}"
-                detail = f"{span(e['seconds'])} on foot"
-            else:
-                nodes = self.r.net.nodes
-                shared = set(nodes[e["from"]].get("routes", ())) & set(nodes[e["to"]].get("routes", ()))
-                route = next(iter(shared)) if len(shared) == 1 else "Transit"
-                title = f"{route} to {dest}"
-                detail = (
-                    f"{span(e['seconds'])} including wait"
-                    if turn.wait
-                    else f"{span(e['seconds'])} in transit"
-                )
-            detail += f"   ·   Arrival {clock(self.start + turn.after.seconds)}"
-        self._caption(c, self._escape_tag(), title, detail, self.red)
-
     def _intro(self, c, u):
-        deadline = clock(self.hunt_start + self.r.rules.time_budget_seconds)[:5]
-        if self.r.hiding:
-            if u < 0.48:
-                self._caption(
-                    c,
-                    self._escape_tag(),
-                    f"{self.hider} has {span(self.r.hide_budget)} to hide.",
-                    f"Ride scheduled transit or walk from {self.names.get(self.hub, 'the hub')} to a secret stop.",
-                    self.red,
-                )
-            else:
-                self._caption(
-                    c,
-                    f"PHASE 2  ·  THE HUNT  ({clock(self.hunt_start)[:5]}–{deadline})",
-                    f"{self.seeker} must catch {self.hider} by {deadline}.",
-                    f"Use six clue types and scheduled transit. Each clue earns {self.hider} cards and bonus time.",
-                    self.blue,
-                )
-            return
+        deadline = clock(self.start + self.r.rules.time_budget_seconds)[:5]
         if u < 0.48:
             self._caption(
                 c,
@@ -739,23 +645,10 @@ class Renderer:
         role = self.seeker.upper()
         if not self.r.solo and ("answer" in e or first + 1 == end):
             role += f"    /    SEEKER {e['seeker'] + 1}"
-        if self.r.hiding:
-            role = "PHASE 2  ·  " + role
-        if self.r.solo and e["type"] == "ask_relative" and "answer" in e:
-            title = f"Is {self.hider} closer to {self.seeker} or the starting hub?"
-            detail = {"seeker_0": self.seeker, "seeker_1": "The hub", "equal": "Equal"}[e["answer"]]
-        else:
-            title, detail = describe(t)
+        title, detail = describe(t)
         if "answer" in e:
             kind = e["type"][4:].upper()
-            if self.r.hiding:
-                if e["type"] == "ask_thermometer":
-                    detail = e["answer"].capitalize()
-                if e["action"].get("attribute") == "area":
-                    kind = "AREA MATCH"
-                detail += f"   ·   {len(t.before.candidates):,} → {len(t.after.candidates):,} candidate stops"
-            else:
-                detail += f"   ·   {len(t.before.candidates) - len(t.after.candidates):,} stops ruled out"
+            detail += f"   ·   {len(t.before.candidates) - len(t.after.candidates):,} stops ruled out"
             role += "    /    " + kind
         elif t.penalty:
             detail += "   ·   " + span(t.penalty) + " penalty"
@@ -777,65 +670,44 @@ class Renderer:
                 return span(seconds)
             return f"{seconds // 3600}h {seconds // 60 % 60:02}m {seconds % 60:02}s"
 
-        if r.hiding:
-            rides = sum(t.event.get("mode") == "transit" for t in r.hiding)
-            walks = sum(t.event.get("mode") == "walk" for t in r.hiding)
-            rows = [
-                ("Hiding journey", compact(s["hide_s"])),
-                ("Transit legs / walks", f"{rides} / {walks}"),
-                ("Questions asked", s["questions"]),
-                ("Cards played", s["cards_played"]),
-                ("Hunt time", compact(s["seek_s"])),
-                ("Permanent hiding bonus", "+" + compact(s["banked_s"])),
-            ]
-        else:
-            rows = [
-                ("Questions asked", s["questions"]),
-                (f"Cards played by {self.hider}", sum("card" in t.event["hider_action"] for t in r.turns)),
-                ("Time to identify the stop", duration(s["identified_s"])),
-                (
-                    "Travel after identification" if captured else "After identification",
-                    duration(s.get("post_id_s")),
-                ),
-                ("Total game time", duration(s["elapsed_s"])),
-            ]
-            if r.solo:
-                rows.append(("Hiding bonus", duration(s["banked_s"])))
+        rows = [
+            ("Questions asked", s["questions"]),
+            (f"Cards played by {self.hider}", sum("card" in t.event["hider_action"] for t in r.turns)),
+            ("Time to identify the stop", duration(s["identified_s"])),
+            (
+                "Travel after identification" if captured else "After identification",
+                duration(s.get("post_id_s")),
+            ),
+            ("Total game time", duration(s["elapsed_s"])),
+        ]
+        if r.solo:
+            rows.append(("Hiding bonus", duration(s["banked_s"])))
         for j, (label, value) in enumerate(rows):
             y = 282 + j * 59
             c.line([(827, y - 30), (1253, y - 30)], LINE)
             c.text(827, y, label, 19, MUTED, limit=269)
             c.text(1253, y, value, 22, WHITE, "Heavy", "r", 155)
         left = r.rules.time_budget_seconds - s["elapsed_s"]
-        if r.hiding:
-            c.text(827, 662, "Effective survival", 24, self.blue, "Black")
-            c.text(1253, 662, compact(s["survival_s"]), 32, self.blue, "Black", "r")
-        else:
-            c.text(
-                827, 665, f"{duration(left)} to spare" if captured else "Search ended", 27, self.blue, "Black"
-            )
+        c.text(
+            827, 665, f"{duration(left)} to spare" if captured else "Search ended", 27, self.blue, "Black"
+        )
         title = f"{self.seeker} catches {self.hider}" if captured else "The hider escapes"
         self._caption(c, "MATCH RESULT", title, self.stop, self.gold)
 
     def poster(self):
-        if self.r.hiding:
-            return self.frame(self.r.cuts[0] - 1)
         return self.frame(round(self.r.intro * 0.75))
 
     def frame(self, frame):
         r = self.r
         i, u = r.locate(frame)
-        intro, outro = i < -len(r.hiding), i == len(r.turns)
-        escape = i < 0 and not intro
-        turn = r.hiding[i] if escape else r.turns[max(0, min(i, len(r.turns) - 1))]
-        if intro or escape or outro:
+        intro, outro = i < 0, i == len(r.turns)
+        turn = r.turns[max(0, min(i, len(r.turns) - 1))]
+        if intro or outro:
             self._project(i, u)
         else:
             self._project(r.scenes[i][0], r.scene(frame, i)[1])
         c = Canvas(self.background.copy())
         t = 0 if intro else 1 if outro else u
-        if r.hiding and turn.event.get("captured"):
-            t = min(1, t / 0.68)
         elapsed, move = turn.progress(t)
         if intro:
             elapsed = 0
@@ -846,10 +718,8 @@ class Renderer:
         if outro:
             self._outro(c)
         else:
-            self._hud(c, i, turn, intro or escape, captured)
-            if escape:
-                self._escape(c, turn)
-            elif intro:
+            self._hud(c, i, turn, intro, captured)
+            if intro:
                 self._intro(c, u)
             else:
                 self._action(c, i, captured)

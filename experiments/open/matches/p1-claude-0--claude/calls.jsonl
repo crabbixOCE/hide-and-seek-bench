@@ -1,0 +1,61 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.81}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delay the seeker's next move by 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Get a broad quadrant first to halve/quarter the search area."}, "error": null, "seconds": 3.25}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.62}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Cheapest 3 minute delay on their next question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "5000", "why": "Check whether they're close or far to the SE."}, "error": null, "seconds": 2.74}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Station", "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S652", "after": "09:20", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "after": "09:20", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1964", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S651", "why": "Head to the train platform for the eastern line through the SE suburbs."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 24.28}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Spend 2 power to delay their next trip by 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S471", "why": "Splitting the SE region: is the hider closer to Glen Innes (east) than to me? Cheap question while waiting for the train."}, "error": null, "seconds": 2.42}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.8}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "2 power for 3 more minutes on their next question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "7500", "why": "Missed the 09:34 train due to detour; use the wait to separate nearer (Ellerslie/Penrose) from farther (Panmure/Glen Innes/Sylvia Park)."}, "error": null, "seconds": 1.84}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2092", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2092", "to_stop": "S1085", "why": "Panmure is central to the remaining region (SE, >7.5km, closer to Glen Innes than K Rd)."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.79}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Use 3 power to slow their next two moves by 90 seconds each."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "From Panmure, quadrant narrows the remaining region sharply."}, "error": null, "seconds": 2.64}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.83}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "2 power for a 3 minute delay."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2500", "why": "Distinguish nearby Sylvia Park/Mt Wellington from farther Penrose/Otahuhu."}, "error": null, "seconds": 2.28}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1085", "within_m": 7000, "name": "Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.66}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Not enough power for anything else; build power and free a hand slot."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1049", "why": "Split remaining SW region: north part (Penrose/Te Papapa/Mt Wellington) vs south (Otahuhu/Westfield)."}, "error": null, "seconds": 2.52}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1085", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2325", "to_stop": "S1050", "why": "Hider is closer to Otahuhu than Panmure; head there."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 7.77}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Efficient 3 minute delay for 2 power."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "1500", "why": "Check whether the hider is in Otahuhu itself or farther west (Mangere Bridge/Southdown)."}, "error": null, "seconds": 1.8}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.99}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Power is at the cap, so spend 3 to slow their next two moves."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Congestion already pending; free a hand slot for new cards."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Hider is beyond 1.5km of Otahuhu; quadrant tells me which side (Mangere/Mangere Bridge vs Westfield/Mt Wellington)."}, "error": null, "seconds": 5.75}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1050", "within_m": 4500, "limit": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1569", "within_m": 2500, "limit": 200}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.66}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Add a 3 minute delay to their next move."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1569", "why": "Remaining area runs NW from Otahuhu to Te Papapa/Onehunga; split it in half."}, "error": null, "seconds": 1.86}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1411", "route": "67A", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1479", "route": "67A", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2885"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2885", "to_stop": "S1566", "why": "Hider is closer to Te Papapa than Otahuhu; 67A runs straight there."}, "error": "you cannot board that trip here at or after your current time plus your 4 minute travel penalty", "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1411", "why": "Get to the 67A bus stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2885", "to_stop": "S1566", "why": "Hider is closer to Te Papapa than Otahuhu; 67A runs straight there."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 16.19}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "They're close now, so slow their last moves."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "1000", "why": "Now at Te Papapa; check if hider is local."}, "error": null, "seconds": 1.82}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1566", "within_m": 1050, "limit": 100}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.47}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Make their next question 3 minutes slower."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1112", "why": "Remaining candidates lie along the 67A line west (Captain Springs/Alfred/Church St) or east (Patrick/Goodman/Go Media) of me."}, "error": null, "seconds": 1.95}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S240", "why": "Hider is in the western group; Captain Springs Road is nearest, walking checks both platforms."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S60", "why": "Next candidate west: Alfred Street (both platforms within 100 m)."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S264", "why": "Last remaining candidate: Church Street/Victoria Street."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 7.52}

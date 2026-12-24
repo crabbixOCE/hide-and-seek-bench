@@ -1,0 +1,68 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.72}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker is close by, so I'm slowing down their next move."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The starting stop serves many corridors. A quadrant will narrow the choice of outbound services."}, "error": null, "seconds": 2.81}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panmure Station", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Otahuhu Station", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.22}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Building up power so I can play congestion later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1084", "why": "Panmure divides the inner suburbs from the outer eastern and southern suburbs at a low score cost."}, "error": null, "seconds": 2.23}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Karanga-a-Hape", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S652", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1911", "from_stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.23}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "I'm at maximum power, so I'm spending it on congestion to slow down their next two moves."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "8500", "why": "This separates the nearer isthmus from the far end of the rail corridors while leaving time for the train."}, "error": null, "seconds": 2.94}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Ellerslie Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glendowie", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.47}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "They keep asking questions, so I'm making the next one take longer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S478", "why": "This tests whether the hider is east of roughly x 3500, which helps choose between the eastern buses and the southern line."}, "error": null, "seconds": 2.02}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Grafton Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S500", "after": "09:44", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S652", "why": "The remaining area centres on Ellerslie and Greenlane. The short walk gets me to the next southern train."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Greenlane Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2045", "to_stop": "S386", "why": "Ellerslie is central to the feasible area and has bus links west toward Onehunga."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 15.5}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker has to travel back across town, so delaying two of their moves is worth the most now."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "From Ellerslie the quadrant separates the nearby neighbourhoods and determines which way to travel next."}, "error": null, "seconds": 3.01}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Onehunga Train"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.51}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delaying their next trip."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1028", "why": "This bisects the south-west wedge between the Onehunga end and the Ellerslie end."}, "error": null, "seconds": 1.91}
+{"role": "seeker", "tool": "departures", "args": {"route": "O-W", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S386", "within_m": 450}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1470", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1449", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 10.55}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "They'll probably move soon, so I'm delaying that move."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "A detour is already waiting, so I'm slowing their next question instead."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3100", "why": "The next Onehunga train leaves at 10:52, so I can use the wait to separate southern Onehunga from stops nearer the college."}, "error": null, "seconds": 4.86}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Te Papapa"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1567", "within_m": 1300, "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Royal Oak", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 8.45}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "They're still asking questions from where they are, so I'm making the next one longer too."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1415", "why": "Royal Oak helps distinguish the western part of Onehunga from Te Papapa before I commit to the bus or train."}, "error": null, "seconds": 2.96}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S627", "within_m": 900, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1449", "why": "I can catch the 10:40 route 295 through the northern part of the remaining area."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2597"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2597", "to_stop": "S96", "why": "Athens Road is close to the centre of the remaining stops and gives a useful split between the streets around Onehunga Mall and Te Papapa."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 12.52}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Spending power to delay their next two moves."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The four quadrants here separate the Namata Road, Huapai Street, Onehunga Mall and Te Papapa groups."}, "error": null, "seconds": 2.5}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S60", "within_m": 650, "limit": 20}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.49}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "I have no power, so I'm rebuilding it."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S60", "why": "Alfred Street divides the Church Street stops from Curzon Street and Namata Road."}, "error": null, "seconds": 2.08}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S60", "why": "Alfred Street covers both stops there within 100 metres and is near the middle of the remaining stretch of Church Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S239", "why": "This short walk checks both Captain Springs Road stops and leaves Te Papapa just east."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1566", "why": "Te Papapa is the last possible stop east of Captain Springs Road and only a few minutes away."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2885", "from_stop": "S1566"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2885", "to_stop": "S263", "why": "The remaining pair is at Church Street and Victoria Street. The 67A gets there in under five minutes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 14.73}

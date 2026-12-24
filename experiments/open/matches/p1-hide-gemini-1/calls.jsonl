@@ -1,0 +1,57 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:00", "limit": 30, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 25, "near": "S1520", "within_m": 400}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:02", "limit": 10, "stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:03", "limit": 10, "stop": "S1427"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:04", "limit": 10, "stop": "S1471"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:05", "limit": 10, "stop": "S108"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Train Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:07", "limit": 15, "stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:07", "limit": 15, "stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1521", "trip": "T1182"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S651", "trip": "T1102"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S652", "trip": "T1145"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S652", "trip": "T981"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S472", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S130", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1050", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:31", "limit": 20, "stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:31", "limit": 20, "stop": "S1450"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:40", "limit": 20, "stop": "S1436"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:40", "limit": 20, "stop": "S1479"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1584"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1401", "trip": "T1564"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:33", "limit": 15, "stop": "S1448"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:33", "limit": 15, "stop": "S1469"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1256", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1448", "trip": "T1620"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "name": "Riddell"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 25, "route": "783"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "09:00", "limit": 10, "stop": "S1250"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S17", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:35", "limit": 10, "stop": "S359"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:40", "limit": 10, "stop": "S1463"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S1336", "within_m": 100}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S1711", "within_m": 100}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:42", "limit": 10, "stop": "S1336"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S1085", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "near": "S1605", "within_m": 500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1508"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "08:33", "limit": 20, "stop": "S1438"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1438", "trip": "T1557"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1438", "trip": "T1574"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1371", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 10, "name": "Seaside Park"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1463", "within_m": 1200}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1436", "trip": "T1602"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"from_stop": "S1436", "trip": "T1600"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S430", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 15, "near": "S1349", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"limit": 30, "route": "327"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S652", "why": "Walking to Karanga-a-Hape Train Station to catch the fast southbound S-C train out to Otahuhu at the southern edge of the isthmus."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"to_stop": "S1050", "trip": "T1145", "why": "Taking the fast S-C train south to Otahuhu Station to put maximum distance between myself and the city centre before transferring into Otahuhu East."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1436", "why": "Walking to Stop B Otahuhu Station to catch the 08:40 route 351 bus east towards Otahuhu Town Centre and Fort Richard Road."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"to_stop": "S1437", "trip": "T1602", "why": "Catching the 08:40 route 351 bus to Otahuhu Town Centre to get a head start on walking deep into the Otahuhu East peninsula before 09:00."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1624", "why": "Walking over a kilometre east from Otahuhu Town Centre to Trenwith Street, an isolated stop on the 30-minute route 327 loop over 12 km from the start."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "Locking in at Trenwith Street in Otahuhu East: over 12 km from the start, requiring a train plus either a 30-minute feeder bus (route 327) or a 15-minute walk from Otahuhu Town Centre."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}

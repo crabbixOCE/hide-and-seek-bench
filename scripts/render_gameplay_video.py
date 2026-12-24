@@ -86,7 +86,6 @@ def main():
                 "graph_sha256": replay.net.fingerprint,
                 "fps": FPS,
                 "frames": replay.frames,
-                "hide_cuts": replay.hide_cuts if replay.hiding else [],
                 "cuts": replay.cuts,
                 "stats": replay.stats,
             },

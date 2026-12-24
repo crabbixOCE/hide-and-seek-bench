@@ -1,0 +1,70 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.41}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "South-east still leaves many destinations. The seeker will likely need another question before choosing a bus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Start with a quadrant to halve the search space."}, "error": null, "seconds": 2.25}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.12}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "A trip beyond four kilometres probably starts with a bus. Three minutes could cost the seeker a departure."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "4000", "why": "Check whether they're nearby (Newmarket/Epsom/Remuera) or further out."}, "error": null, "seconds": 2.3}
+{"role": "seeker", "tool": "departures", "args": {"limit": 20}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1521", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1986", "from_stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1521", "why": "Move to outbound route 70 stop."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1986", "to_stop": "S1425", "why": "Ellerslie is central to the SE zone beyond 4 km."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 10.84}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker may change routes at Ellerslie after learning the bearing. A full three-minute delay gives me the best chance of disrupting that transfer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Re-triangulate from Ellerslie."}, "error": null, "seconds": 2.72}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.5}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The detour is still pending. Interference adds a delay to the next question while the seeker narrows down the area north-east of Ellerslie."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3000", "why": "Separate Meadowbank/St Johns from Glen Innes/Glendowie."}, "error": null, "seconds": 2.46}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glen Innes"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2153", "to_stop": "S1438", "why": "Panmure is a hub to reach Glen Innes and the eastern bays."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 12.16}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Panmure offers several routes north. Delaying two moves could disrupt both a departure and a connection."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "From Panmure, splits Glen Innes/Glendowie (NE) from St Johns/Orakei (NW)."}, "error": null, "seconds": 3.17}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.44}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker is still at Panmure. A further delay here could push the next available bus out of reach."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2200", "why": "Tests Point England/Tamaki vs Glen Innes and beyond."}, "error": null, "seconds": 2.3}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1401", "within_m": 2500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panmure Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1085", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1084", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1438", "limit": 12}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2587"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2449", "to_stop": "S1401", "why": "Get to Glen Innes hub, center of remaining area."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 12.03}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker has reached Glen Innes. Delaying two moves helps cover a possible bus ride and the walk from it."}, "error": "that penalty is already waiting", "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Congestion is still active. Supply tops up power and opens a slot for another card."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "From Glen Innes, pick between Glendowie/St Heliers (NE), Point England (E-ish south), or Stonefields/St Johns (NW)."}, "error": null, "seconds": 6.1}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.57}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker still has over 1.5 kilometres to cover and may need another bearing. Interference will cost three extra minutes then."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "1500", "why": "Distinguish nearby (Eastview/Paddington/West Tamaki) vs Glendowie/St Heliers further out."}, "error": null, "seconds": 2.15}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2896"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1463", "within_m": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S476", "within_m": 1300, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 10.72}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Congestion is already pending and power is full. Playing supply frees space to draw a different penalty."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "76", "why": "76 serves southern Glendowie (Elstree, Sacred Heart, West Tamaki Rd); splits the remaining zone."}, "error": null, "seconds": 2.05}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.85}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The comparison gives the seeker a new target. Detour adds three minutes before they can leave Glen Innes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S476", "why": "Splits western candidates (Maxine Pl, Odessa Cres, Long Drive) from central/east Glendowie."}, "error": null, "seconds": 2.27}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "after": "11:33"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.93}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Both travel penalties are pending. Using supply makes room for a possible interference card."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "route", "value": "744", "why": "744 covers Mt Taylor Dr, Glendowie CC, Riddell/Rochdale; if yes I can just ride it."}, "error": null, "seconds": 2.82}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.71}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker has asked several questions at this station. Another will now take three extra minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "2100", "why": "Separates Odessa Cres/Grace Joel/EastMed from Riddell Rd/Grantham/Glendowie Park."}, "error": null, "seconds": 5.6}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T3025", "to_stop": "S1246", "why": "Riddell Rd/Rochdale is central to remaining candidates on Riddell Rd."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 2.09}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The new bearing points back south. Congestion can slow two local moves as the seeker closes in."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Riddell Rd candidates lie both east and west of here; quadrant resolves it."}, "error": null, "seconds": 5.91}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1252", "within_m": 1500, "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.63}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker is within 480 metres. This may be my last chance to delay the final walk."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "480", "why": "Splits Grantham/183 & 134 Riddell from Glendowie Park/Roberta Reserve/Glendowie Rd."}, "error": null, "seconds": 2.46}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S508", "why": "Grantham Rd stops are closest candidates and on the way to 183 Riddell."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.91}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

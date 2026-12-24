@@ -1,0 +1,29 @@
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"limit": 25}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"name": "rosebank"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1723", "route": "22R", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1192", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1723", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1250", "from_stop": "S1723"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S736", "within_m": 1400, "limit": 28}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"name": "glen innes station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1520", "route": "E-W", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S652", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S651", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1102", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1401", "after": "08:30", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1584", "from_stop": "S1401"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1246", "within_m": 1050, "limit": 24}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "trip", "args": {"trip": "T1564"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1246", "route": "783", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"stop": "S1247", "route": "783", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"route": "774", "near": "S476", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S651", "why": "The 08:10 train gets to Glen Innes in time for a connection to Glendowie."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1102", "to_stop": "S472", "why": "Glen Innes gives access to several eastern suburbs with infrequent local buses."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S1401", "why": "Stop A has the 744 to Riddell Road at 08:45."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "ride", "args": {"trip": "T1584", "to_stop": "S1243", "why": "Riddell Road leaves six minutes to walk beyond the 744 corridor and reach a stop on the hourly loop."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "find_stops", "args": {"near": "S1243", "within_m": 405}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "walk", "args": {"to_stop": "S508", "why": "Grantham Road is 136 metres from the closest 744 stop, just outside the capture radius."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "lock_in", "args": {"why": "The 783 runs hourly in each direction. A seeker arriving by a frequent service faces a substantial walk and several nearby stops to distinguish."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}

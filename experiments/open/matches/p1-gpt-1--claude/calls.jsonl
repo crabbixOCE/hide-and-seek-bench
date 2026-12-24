@@ -1,0 +1,29 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.8}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The south-east sector leaves many possible stops. Another question is likely, so interference should add three minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "Get the broad quadrant first."}, "error": null, "seconds": 2.53}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.32}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "A three-minute delay could cost the seeker a departure from Symonds Street. I have a second detour available for later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "4000", "why": "Split near vs far southeast."}, "error": null, "seconds": 2.16}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Station", "limit": 60}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.92}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "The seeker is still at the starting stop with a detour pending. Supply gives me enough power for congestion and frees space in my hand."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S385", "why": "Ellerslie is central to the SE candidate area; bisect distance."}, "error": null, "seconds": 2.23}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S652", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1911", "from_stop": "S652"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1964", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1994", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.03}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker has asked four questions from the same stop. Interference will slow the next question while the detour covers travel."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "7000", "why": "Separates Ellerslie/Greenlane area from Panmure/Penrose/Onehunga/Otahuhu before choosing a train line."}, "error": null, "seconds": 2.18}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S652", "why": "Head to the rail station to go southeast."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2045", "to_stop": "S386", "why": "Ellerslie is central among Penrose, Onehunga, Panmure candidates."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.31}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker has reached Ellerslie. Getting north-east from the station may involve a walk and a transfer, giving congestion two chances to disrupt a connection."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "From Ellerslie, quadrant distinguishes Onehunga (SW), Panmure/Glen Innes (E), Penrose/Otahuhu (S/SE)."}, "error": null, "seconds": 2.44}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 5.1}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker still has over four kilometres to cover. A longer delay leaving Ellerslie could make them miss a service."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "4000", "why": "Splits Panmure/Mt Wellington area from Glen Innes/Pt England."}, "error": null, "seconds": 2.19}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S472", "within_m": 2500, "limit": 80}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.79}

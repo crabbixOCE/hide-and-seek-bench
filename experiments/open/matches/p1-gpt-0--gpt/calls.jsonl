@@ -1,0 +1,61 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.73}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "South-west leaves a wide search area. Interference adds three minutes to the likely follow-up question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The starting stop serves several corridors. A quadrant will narrow the initial choice of bus."}, "error": null, "seconds": 2.55}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.65}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "A three-minute delay could cost the seeker a useful departure from Symonds Street."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "8500", "why": "This splits the southwest into inner suburbs and outer destinations around New Lynn and the southern coast."}, "error": null, "seconds": 1.98}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Avondale", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Onehunga Station"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 4.57}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "The seeker is still at the starting stop with a detour pending. Supply builds power for later delays."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S119", "why": "Avondale gives a diagonal boundary that separates the western corridors from much of the central isthmus."}, "error": null, "seconds": 2.03}
+{"role": "seeker", "tool": "departures", "args": {"limit": 14}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1723", "why": "Whitaker Place has outbound buses along all three main southwest corridors."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2007", "from_stop": "S1723"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1464", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S899", "limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2007", "to_stop": "S899", "why": "Mount Albert gives a good position to distinguish the western suburbs from the southern corridors, with connections in several directions."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 16.95}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Another south-west answer still leaves several routes open. A follow-up question here will cost extra time."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The quadrant here will identify which side of Mount Albert to search."}, "error": null, "seconds": 2.17}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Blockhouse Bay", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 3.29}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "The seeker may need a transfer or a walk after the next ride. Congestion delays both legs."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S189", "why": "The reserve separates the southern half around New Windsor and Blockhouse Bay from the New North Road area."}, "error": null, "seconds": 2.38}
+{"role": "seeker", "tool": "departures", "args": {"route": "209", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 1.1}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "The seeker has over 3.5 km left to cover. Adding a detour to congestion could push a bus out of reach."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3500", "why": "This tests the outer arc near the original travel boundary against closer stops in Avondale and New Windsor."}, "error": null, "seconds": 2.41}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S191", "within_m": 1550, "limit": 90}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Lynfield", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Rosebank", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "22R", "limit": 12}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Patiki"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Honan"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1266", "within_m": 1800, "route": "22R"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mount Roskill", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 23.03}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Both travel delays are already in play. Supply leaves enough power to respond after the seeker moves."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S227", "why": "Bunnings gives a dividing line between the Lynfield area and the stops closer to Avondale."}, "error": null, "seconds": 3.36}
+{"role": "seeker", "tool": "departures", "args": {"route": "22N", "limit": 2}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1266", "within_m": 1100, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 9.75}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "The seeker keeps refining the distance from the reserve. Interference makes the next measurement more expensive."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "4080", "why": "This separates Glenavon and St Mary's School from the farther stops on the way to Blockhouse Bay while I wait for the 22R."}, "error": null, "seconds": 2.19}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S189", "within_m": 1100, "limit": 35}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S120", "after": "10:45", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S121", "after": "10:44", "limit": 10}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2480", "from_stop": "S121"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2361", "to_stop": "S120", "why": "The 22R reaches Avondale in time to transfer to the 195 across the road."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S121", "why": "The outbound 195 leaves from this side of the road at 10:56."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2480", "to_stop": "S195", "why": "Matata Street is the first likely stop on this bus and sits within 100 metres of its opposite stop. Margate Road is a short walk away."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S788", "why": "Margate Road is the remaining nearby candidate to the north."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S199", "why": "Both Puketea Street stops fit the distance limits and can be checked together."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S190", "why": "The two reserve stops are the next pair on the way east along the 191."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1582", "why": "Terry Street is between the reserve and the remaining Maui Pomare Street candidates."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 32.28}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

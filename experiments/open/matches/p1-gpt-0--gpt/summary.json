@@ -1,0 +1,25 @@
+{
+ "seeker": "gpt-6.3-astra",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium",
+ "reason": "caught",
+ "hunt_seconds": 8470,
+ "bank_seconds": 2700,
+ "score_seconds": 11170,
+ "questions": 8,
+ "tool_calls": {
+  "seeker": 43,
+  "hider": 18
+ },
+ "rejected": 0,
+ "foreign_tools": {
+  "seeker": [],
+  "hider": []
+ },
+ "exit_codes": {
+  "seeker": 0,
+  "hider": 0
+ },
+ "wall_seconds": 146,
+ "journey": "p1-hide-gpt-0"
+}

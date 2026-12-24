@@ -1,0 +1,290 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 1582,
+ "reason": "caught",
+ "caught": true,
+ "hunt_seconds": 6595,
+ "bank_seconds": 1620,
+ "score_seconds": 8215,
+ "questions": 7,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29060,
+   "why": "Grafton Bridge gives me time to catch the westbound 24R and reach a neighbourhood served by an hourly bus.",
+   "origin": 1520,
+   "to": 1451,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29060,
+   "end": 31146,
+   "why": "Whitney Street puts the 191 within a short walk and leaves plenty of time for the connection.",
+   "trip": "T1138",
+   "route": "24R",
+   "towards": "City Centre To New Lynn Via Sandringham Rd",
+   "origin": 1451,
+   "to": 1730,
+   "depart": 29350,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 31146,
+   "end": 32159,
+   "why": "The 1,125 metre walk takes less than 17 minutes and gets me to the same stop as the 191 before the deadline.",
+   "origin": 1730,
+   "to": 1582,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32159,
+   "end": 32159,
+   "why": "Terry Street has no other stop within the 100 metre capture radius. Only the hourly 191 serves it, and the seeker may spend time checking nearby corridors.",
+   "stop": 1582
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32400,
+   "end": 32700,
+   "why": "Split the Auckland isthmus cleanly into eastern (Remuera/St Heliers/Panmure/Otahuhu) vs central/western (CBD/Mt Eden/Onehunga/Avondale/Blockhouse Bay) halves along x≈1100 using a low-cost compare question.",
+   "kind": "compare",
+   "value": 275,
+   "stop": 1520,
+   "answer": "you",
+   "penalty": 0,
+   "bank": 180
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 32700,
+   "end": 32700,
+   "card": "none",
+   "why": "I need two power to play detour and have only one."
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 32700,
+   "end": 32804,
+   "why": "Walk 115 m to Whitaker Place to catch the 09:07:34 route 24R bus heading southwest into the center of the remaining western/central search area.",
+   "origin": 1520,
+   "to": 1723,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 32804,
+   "end": 33638,
+   "why": "Ride 24R southwest to Sandringham Rd / St Lukes Rd (x=-3475, y=355), a central transit hub where a cheap thermometer check against S1520 will bisect the remaining western search region into north vs south-southwest.",
+   "trip": "T1763",
+   "route": "24R",
+   "towards": "City Centre To New Lynn Via Sandringham Rd",
+   "origin": 1723,
+   "to": 1288,
+   "depart": 32854,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33638,
+   "end": 33788,
+   "why": "Check whether we are now closer to the hider at Sandringham Rd/St Lukes Rd (-3475, 355) than at our start S1520 (-1134, 3523), bisecting the western half into north/northeast vs south/southwest for just 2.5 min and 1 unit.",
+   "kind": "thermometer",
+   "value": 1520,
+   "stop": 1288,
+   "answer": "warmer",
+   "penalty": 0,
+   "bank": 360
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 33788,
+   "end": 33788,
+   "card": "detour",
+   "why": "The warmer result may encourage the seeker to keep moving west. A three-minute delay could cost them a connection at St Lukes."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33788,
+   "end": 34088,
+   "why": "Split the remaining southwestern region cleanly along a horizontal line at y≈-1310 (north: Pt Chev/Avondale/Mt Albert/St Lukes/Sandringham vs south: Blockhouse Bay/Lynfield/Mt Roskill/Waikowhai/Onehunga).",
+   "kind": "compare",
+   "value": 918,
+   "stop": 1288,
+   "answer": "the other stop",
+   "penalty": 0,
+   "bank": 540
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 34088,
+   "end": 34088,
+   "card": "supply",
+   "why": "Supply brings me to three power and leaves interference ready for the next question."
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 34088,
+   "end": 34936,
+   "why": "Ride 24B south into the remaining y<-1310 region, getting off at Woolworths Mount Roskill (S1750, x=-4457, y=-1606) which connects to crosstown routes 67A/67B; waiting for the 09:35:38 departure also absorbs the 3-minute detour penalty for free.",
+   "trip": "T1907",
+   "route": "24B",
+   "towards": "City Centre To Blockhouse Bay New Lynn Via Sandringham Rd",
+   "origin": 1288,
+   "to": 1750,
+   "depart": 34538,
+   "penalty": 180
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 34936,
+   "end": 35236,
+   "why": "Split the remaining y<-1310 southern region into west/near (Blockhouse Bay, Lynfield, Mt Roskill West within 2600 m of S1750) vs east/far (Waikowhai, Hillsborough, Royal Oak, Onehunga beyond 2600 m).",
+   "kind": "radius",
+   "value": 2600.0,
+   "stop": 1750,
+   "answer": "yes",
+   "penalty": 0,
+   "bank": 900
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 35236,
+   "end": 35236,
+   "card": "interference",
+   "why": "A 2.6 km radius still leaves many stops to check. Interference adds three minutes to the next question even if the seeker stays put."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 35236,
+   "end": 35716,
+   "why": "Bisect the remaining 2600 m semicircle (y<-1310) roughly 50/50 into SW (Blockhouse Bay and Lynfield, closer to S758) vs NE (New Windsor, Wesley, White Swan Rd, and Mt Roskill, closer to S1750).",
+   "kind": "compare",
+   "value": 758,
+   "stop": 1750,
+   "answer": "the other stop",
+   "penalty": 180,
+   "bank": 1080
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 35716,
+   "end": 35716,
+   "card": "detour",
+   "why": "The comparison points away from the current stop. Detour puts the full delay on the next move, when it could cost a bus."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 35716,
+   "end": 36016,
+   "why": "While waiting for the 10:12:16 24B bus, check whether route 191 serves the hider's stop, splitting our remaining Blockhouse Bay / Lynfield lens cleanly between the 191 corridor (Lynfield South & Blockhouse Bay loop) and the 24B/25B/195 stops.",
+   "kind": "route",
+   "value": "191",
+   "stop": 1750,
+   "answer": "yes",
+   "penalty": 0,
+   "bank": 1440
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 36016,
+   "end": 36016,
+   "card": "interference",
+   "why": "The seeker knows the route but still needs to isolate the stop. Interference delays that search while detour is still pending."
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36016,
+   "end": 36496,
+   "why": "While waiting for the 10:12:16 24B bus, bisect the 10 remaining route-191 stops between the northern Blockhouse Bay cluster (Margate/Mulgan/Maui Pomare/Terry, closer to S1750) and the southern Lynfield/BHB Reserve cluster (closer to S549), so we know which stop to alight at.",
+   "kind": "compare",
+   "value": 549,
+   "stop": 1750,
+   "answer": "you",
+   "penalty": 180,
+   "bank": 1620
+  },
+  {
+   "role": "hider",
+   "type": "card",
+   "start": 36496,
+   "end": 36496,
+   "card": "congestion",
+   "why": "The seeker may need a transfer or a final walk to reach route 191. Congestion covers two moves."
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 36496,
+   "end": 37857,
+   "why": "Only three route-191 stop clusters remain (S787/S946, S807/S808, S1582), all within 520 m of each other; because detour + congestion would make us miss the 10:12:16 24B by 30 seconds, walk directly west-southwest via Ted William Street (S1577) to sweep all three stops on foot.",
+   "origin": 1750,
+   "to": 1577,
+   "penalty": 270
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 37857,
+   "end": 38528,
+   "why": "Walk 645 m west-southwest to Mulgan Street (S946), which checks both S946 and Margate Road (S787, 38 m away) as the first of our three remaining route-191 candidate stop clusters.",
+   "origin": 1577,
+   "to": 946,
+   "penalty": 90
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 38528,
+   "end": 38875,
+   "why": "Walk 385 m south to Maui Pomare Street (S807), checking both S807 and S808 (31 m away) — one of only two remaining candidate stops.",
+   "origin": 946,
+   "to": 807,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 38875,
+   "end": 38995,
+   "why": "Walk 133 m south to Terry Street (S1582), the last remaining route-191 stop satisfying all constraints!",
+   "origin": 807,
+   "to": 1582,
+   "penalty": 0
+  }
+ ],
+ "seeker": "gemini-4-neon",
+ "hider": "gpt-6.3-astra",
+ "effort": "medium"
+}

@@ -1,0 +1,91 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "St Heliers"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Onehunga"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Avondale"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Britomart"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mt Eden"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Orakei"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mission Bay"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Newmarket"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 37.24}
+{"role": "hider", "tool": "respond", "args": {"card": "none", "why": "Only 1 power, can't afford detour yet."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1041", "why": "Split the Auckland isthmus roughly in half east vs west along x ≈ 1186m using a low-cost compare question before choosing a bus corridor."}, "error": null, "seconds": 2.18}
+{"role": "seeker", "tool": "departures", "args": {"limit": 25}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1520", "within_m": 300}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 10, "stop": "S1521"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1521", "trip": "T1801"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Woolworths Greenlane"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Stop B Ellerslie"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Stop B Panmure Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glen Innes"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 45.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1521", "why": "Walk across Symonds Street to the outbound route 70 stop to catch the 09:06:34 bus heading east into the confirmed eastern half of the isthmus."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:20", "limit": 10, "stop": "S1487"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:20", "limit": 10, "stop": "S1491"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:31", "limit": 10, "stop": "S1425"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:40", "limit": 10, "stop": "S1438"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1438", "trip": "T1801", "why": "Ride route 70 east to Panmure Station, a major eastern bus and rail hub, where a cheap thermometer back to Symonds St will cleanly bisect the eastern half of the isthmus."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 23.69}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Spend power on a 3-minute delay for the seeker's next move."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "value": "S1520", "why": "Use a cheap thermometer from Panmure Station back to Symonds St/K Rd to bisect the eastern half of the isthmus along the diagonal line through Remuera and Orakei."}, "error": null, "seconds": 2.99}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Sylvia Park"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Otahuhu"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Pakuranga"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glendowie"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 16.04}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Build power for interference/congestion."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1061", "why": "Split our remaining eastern region cleanly north vs south around y ≈ 314m (Glen Innes/St Heliers/Glendowie vs Panmure/Sylvia Park/Pakuranga/Otahuhu) using a low-cost compare question."}, "error": null, "seconds": 2.04}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1438", "within_m": 200}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panmure Train Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:50", "limit": 10, "stop": "S1084"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:50", "limit": 10, "stop": "S1085"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "09:50", "limit": 10, "stop": "S1460"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1085", "trip": "T1964"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1085", "why": "Walk 84 m to Panmure Train Station Platform 2 to absorb the detour penalty before catching the 09:56 southbound Eastern Line train to Sylvia Park."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S1517", "trip": "T1964", "why": "Take the southbound Eastern Line train one stop to Sylvia Park to probe south of Panmure with a cheap thermometer."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 41.13}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Congestion delays the seeker's next two moves by 90 seconds each. I keep interference for later."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "thermometer", "value": "S1438", "why": "Check whether we got closer to the hider by moving south from Panmure Station to Sylvia Park, bisecting the remaining southeast region around y ≈ -1910m."}, "error": null, "seconds": 2.88}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Penrose"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mount Wellington"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Botany"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panama"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:01", "limit": 5, "stop": "S1517"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:01", "limit": 10, "stop": "S1418"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:01", "limit": 10, "stop": "S1442"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 27.8}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Delays their next trip by 3 minutes."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S1131", "why": "Split our remaining southeastern region west vs east along x ≈ 4600m (Penrose/Te Papapa/Onehunga-East vs Sylvia Park/Mt Wellington/Otahuhu/Panama Rd) before choosing a westbound bus or southbound train."}, "error": null, "seconds": 2.02}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1418", "trip": "T2412"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S1442", "trip": "T2304"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1418", "why": "Walk from Sylvia Park Train Station to Stop A Sylvia Park to catch the westbound route 66 bus straight into the Penrose/Te Papapa/Onehunga-East region."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Go Media Stadium"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Te Papapa"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mount Smart Road"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Rockfield Road"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 45.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1442", "why": "Walk 18 m across to Stop B Sylvia Park to clear the remaining congestion penalty and board the 10:23 route 74 bus west into the Penrose/Te Papapa region."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S488", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S1566", "within_m": 1500}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S488", "trip": "T2304", "why": "Ride route 74 west to Go Media Stadium, placing us centrally in the Penrose/Te Papapa/Southdown target zone with direct walking and bus access in all directions."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 38.25}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Their next question takes 3 minutes longer."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "1500", "why": "Test whether the hider is within 1500 m walking distance of Go Media Stadium, cleanly splitting the remaining Penrose/Te Papapa/Southdown/Oranga/Onehunga-East zone in half."}, "error": null, "seconds": 2.02}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Mangere"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Oranga"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Ellerslie"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "One Tree Hill"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.02}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Rebuild power."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S385", "why": "Split the remaining crescent outside 1500 m of Go Media Stadium into the northern Ellerslie/One Tree Hill College/Oranga pocket vs the western Onehunga-East strip."}, "error": null, "seconds": 1.91}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S263", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"limit": 30, "near": "S927", "within_m": 1000}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"after": "10:47", "limit": 10, "stop": "S488"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 45.0}
+{"role": "seeker", "tool": "trip", "args": {"from_stop": "S488", "trip": "T2413"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"to_stop": "S61", "trip": "T2413", "why": "Ride route 74 west to Alfred Street to begin a zero-question walking sweep of the 5 remaining stop clusters in Onehunga-East."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S263", "why": "Walk 233 m west to Church Street/Victoria Street to check the S263/S264 stop cluster."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 12.84}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

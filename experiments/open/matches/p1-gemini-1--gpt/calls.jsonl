@@ -1,0 +1,59 @@
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 6.46}
+{"role": "hider", "tool": "departures", "args": {"after": "09:10", "limit": 15, "stop": "S1520"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Playing detour to delay the seeker's next walk or trip by 3 minutes right as they begin heading south-east, potentially causing a missed bus connection while keeping hand size and power below their caps."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The starting stop has services branching across the isthmus. A quadrant will help choose a corridor."}, "error": null, "seconds": 15.29}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Playing interference to add 3 minutes to the seeker's next question while our previous detour is still pending on their first move, also freeing a hand slot and keeping power below the cap."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "7900", "why": "This separates the central suburbs from the outer eastern and southern suburbs before I commit to a service."}, "error": null, "seconds": 6.4}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "EAST"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Panmure", "limit": 8}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Onehunga Station"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Glen Innes Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "E-W"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S651", "after": "09:25", "limit": 5}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S651", "why": "Eastern trains reach Glen Innes, Panmure, Sylvia Park and Ōtāhuhu quickly, covering most of the distant southeast."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "St Heliers", "limit": 6}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"name": "Parnell Train"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T1964", "from_stop": "S651"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T1964", "to_stop": "S1085", "why": "Panmure sits near the middle of the remaining area. A direction there can separate the coastline, eastern edge, and southern suburbs."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 27.04}
+{"role": "hider", "tool": "status", "args": {}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "congestion", "why": "Playing congestion while the seeker is at Panmure Train Station so their next two moves (likely a walk/transfer and a bus or train ride south-east) each start 90 seconds late, maximizing missed-connection risk while dropping power to 1 and freeing a hand slot."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "direction", "why": "The quadrant from Panmure will identify which side of the station to search and which connecting routes to check."}, "error": null, "seconds": 13.38}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1085", "within_m": 1800, "limit": 65}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "352", "limit": 50}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1075", "within_m": 3200, "limit": 25}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "323", "limit": 50}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "351", "limit": 16}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 11.08}
+{"role": "hider", "tool": "respond", "args": {"card": "interference", "why": "Playing interference to add 3 minutes to the seeker's next question while congestion remains active on their upcoming moves out of Panmure, and freeing a hand slot."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S939", "why": "This comparison separates Panama Road and other southern stops from Panmure and Pakuranga at a cost of one unit."}, "error": null, "seconds": 4.96}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1460", "route": "323", "limit": 4}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2578"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S803", "within_m": 2600, "limit": 45}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 7.8}
+{"role": "hider", "tool": "respond", "args": {"card": "supply", "why": "Playing supply for +2 power and to free a hand slot while our previous congestion is still pending on the seeker's departure from Panmure."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "radius", "value": "3800", "why": "All remaining route 323 stops are inside this radius, while Seaside Park and the other route 327 stops are outside it."}, "error": null, "seconds": 5.59}
+{"role": "seeker", "tool": "departures", "args": {"limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"stop": "S1436", "route": "327", "limit": 3}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "327"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "324"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2738"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2205", "to_stop": "S1050", "why": "The distance rules out Panama Road. Ōtāhuhu Station gives access to the 327 and a new angle for measuring distance."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1436", "why": "I can use the wait for the 327 to identify the best stop to get off."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 18.75}
+{"role": "hider", "tool": "departures", "args": {"after": "10:42", "limit": 10, "route": "327", "stop": "S1436"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "departures", "args": {"after": "10:42", "limit": 15, "stop": "S1436"}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "respond", "args": {"card": "detour", "why": "Playing detour at Otahuhu Station because route 327 runs directly to Trenwith Street every 30 minutes (next at 11:00); a 3-minute delay on their next move maximizes the chance of missing a departure or adds a full 3 minutes even if they reach us in a single ride."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ask", "args": {"kind": "compare", "value": "S916", "why": "The midpoint toward Mount Richmond Drive splits the northern outbound stops from the southern return loop, helping choose where to alight."}, "error": null, "seconds": 18.88}
+{"role": "seeker", "tool": "find_stops", "args": {"route": "325", "limit": 15}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "departures", "args": {"limit": 9}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "trip", "args": {"trip": "T2661", "from_stop": "S1436"}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "find_stops", "args": {"near": "S1694", "within_m": 1400, "limit": 30}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "ride", "args": {"trip": "T2661", "to_stop": "S1437", "why": "The four remaining candidates are close together east of Ōtāhuhu Town Centre. The 33 gets me there sooner than the 327."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1694", "why": "Water Street is the nearest candidate and lies on a short walking route through the remaining stops."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S586", "why": "High Street is only 176 metres away. Checking it on foot is quicker than another question."}, "error": null, "seconds": 0.0}
+{"role": "seeker", "tool": "walk", "args": {"to_stop": "S1624", "why": "Trenwith Street is closer than Avenue Road, and I can check both in just over eight minutes."}, "error": null, "seconds": 0.0}
+{"role": "hider", "tool": "wait_for_question", "args": {}, "error": null, "seconds": 19.18}
+{"role": "seeker", "tool": "status", "args": {}, "error": null, "seconds": 0.0}

@@ -1,0 +1,65 @@
+{
+ "format": "transit-seek-open-v1",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 264,
+ "reason": "hiding only",
+ "caught": false,
+ "hunt_seconds": 0,
+ "bank_seconds": 0,
+ "score_seconds": 18000,
+ "questions": 0,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 29083,
+   "why": "Catch the outbound 309 south to get far from the city centre start.",
+   "origin": 1520,
+   "to": 1471,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 29083,
+   "end": 31620,
+   "why": "Ride to the far southern edge of the isthmus at Onehunga.",
+   "trip": "T1175",
+   "route": "309",
+   "towards": "City Centre to Mangere Town Centre",
+   "origin": 1471,
+   "to": 1026,
+   "depart": 29340,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 31620,
+   "end": 32297,
+   "why": "Move off the Onehunga hub to a quieter stop served only by less frequent routes.",
+   "origin": 1026,
+   "to": 264,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 32297,
+   "end": 32297,
+   "why": "Quiet stop east of Onehunga, far south of the start and away from train/frequent bus hubs.",
+   "stop": 264
+  }
+ ],
+ "seeker": null,
+ "hider": "claude-opus-5-5",
+ "effort": "medium"
+}

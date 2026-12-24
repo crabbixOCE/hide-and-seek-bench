@@ -1,0 +1,532 @@
+{
+ "format": "transit-seek-open-v2",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "hub": 1520,
+ "target": 1668,
+ "reason": "caught",
+ "caught": true,
+ "hunt_seconds": 10509,
+ "bonus_seconds": 3000,
+ "score_seconds": 13509,
+ "questions": 9,
+ "rules": {
+  "start": 28800,
+  "hunt_start": 32400,
+  "deadline": 50400,
+  "deck_seed": 4142818989
+ },
+ "events": [
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 28800,
+   "end": 28982,
+   "why": "Catch 27W south to Waikowhai/Hillsborough, far from start.",
+   "origin": 1520,
+   "to": 1402,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "ride",
+   "start": 28982,
+   "end": 31320,
+   "why": "Go to the far southwest end, a quiet residential area.",
+   "trip": "T1173",
+   "route": "27W",
+   "towards": "Britomart To Waikowhai Via Mt Eden Rd",
+   "origin": 1402,
+   "to": 590,
+   "depart": 29456,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "walk",
+   "start": 31320,
+   "end": 31528,
+   "why": "Quieter single-route stop by the park, harder to pin down.",
+   "origin": 590,
+   "to": 1668,
+   "penalty": 0
+  },
+  {
+   "role": "hider",
+   "type": "lock_in",
+   "start": 31528,
+   "end": 31528,
+   "why": "Far southwest, about 8.8 km from the start, at a stop served by only one route.",
+   "stop": 1668
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 32400,
+   "end": 32700,
+   "why": "The station answer can identify a central neighbourhood or rule out the entire inner five kilometres.",
+   "kind": "station",
+   "value": null,
+   "stop": 1520,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 32700,
+   "end": 32700,
+   "drawn": [
+    "close_route",
+    "bonus15",
+    "bonus5"
+   ],
+   "keep": "bonus15",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15"
+   ],
+   "stop": 1520,
+   "why": "Bonus15 is worth the most.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 32700,
+   "end": 32700,
+   "why": "A short trip towards Grafton will separate western hiding places from most southern and eastern ones.",
+   "stop": 1520
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 32700,
+   "end": 32765,
+   "why": "Cross to catch the outbound 70.",
+   "origin": 1520,
+   "to": 1521,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 32765,
+   "end": 33049,
+   "why": "Grafton gives rail options in both directions just beyond the thermometer minimum.",
+   "trip": "T1801",
+   "route": "70",
+   "towards": "Britomart To Botany Via Panmure",
+   "origin": 1521,
+   "to": 497,
+   "depart": 32794,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33049,
+   "end": 33229,
+   "why": "A colder answer points towards the west or northwest.",
+   "kind": "thermometer",
+   "value": 1520,
+   "stop": 497,
+   "answer": "warmer"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 33229,
+   "end": 33229,
+   "drawn": [
+    "veto",
+    "bonus10"
+   ],
+   "keep": "bonus10",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10"
+   ],
+   "stop": 497,
+   "why": "Guaranteed 10 minutes.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 33229,
+   "end": 33529,
+   "why": "Test the southwestern bus corridors where a southeast move could still be warmer.",
+   "kind": "reach",
+   "value": "Avondale",
+   "stop": 497,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 33529,
+   "end": 33529,
+   "drawn": [
+    "bonus10",
+    "close_route"
+   ],
+   "keep": "bonus10",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10"
+   ],
+   "stop": 497,
+   "why": "More guaranteed bonus.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 33529,
+   "end": 33602,
+   "why": "Get onto the southbound platform for the 09:25 train.",
+   "origin": 497,
+   "to": 500,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 33602,
+   "end": 33602,
+   "why": "Keep a baseline for distinguishing distant southwest from east if the station search misses.",
+   "stop": 500
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 33602,
+   "end": 34560,
+   "why": "Ellerslie covers much of the eastern and southern network and connects to Panmure.",
+   "trip": "T1955",
+   "route": "S-C",
+   "towards": "Waitemata 4 Anti Clockwise To Pukekohe 1 Via NKT 4, PPK 1",
+   "origin": 500,
+   "to": 386,
+   "depart": 33900,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 34560,
+   "end": 35160,
+   "why": "The nearest station can narrow a large part of the isthmus to a single catchment.",
+   "kind": "station",
+   "value": null,
+   "stop": 386,
+   "answer": "out of range"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 35160,
+   "end": 35160,
+   "drawn": [
+    "bonus5",
+    "close_route",
+    "close_route"
+   ],
+   "keep": "close_route",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "close_route"
+   ],
+   "stop": 386,
+   "why": "Save a close_route to block 27H when the seeker closes in.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 35160,
+   "end": 35520,
+   "why": "Warmer favours the outer east or far south, colder favours Mount Roskill and Hillsborough.",
+   "kind": "thermometer",
+   "value": 500,
+   "stop": 386,
+   "answer": "warmer"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 35520,
+   "end": 35520,
+   "drawn": [
+    "bonus10",
+    "move_along"
+   ],
+   "keep": "bonus10",
+   "play": "none",
+   "route": null,
+   "discard": "close_route",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus10"
+   ],
+   "stop": 386,
+   "why": "A certain 10 minutes beats a close_route that may not pay off.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "start_thermometer",
+   "start": 35520,
+   "end": 35520,
+   "why": "The trip to Panmure is almost due east, making this a useful longitude test.",
+   "stop": 386
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 35520,
+   "end": 35720,
+   "why": "Reach the eastbound 70 stop.",
+   "origin": 386,
+   "to": 1425,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 35720,
+   "end": 36599,
+   "why": "Panmure offers quick trains north and south after the test.",
+   "trip": "T2075",
+   "route": "70",
+   "towards": "Britomart To Botany Via Panmure",
+   "origin": 1425,
+   "to": 1438,
+   "depart": 36060,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 36599,
+   "end": 37139,
+   "why": "The two stops have identical northings, so warmer means east of x 4622.5.",
+   "kind": "thermometer",
+   "value": 386,
+   "stop": 1438,
+   "answer": "colder"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 37139,
+   "end": 37139,
+   "drawn": [
+    "move_along",
+    "bonus10"
+   ],
+   "keep": "none",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus10"
+   ],
+   "stop": 1438,
+   "why": "My hand is already the best possible set of bonuses.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 37139,
+   "end": 37739,
+   "why": "A departure minute can identify individual stops on the few remaining corridors around Hillsborough, Mount Roskill and Beach Road.",
+   "kind": "clue",
+   "value": null,
+   "stop": 1438,
+   "answer": "10:51"
+  },
+  {
+   "role": "hider",
+   "type": "reply",
+   "start": 37739,
+   "end": 37739,
+   "choice": "T2374",
+   "why": "Either minute tells them little. I chose the later one.",
+   "auto": false
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 37739,
+   "end": 37739,
+   "drawn": [
+    "bonus5",
+    "close_route",
+    "close_route"
+   ],
+   "keep": "close_route",
+   "play": "close_route",
+   "route": "70",
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus10"
+   ],
+   "stop": 1438,
+   "why": "Slow the seeker leaving Panmure, without giving up any bonus.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 37739,
+   "end": 38339,
+   "why": "Norana Avenue and Harania Creek both match 10:51 and are within walking range of Otahuhu. A no would strongly favour the southwest.",
+   "kind": "reach",
+   "value": "Otahuhu",
+   "stop": 1438,
+   "answer": "no"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 38339,
+   "end": 38339,
+   "drawn": [
+    "bonus15",
+    "veto"
+   ],
+   "keep": "bonus15",
+   "play": "none",
+   "route": null,
+   "discard": "bonus10",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus15"
+   ],
+   "stop": 1438,
+   "why": "Swap a bonus10 for a bonus15.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 38339,
+   "end": 38436,
+   "why": "Transfer to the 74 for Onehunga and the 68 towards Waikowhai.",
+   "origin": 1438,
+   "to": 1460,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 38436,
+   "end": 40320,
+   "why": "The remaining 10:51 departures cluster around Waikowhai and Melrose Road, both accessible by way of Onehunga.",
+   "trip": "T2527",
+   "route": "74",
+   "towards": "Glen Innes To Onehunga Via Panmure",
+   "origin": 1460,
+   "to": 1492,
+   "depart": 38640,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 40320,
+   "end": 40357,
+   "why": "Board the next westbound 68 at Stop C.",
+   "origin": 1492,
+   "to": 1458,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ride",
+   "start": 40357,
+   "end": 41798,
+   "why": "Getting off here tests two matching departures and leaves the park and Melrose Road within walking range.",
+   "trip": "T2886",
+   "route": "68",
+   "towards": "Onehunga Station To New Lynn",
+   "origin": 1458,
+   "to": 1667,
+   "depart": 40920,
+   "penalty": 0
+  },
+  {
+   "role": "seeker",
+   "type": "ask",
+   "start": 41798,
+   "end": 42098,
+   "why": "Waikowhai Park is 901 metres away while 70 Melrose Road is about 1286 metres away.",
+   "kind": "radar",
+   "value": 1000,
+   "stop": 1667,
+   "answer": "yes"
+  },
+  {
+   "role": "hider",
+   "type": "cards",
+   "start": 42098,
+   "end": 42098,
+   "drawn": [
+    "bonus5",
+    "veto"
+   ],
+   "keep": "none",
+   "play": "none",
+   "route": null,
+   "discard": "none",
+   "hand": [
+    "bonus15",
+    "bonus10",
+    "bonus10",
+    "bonus15"
+   ],
+   "stop": 1667,
+   "why": "Keeping my strong set of bonuses.",
+   "auto": false
+  },
+  {
+   "role": "seeker",
+   "type": "walk",
+   "start": 42098,
+   "end": 42909,
+   "why": "The park fits the radar and the 10:51:05 departure on the 27H.",
+   "origin": 1667,
+   "to": 1668,
+   "penalty": 0
+  }
+ ],
+ "seeker": "gpt-6.3-astra",
+ "hider": "claude-opus-5-5",
+ "effort": "medium"
+}
