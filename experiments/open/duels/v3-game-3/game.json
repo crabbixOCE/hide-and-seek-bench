@@ -1,0 +1,1650 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-game-3",
+ "rounds_planned": 2,
+ "winner": "A",
+ "seconds_hidden": {
+  "A": 37455,
+  "B": 24166
+ },
+ "rounds": [
+  {
+   "target": 240708,
+   "target_xy": [
+    1593,
+    -1037
+   ],
+   "reason": "caught",
+   "hunt_seconds": 34755,
+   "bonus_seconds": 2700,
+   "score_seconds": 37455,
+   "questions": 17,
+   "rules": {
+    "deck_seed": 3750583090,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28813,
+     "end": 28916,
+     "why": "The 70 gives me several options for reaching winding residential streets east of the city.",
+     "origin": 124257,
+     "to": 124285,
+     "metres": 143
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 28916,
+     "end": 30540,
+     "why": "One Tree Hill has a grid of closely spaced streets with many possible approaches and no obvious single destination.",
+     "trip": "T1182",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 124285,
+     "board": 1521,
+     "alight": 1363,
+     "to": 125539,
+     "depart": 29206
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30540,
+     "end": 31471,
+     "why": "The bend on Konini Road is away from bus stops and could be easy to miss when sweeping the parallel streets.",
+     "origin": 125539,
+     "to": 267848,
+     "metres": 1292
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31476,
+     "end": 31590,
+     "why": "Moving toward the cross street should bring more cameras into range.",
+     "origin": 267848,
+     "to": 39564,
+     "metres": 157
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31593,
+     "end": 31736,
+     "why": "Try the next junction for sufficient coverage.",
+     "origin": 39564,
+     "to": 240485,
+     "metres": 198
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31739,
+     "end": 32059,
+     "why": "Wai​​ohua Road brings the northern streets into camera range.",
+     "origin": 240485,
+     "to": 267357,
+     "metres": 444
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32065,
+     "end": 32269,
+     "why": "Check coverage near the reserve while staying well inside the suburb.",
+     "origin": 267357,
+     "to": 357122,
+     "metres": 282
+    },
+    {
+     "role": "hider",
+     "type": "wait",
+     "start": 32273,
+     "end": 32400,
+     "why": "With sparse cameras in every direction, the automatic nearest eligible spot is the best way to stay in this area."
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32400,
+     "end": 32400,
+     "why": "Out of time, so moved to the nearest place that allows hiding.",
+     "stop": 240708,
+     "moved": true
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32406,
+     "end": 32706,
+     "why": "Cheap first radar to split near vs far.",
+     "kind": "radar",
+     "value": 3000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32706,
+     "end": 32706,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route"
+     ],
+     "stop": 124257,
+     "why": "I'll save the closure until the seeker has committed to a travel direction.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32710,
+     "end": 33010,
+     "why": "Get a sense of the area type.",
+     "kind": "photo",
+     "value": "A photo looking along the street showing the general surroundings, including any water, hills or tall buildings if visible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33010,
+     "end": 33010,
+     "choice": "send",
+     "why": "This shows the road, trees and distant rise with little identifying detail.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33010,
+     "end": 33010,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "close_route"
+     ],
+     "stop": 124257,
+     "why": "Two closures may be useful if the seeker needs a transfer.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33014,
+     "end": 33014,
+     "why": "Mark start to get direction.",
+     "stop": 124257
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33022,
+     "end": 33218,
+     "why": "Catch Dominion Rd bus south.",
+     "origin": 124257,
+     "to": 133271,
+     "metres": 272
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33218,
+     "end": 34216,
+     "why": "Move ~3.5 km south for thermometer.",
+     "trip": "T1935",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 133271,
+     "board": 1427,
+     "alight": 147,
+     "to": 145718,
+     "depart": 33469
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34216,
+     "end": 34816,
+     "why": "South vs north of start.",
+     "kind": "thermometer",
+     "value": 124257,
+     "stop": 145718,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34816,
+     "end": 34816,
+     "drawn": [
+      "veto",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "close_route",
+      "bonus15"
+     ],
+     "stop": 145718,
+     "why": "The seeker is still far west. A guaranteed fifteen minutes is valuable and blocking an eastbound route could give away the direction.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34822,
+     "end": 35122,
+     "why": "The earlier photo hinted at sea on the horizon; confirm coastal location.",
+     "kind": "photo",
+     "value": "A photo showing the sea, harbour, or other open water.",
+     "stop": 145718,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 35122,
+     "end": 35122,
+     "choice": "send",
+     "why": "None of the twelve photos shows open water, so I'll reuse the earlier street view.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35122,
+     "end": 35122,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "close_route",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 145718,
+     "why": "The next distance question costs fifteen minutes and could resolve which side of the city to search.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35135,
+     "end": 36035,
+     "why": "Narrow ring around Balmoral.",
+     "kind": "radar",
+     "value": 3000,
+     "stop": 145718,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36035,
+     "end": 36035,
+     "choice": "veto",
+     "why": "This would rule out a large swath of central Auckland and push the seeker east or further west.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36046,
+     "end": 36346,
+     "why": "Determine whether hider is near a rail line.",
+     "kind": "photo",
+     "value": "A photo showing railway tracks, a train, or a train station platform.",
+     "stop": 145718,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36346,
+     "end": 36346,
+     "choice": "send",
+     "why": "No railway appears in the available views, so the same fallback fits.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36346,
+     "end": 36346,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "64",
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "bonus15",
+      "close_route"
+     ],
+     "stop": 145718,
+     "why": "Closing a crosstown service now could force a longer transfer from Balmoral.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36355,
+     "end": 36655,
+     "why": "Get a different photo to distinguish commercial strip vs residential.",
+     "kind": "photo",
+     "value": "A photo with a shop front, cafe, or commercial building in it.",
+     "stop": 145718,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36655,
+     "end": 36655,
+     "choice": "send",
+     "why": "There is no identifiable shop, cafe or commercial building in the available photos.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36655,
+     "end": 36655,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "close_route",
+     "route": "65",
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "close_route",
+      "bonus5"
+     ],
+     "stop": 145718,
+     "why": "Block the other Balmoral Road option and bank five minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36669,
+     "end": 37869,
+     "why": "Retry the vetoed radar to split inner isthmus vs outer areas.",
+     "kind": "radar",
+     "value": 3000,
+     "stop": 145718,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37869,
+     "end": 37869,
+     "drawn": [
+      "bonus15",
+      "bonus5"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "close_route",
+      "bonus5",
+      "bonus15"
+     ],
+     "stop": 145718,
+     "why": "Both fifteen-minute bonuses are now secure.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 37891,
+     "end": 37891,
+     "why": "Split west vs south/southeast by moving toward Onehunga.",
+     "stop": 145718
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 37904,
+     "end": 39282,
+     "why": "Move SW toward Lynfield/Hillsborough for thermometer.",
+     "trip": "T2481",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 145718,
+     "board": 147,
+     "alight": 1724,
+     "to": 303967,
+     "depart": 38325
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39282,
+     "end": 40782,
+     "why": "Am I closer than Balmoral?",
+     "kind": "thermometer",
+     "value": 145718,
+     "stop": 303967,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40782,
+     "end": 40782,
+     "drawn": [
+      "move_along",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "close_route",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 303967,
+     "why": "The seeker is far away and will need to move anyway. This brings the bonus to 45 minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 40802,
+     "end": 40802,
+     "why": "Moving east toward Onehunga splits NW (Pt Chev/Waterview) from SE candidates.",
+     "stop": 303967
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 40812,
+     "end": 43137,
+     "why": "Head east to Onehunga for thermometer.",
+     "trip": "T2941",
+     "route": "68",
+     "towards": "New Lynn To Onehunga Station",
+     "origin": 303967,
+     "board": 1725,
+     "alight": 1495,
+     "to": 341493,
+     "depart": 41627
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 43137,
+     "end": 44937,
+     "why": "NW vs SE split.",
+     "kind": "thermometer",
+     "value": 303967,
+     "stop": 341493,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 44937,
+     "end": 44937,
+     "drawn": [
+      "close_route",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 341493,
+     "why": "This is the maximum possible hand of 50 bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44958,
+     "end": 45485,
+     "why": "Check southern Onehunga Mall for the overpass + sea view.",
+     "origin": 341493,
+     "to": 69352,
+     "metres": 731
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45512,
+     "end": 46341,
+     "why": "Possible match: road heading west toward SH20 overpass with harbour behind.",
+     "origin": 69352,
+     "to": 286329,
+     "metres": 1150
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 46346,
+     "end": 46491,
+     "why": "Check closer to the SH20 interchange.",
+     "origin": 286329,
+     "to": 316115,
+     "metres": 200
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 46497,
+     "end": 48597,
+     "why": "Split Onehunga/Penrose/Ellerslie from further-east candidates.",
+     "kind": "radar",
+     "value": 3500,
+     "stop": 316115,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 48597,
+     "end": 48597,
+     "drawn": [
+      "veto",
+      "bonus10"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "bonus10",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 316115,
+     "why": "A veto now costs ten bonus minutes but can deny a thirty-minute question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 48616,
+     "end": 48916,
+     "why": "Force a different photo from the area.",
+     "kind": "photo",
+     "value": "A photo with no cars or vehicles visible in it.",
+     "stop": 316115,
+     "answer": "photo",
+     "photo": "K361568251",
+     "crop": [
+      50.0,
+      0,
+      100,
+      50.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 48916,
+     "end": 48916,
+     "choice": "send",
+     "why": "The upper right of this street view shows sky and power lines without vehicles.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 48916,
+     "end": 48916,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 316115,
+     "why": "Save the veto for a distance check.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 48936,
+     "end": 49770,
+     "why": "Onehunga Mall looking south might show Mangere Bridge + harbour as in photo.",
+     "origin": 316115,
+     "to": 76736,
+     "metres": 1157
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 49788,
+     "end": 52188,
+     "why": "Split Onehunga/Royal Oak/Te Papapa from Ellerslie/Penrose/Greenlane.",
+     "kind": "radar",
+     "value": 1800,
+     "stop": 76736,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52188,
+     "end": 52188,
+     "choice": "veto",
+     "why": "Denying this radius keeps Onehunga and adjacent suburbs in contention.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 52194,
+     "end": 52494,
+     "why": "Test for Penrose/Te Papapa industrial area.",
+     "kind": "photo",
+     "value": "A photo showing industrial buildings, warehouses or factories.",
+     "stop": 76736,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52494,
+     "end": 52494,
+     "choice": "send",
+     "why": "No identifiable industrial facilities appear in these residential views.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 52494,
+     "end": 52494,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "move_along"
+     ],
+     "stop": 76736,
+     "why": "Save the forced move for when the seeker gets closer.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 52513,
+     "end": 52813,
+     "why": "Test proximity to One Tree Hill / Mt Smart / Mt Wellington.",
+     "kind": "photo",
+     "value": "A photo showing a grassy volcanic hill or mountain, or a tall obelisk/monument on a hill.",
+     "stop": 76736,
+     "answer": "photo",
+     "photo": "K389331982",
+     "crop": [
+      33.0,
+      22.0,
+      100,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52813,
+     "end": 52813,
+     "choice": "send",
+     "why": "Trees obscure any view of the summit or monument in the available photos.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 52813,
+     "end": 52813,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "move_along"
+     ],
+     "stop": 76736,
+     "why": "A forced move should be more useful late in the hunt.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 52844,
+     "end": 54144,
+     "why": "Queenstown Road heads south to SH20 overpass with Manukau Harbour behind — candidate for photo.",
+     "origin": 76736,
+     "to": 320806,
+     "metres": 1805
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 54149,
+     "end": 54388,
+     "why": "Move south along Queenstown Road toward the overpass.",
+     "origin": 320806,
+     "to": 115886,
+     "metres": 332
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 54401,
+     "end": 56022,
+     "why": "Onehunga Mall south end may run under SH20 with harbour beyond.",
+     "origin": 115886,
+     "to": 55403,
+     "metres": 2251
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 56035,
+     "end": 58735,
+     "why": "Split south Onehunga/Te Papapa/Oranga from Royal Oak/One Tree Hill/Greenlane.",
+     "kind": "radar",
+     "value": 2200,
+     "stop": 55403,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 58735,
+     "end": 58735,
+     "drawn": [
+      "bonus5",
+      "move_along"
+     ],
+     "keep": "bonus5",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 55403,
+     "why": "Bank five more minutes and force a change of position for the next question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 58775,
+     "end": 60360,
+     "why": "Check Pah Road in the remaining band, on route 309 from the start.",
+     "trip": "T5343",
+     "route": "309",
+     "towards": "Mangere Town Centre to City Centre",
+     "origin": 55403,
+     "board": 484,
+     "alight": 1070,
+     "to": 341378,
+     "depart": 59220
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 60366,
+     "end": 63366,
+     "why": "Split west band (Royal Oak/One Tree Hill west) from east band (Greenlane/Ellerslie/Penrose).",
+     "kind": "radar",
+     "value": 1500,
+     "stop": 341378,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 63366,
+     "end": 63366,
+     "drawn": [
+      "move_along",
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 341378,
+     "why": "The seeker is still over two kilometres away. I'll retain the full bonus hand.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 63393,
+     "end": 65414,
+     "why": "Campbell Road in the remaining band; looking SW toward the harbour could match the photo.",
+     "origin": 341378,
+     "to": 18358,
+     "metres": 2806
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 65423,
+     "end": 65593,
+     "why": "Check Campbell Road photos.",
+     "origin": 18358,
+     "to": 18339,
+     "metres": 235
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 65608,
+     "end": 66040,
+     "why": "Hider's photo shares a lens smudge with SE-facing photos on this road; follow it SE.",
+     "origin": 18339,
+     "to": 357244,
+     "metres": 599
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 66054,
+     "end": 66625,
+     "why": "Check Campbell Road facing SW toward the harbour near the roundabout.",
+     "origin": 357244,
+     "to": 266278,
+     "metres": 792
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 66637,
+     "end": 67155,
+     "why": "Follow Campbell Road NE toward its end near Great South Road, at the edge of the radar circle.",
+     "origin": 266278,
+     "to": 101052,
+     "metres": 719
+    }
+   ]
+  },
+  {
+   "target": 279919,
+   "target_xy": [
+    9067,
+    -2615
+   ],
+   "reason": "caught",
+   "hunt_seconds": 21766,
+   "bonus_seconds": 2400,
+   "score_seconds": 24166,
+   "questions": 11,
+   "rules": {
+    "deck_seed": 3750583090,
+    "must_last": 37456,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28833,
+     "end": 29272,
+     "why": "Take eastern line train toward Panmure.",
+     "origin": 124257,
+     "to": 320322,
+     "metres": 609
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29272,
+     "end": 30720,
+     "why": "Panmure, then bus across to Pakuranga.",
+     "trip": "T1102",
+     "route": "E-W",
+     "towards": "Henderson 2 To Sylvia Park 2 Via Waitemata 1",
+     "origin": 320322,
+     "board": 651,
+     "alight": 1085,
+     "to": 310247,
+     "depart": 29400
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30723,
+     "end": 30844,
+     "why": "Go to bus stop B.",
+     "origin": 310247,
+     "to": 150491,
+     "metres": 167
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 30844,
+     "end": 31440,
+     "why": "Far eastern edge of the map, across the estuary.",
+     "trip": "T1557",
+     "route": "712",
+     "towards": "Panmure to Bucklands Beach School",
+     "origin": 150491,
+     "board": 1438,
+     "alight": 1349,
+     "to": 342164,
+     "depart": 30900
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31440,
+     "end": 32030,
+     "why": "Quiet residential street at the very eastern edge of the map.",
+     "origin": 342164,
+     "to": 279919,
+     "metres": 819
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32033,
+     "end": 32033,
+     "why": "Far eastern edge across the estuary, bland residential photos, long trip for the seeker.",
+     "stop": 279919
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32404,
+     "end": 32704,
+     "why": "Split nearby suburbs from the outer ring reachable in an hour.",
+     "kind": "radar",
+     "value": 6100,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32704,
+     "end": 32704,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "E-W",
+     "discard": "none",
+     "hand": [],
+     "stop": 124257,
+     "why": "Block the eastern train line while the seeker is still in the city.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32708,
+     "end": 33008,
+     "why": "Look for geographic clues and road type before picking a direction.",
+     "kind": "photo",
+     "value": "A wide view along a road with the most distinctive visible landmarks, shops, buildings or skyline.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K483683241",
+     "crop": [
+      40.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33008,
+     "end": 33008,
+     "choice": "send",
+     "why": "A road view fits; this one is generic suburban with signs framed out.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33008,
+     "end": 33008,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route"
+     ],
+     "stop": 124257,
+     "why": "Save it to block a key route later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33038,
+     "end": 33638,
+     "why": "Test whether the hider is near the map boundary or in the 6.1 to 7.95 km band.",
+     "kind": "radar",
+     "value": 7950,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33638,
+     "end": 33638,
+     "drawn": [
+      "veto",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Guaranteed 15 minutes toward beating their total.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33650,
+     "end": 34077,
+     "why": "Reach the rail corridor that covers both extremes of the remaining area.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 34077,
+     "end": 34077,
+     "why": "A baseline to Glen Innes will separate the eastern and western possibilities.",
+     "stop": 311055
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34086,
+     "end": 34386,
+     "why": "The first photo looks like a school zone. A second angle may help match nearby facilities.",
+     "kind": "photo",
+     "value": "A picture showing a school or childcare centre with as much of its entrance, buildings and grounds as visible.",
+     "stop": 311055,
+     "answer": "photo",
+     "photo": "K483683241",
+     "crop": [
+      40.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34386,
+     "end": 34386,
+     "choice": "send",
+     "why": "No photo here shows a school, so resend the same bland view.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34386,
+     "end": 34386,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 311055,
+     "why": "Hold veto for a dangerous radar later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34393,
+     "end": 36540,
+     "why": "Glen Innes gives a central test point for the eastern suburbs outside the 7.95 km radius.",
+     "trip": "T2092",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 311055,
+     "board": 651,
+     "alight": 472,
+     "to": 343277,
+     "depart": 35340
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36540,
+     "end": 37440,
+     "why": "Separate eastern residential areas from the south, southwest and Otahuhu.",
+     "kind": "radar",
+     "value": 4200,
+     "stop": 343277,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37440,
+     "end": 37440,
+     "choice": "answer",
+     "why": "A 'no' still leaves a huge southeastern area; save the veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37440,
+     "end": 37440,
+     "drawn": [
+      "close_route",
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "close_route",
+     "route": "E-W",
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus5"
+     ],
+     "stop": 343277,
+     "why": "Seeker at Glen Innes; block the train south to Panmure/Sylvia Park/Otahuhu.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37445,
+     "end": 38645,
+     "why": "A warmer result now points strongly to the southern end of the rail line.",
+     "kind": "thermometer",
+     "value": 311055,
+     "stop": 343277,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38645,
+     "end": 38645,
+     "choice": "answer",
+     "why": "Warmer is nearly obvious already; not worth a veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38645,
+     "end": 38645,
+     "drawn": [
+      "bonus15",
+      "bonus5"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15"
+     ],
+     "stop": 343277,
+     "why": "Upgrade bonus5 to bonus15.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 38657,
+     "end": 39900,
+     "why": "Travel to the southern residential cluster as soon as the rail closure expires.",
+     "trip": "T2432",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 343277,
+     "board": 472,
+     "alight": 1050,
+     "to": 308731,
+     "depart": 39240
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39900,
+     "end": 41400,
+     "why": "This covers almost all of Otahuhu including its main streets, schools and the Favona Road approach.",
+     "kind": "radar",
+     "value": 2000,
+     "stop": 308731,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 41400,
+     "end": 41400,
+     "choice": "answer",
+     "why": "'No' from Otahuhu is fine; keep the veto for a close call.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 41400,
+     "end": 41400,
+     "drawn": [
+      "move_along",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 308731,
+     "why": "More guaranteed minutes; now 40 bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 41417,
+     "end": 43217,
+     "why": "Distinguish the Panama Road, Favona and outer Otahuhu areas from the more distant Penrose and Onehunga streets.",
+     "kind": "radar",
+     "value": 3480,
+     "stop": 308731,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 43217,
+     "end": 43217,
+     "choice": "answer",
+     "why": "Another 'no'; they're paying a lot per question.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 43217,
+     "end": 43217,
+     "drawn": [
+      "close_route",
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 308731,
+     "why": "Hand is full with bonuses and a veto I want to keep.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 43240,
+     "end": 43800,
+     "why": "Penrose sits between the remaining residential and industrial corridors.",
+     "trip": "T3224",
+     "route": "S-C",
+     "towards": "Pukekohe 3 Clockwise To Newmarket 2 Via NKT1, PPK 3",
+     "origin": 308731,
+     "board": 1049,
+     "alight": 1131,
+     "to": 47368,
+     "depart": 43500
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 43800,
+     "end": 45900,
+     "why": "Check the Penrose roads and western Mount Wellington while excluding Pakuranga and southern Onehunga.",
+     "kind": "radar",
+     "value": 1770,
+     "stop": 47368,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 45900,
+     "end": 45900,
+     "choice": "answer",
+     "why": "'No' helps keep them looking in the wrong area.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 45900,
+     "end": 45900,
+     "drawn": [
+      "veto",
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 47368,
+     "why": "Hand already holds a veto and strong bonuses.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 45908,
+     "end": 46208,
+     "why": "A second view could distinguish an industrial district from residential streets.",
+     "kind": "photo",
+     "value": "A photo showing a different stretch of street than the previous one, with an intersection or bend and houses if possible, without a large round tree in the middle.",
+     "stop": 47368,
+     "answer": "photo",
+     "photo": "K363283303",
+     "crop": [
+      40.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 46208,
+     "end": 46208,
+     "choice": "send",
+     "why": "Different stretch with a house, overcast and generic, no distant skyline.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 46208,
+     "end": 46208,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 47368,
+     "why": "Hand full; keep veto.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 46225,
+     "end": 48625,
+     "why": "A yes leaves small pockets in Onehunga and around Aranui Road. A no would favour Pakuranga or the extreme south.",
+     "kind": "radar",
+     "value": 3200,
+     "stop": 47368,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 48625,
+     "end": 48625,
+     "choice": "answer",
+     "why": "Still 'no' at 5.7 km.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 48625,
+     "end": 48625,
+     "drawn": [
+      "move_along",
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 47368,
+     "why": "Not worth discarding a bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 48645,
+     "end": 53381,
+     "why": "The remaining area includes Ti Rakau Drive and Reeves Road. I'll check for the distinctive childcare fence and solar panel on foot.",
+     "origin": 47368,
+     "to": 342178,
+     "metres": 6577
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 53387,
+     "end": 53826,
+     "why": "Reach the west end of the possible Reeves Road segment before sweeping east past the school.",
+     "origin": 342178,
+     "to": 209720,
+     "metres": 609
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 53829,
+     "end": 54031,
+     "why": "The centre markings, lack of overhead wires and uphill slope all match the photos.",
+     "origin": 209720,
+     "to": 342216,
+     "metres": 280
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 54038,
+     "end": 54090,
+     "why": "Check the last stretch at the map boundary, just beyond the bus stop.",
+     "origin": 342216,
+     "to": 15129,
+     "metres": 72
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 54094,
+     "end": 54166,
+     "why": "Both photos match exactly at this junction. Sweep Grassways Avenue within the 200 metre photo radius.",
+     "origin": 15129,
+     "to": 279918,
+     "metres": 99
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "gpt-6.3-astra",
+  "B": "claude-opus-5-5"
+ },
+ "effort": "medium"
+}

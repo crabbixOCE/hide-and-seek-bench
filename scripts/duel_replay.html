@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hide and seek replay</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --bg: #f4f5f2;
+        --panel: #fff;
+        --ink: #1c2423;
+        --mute: #63706d;
+        --line: #d8dedb;
+        --seek: #c2481f;
+        --hide: #1668a8;
+        --dot: #8fa09b;
+        --out: #dde3e0;
+        --card: #eef2ef;
+        --shut: #8a5a00;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121716;
+          --panel: #1a2120;
+          --ink: #e8edeb;
+          --mute: #93a19d;
+          --line: #2d3735;
+          --seek: #f0895f;
+          --hide: #69b3ea;
+          --dot: #7d918b;
+          --out: #26302e;
+          --card: #243029;
+          --shut: #e0b050;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      header {
+        display: flex;
+        gap: 12px 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 11px;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--hide);
+        outline-offset: 2px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+        gap: 14px;
+      }
+      .panel:first-child {
+        display: flex;
+        flex-direction: column;
+      }
+      .panel:first-child canvas {
+        flex-grow: 1;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      #stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 24px;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+      }
+      #stats b {
+        display: block;
+        font-size: 17px;
+      }
+      #stats span {
+        color: var(--mute);
+        font-size: 13px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: min(58vh, 560px);
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        padding: 10px 14px;
+        align-items: center;
+        border-top: 1px solid var(--line);
+      }
+      input[type="range"] {
+        flex: 1;
+        min-width: 0;
+      }
+      #feed {
+        height: min(76vh, 740px);
+        overflow: auto;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #feed li {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+      }
+      #feed li.future {
+        opacity: 0.8;
+      }
+      #feed li.on {
+        background: color-mix(in srgb, var(--hide) 11%, transparent);
+      }
+      .who {
+        font-weight: 600;
+      }
+      .seeker .who {
+        color: var(--seek);
+      }
+      .hider .who {
+        color: var(--hide);
+      }
+      time {
+        color: var(--mute);
+        font-variant-numeric: tabular-nums;
+        margin-right: 6px;
+      }
+      .why {
+        overflow-wrap: anywhere;
+        margin-top: 3px;
+      }
+      .did {
+        margin-top: 4px;
+        color: var(--shut);
+        font-weight: 600;
+      }
+      #table {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 6px 12px;
+        align-items: center;
+        padding: 10px 14px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        min-height: 84px;
+        align-content: start;
+      }
+      #table dt {
+        color: var(--mute);
+      }
+      #table dd {
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        min-height: 25px;
+        align-items: center;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+      .card.kept {
+        border-color: var(--hide);
+        color: var(--hide);
+        font-weight: 600;
+      }
+      .card.played {
+        border-color: var(--shut);
+        color: var(--shut);
+        font-weight: 600;
+      }
+      .card.gone {
+        color: var(--mute);
+        text-decoration: line-through;
+      }
+      figure {
+        margin: 0;
+        padding: 10px 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      figure[hidden] {
+        display: none;
+      }
+      figure img {
+        max-width: 62%;
+        max-height: 260px;
+        border-radius: 6px;
+      }
+      .note {
+        color: var(--mute);
+        font-size: 13px;
+        margin: 10px 2px;
+      }
+      @media (max-width: 820px) {
+        main {
+          padding: 10px;
+        }
+        select {
+          width: 100%;
+          font-size: 14px;
+        }
+        #stats {
+          gap: 4px 15px;
+          padding: 8px 10px;
+        }
+        #stats b {
+          font-size: 15px;
+        }
+        header {
+          gap: 7px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #feed {
+          height: auto;
+          max-height: 42vh;
+        }
+        canvas {
+          height: min(32vh, 300px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Hide and seek in Auckland</h1>
+        <select id="pick" aria-label="Round"></select>
+        <label><input type="checkbox" id="show" checked /> Show hider</label>
+        <label><input type="checkbox" id="follow" checked /> Zoom in on the action</label>
+      </header>
+      <div class="grid">
+        <section class="panel">
+          <div id="stats"></div>
+          <canvas id="map" aria-label="Map of the round"></canvas>
+          <figure id="photo" hidden><img alt="The photo the hider sent" /><figcaption></figcaption></figure>
+          <dl id="table"></dl>
+          <div class="bar">
+            <button id="play">Play</button><button id="prev" aria-label="Previous">←</button
+            ><input id="scrub" type="range" min="0" aria-label="Move" /><button id="next" aria-label="Next">
+              →
+            </button>
+          </div>
+        </section>
+        <section class="panel"><ol id="feed"></ol></section>
+      </div>
+      <p class="note">
+        ¹ The gap between one action ending and the next starting, while the clock ran. Timetable: Auckland Transport GTFS,
+        CC BY 4.0, adapted. Streets: © OpenStreetMap contributors, ODbL. Photos: KartaView contributors, CC BY-SA 4.0,
+        cropped by the players. The newest game is first. Two small rule changes came between games 4 and 5.
+        <a href="https://github.com/crabbixOCE/hide-and-seek-bench#recorded-games">Rules and results</a>.
+        <a href="open.html">Games under the earlier rules</a>.
+      </p>
+    </main>
+    <script>
+      const D = /*DATA*/null,
+        $ = (i) => document.getElementById(i),
+        C = $("map"),
+        X = C.getContext("2d");
+      let G, k = 0, timer = null, states = [];
+      const nice = (m) =>
+          ({ "claude-opus-5-5": "Opus 5.5", "gpt-6.3-astra": "GPT-6.3 Astra", "gemini-4-neon": "Gemini 4 Neon" })[m] || m,
+        T = (s) => {
+          s = Math.floor(s);
+          return String((s / 3600) | 0).padStart(2, 0) + ":" + String(((s / 60) | 0) % 60).padStart(2, 0);
+        },
+        dur = (s) => ((Math.round(s / 60) / 60) | 0) + "h " + String(Math.round(s / 60) % 60).padStart(2, 0) + "m",
+        km = (m) => (m < 1000 ? m + " m" : m / 1000 + " km"),
+        BONUS = { bonus5: 5, bonus10: 10, bonus15: 15 },
+        CARD = { bonus5: "+5 min", bonus10: "+10 min", bonus15: "+15 min", veto: "Veto", close_route: "Close a route", move_along: "Move along" },
+        low = (c) => CARD[c].replace(/^[A-Z]/, (x) => x.toLowerCase());
+      function text(e) {
+        if (e.type == "ride") return `takes ${e.route} from ${e.from} to ${e.name}${e.incomplete ? ", but time runs out" : ""}`;
+        if (e.type == "walk") return e.incomplete ? "starts a walk, but time runs out" : `walks ${km(e.metres)} to ${e.name}`;
+        if (e.type == "wait") return `waits until ${T(e.end)}`;
+        if (e.type == "lock_in") return `hides ${e.name.startsWith("near ") ? "" : "at "}${e.name}`;
+        if (e.type == "start_thermometer") return `starts a thermometer at ${e.name}`;
+        if (e.type == "reply")
+          return { veto: "vetoes the question", cannot: "says no photo fits", send: "sends this photo", answer: "lets the answer go" }[e.choice];
+        if (e.type == "cards") {
+          let t = `draws ${e.drawn.map(low).join(", ")}. ${e.keep == "none" ? "Keeps nothing" : "Keeps " + low(e.keep)}`;
+          if (e.play == "close_route") t += `. Closes route ${e.route} until ${T(e.start + 1800)}`;
+          if (e.play == "move_along") t += ". Plays move along";
+          if (e.discard != "none") t += `. Discards ${low(e.discard)}`;
+          return t;
+        }
+        const q = { radar: `Are you within ${km(e.value)} of me?`, thermometer: `Am I closer than when I was at ${e.name}?`, photo: `Photo, please: ${e.value}` }[e.kind];
+        const a = e.incomplete ? "but time runs out" : { veto: "→ vetoed", photo: "→ gets a photo", cannot: "→ no photo fits" }[e.answer] || "→ " + e.answer;
+        return `asks “${q}” ${a}`;
+      }
+      function load(i) {
+        G = D.rounds[i];
+        stop();
+        let hand = [], shut = [], away = null;
+        states = G.events.map((e) => {
+          if (e.type == "ask") away = null;
+          if (e.type == "reply" && e.choice == "veto") {
+            hand = [...hand];
+            hand.splice(hand.indexOf("veto"), 1);
+          }
+          if (e.type == "cards") {
+            hand = e.hand;
+            if (e.play == "close_route") shut = [...shut, { route: e.route, until: e.start + 1800 }];
+            if (e.play == "move_along") away = e.xy;
+          }
+          return { hand, away, shut: shut.filter((c) => c.until > e.end) };
+        });
+        $("scrub").max = G.events.length - 1;
+        $("feed").replaceChildren(
+          ...G.events.map((e, j) => {
+            const l = document.createElement("li"), t = document.createElement("time"), w = document.createElement("span"), y = document.createElement("div");
+            l.className = e.role;
+            t.textContent = T(e.start);
+            w.className = "who";
+            w.textContent = (e.role == "hider" ? "Hider" : "Seeker") + " · " + nice(G[e.role]) + " ";
+            y.className = "why";
+            y.textContent = e.why;
+            l.append(t, w, text(e), y);
+            l.onclick = () => { stop(); go(j); };
+            return l;
+          }),
+        );
+        go(0);
+      }
+      function go(j) {
+        k = Math.max(0, Math.min(G.events.length - 1, j));
+        $("scrub").value = k;
+        [...$("feed").children].forEach((l, i) => { l.classList.toggle("on", i == k); l.classList.toggle("future", i > k); });
+        const l = $("feed").children[k], f = $("feed");
+        f.scrollTop = l.offsetTop - f.offsetTop - Math.min(l.previousElementSibling?.offsetHeight || 0, Math.max(0, f.clientHeight - l.offsetHeight), f.clientHeight / 2);
+        const e = G.events[k], ask = e.photo ? e : e.type == "cards" || e.type == "reply" ? G.events.slice(0, k).findLast((x) => x.type == "ask") : null;
+        $("photo").hidden = !ask?.photo;
+        if (ask?.photo) {
+          $("photo").querySelector("img").src = ask.photo;
+          $("photo").querySelector("figcaption").textContent = `“${ask.value}”`;
+        }
+        draw();
+      }
+      function draw() {
+        const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n), r = devicePixelRatio || 1, W = C.clientWidth, H = C.clientHeight;
+        C.width = W * r;
+        C.height = H * r;
+        X.setTransform(r, 0, 0, r, 0, 0);
+        const E = G.events[k], show = $("show").checked, at = { hider: G.start, seeker: G.start };
+        G.events.slice(0, k + 1).forEach((e) => { if (e.path && !e.incomplete) at[e.role] = e.path.at(-1); if (e.type == "lock_in") at.hider = e.xy; });
+        let box = D.box;
+        if ($("follow").checked) {
+          const p = [...(E.path || []), at[E.role == "hider" && E.start < G.hunt_start ? "hider" : "seeker"]];
+          if (show) p.push(at.hider);
+          if (E.kind == "thermometer") p.push(E.mark);
+          const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+          box = [Math.min(...xs) - 350, Math.min(...ys) - 350, Math.max(...xs) + 350, Math.max(...ys) + 350];
+        }
+        const z = Math.min(W / (box[2] - box[0]), H / (box[3] - box[1])), cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2,
+          P = (p) => [(p[0] - cx) * z + W / 2, H / 2 - (p[1] - cy) * z],
+          line = (pts) => { X.beginPath(); pts.forEach((p, n) => (n ? X.lineTo(...P(p)) : X.moveTo(...P(p)))); X.stroke(); };
+        X.lineJoin = X.lineCap = "round";
+        X.strokeStyle = v("--out");
+        D.roads.forEach(([w, pts]) => {
+          if (w < 2 && z < 0.12) return;
+          X.lineWidth = Math.max(0.7, w * Math.min(2, z * 14));
+          line(pts);
+        });
+        const ring = (s, metres, col) => {
+          X.strokeStyle = v(col);
+          X.lineWidth = 1.5;
+          X.setLineDash([6, 5]);
+          X.beginPath();
+          X.arc(...P(s), metres * z, 0, 7);
+          X.stroke();
+          X.setLineDash([]);
+        };
+        G.events.slice(0, k + 1).forEach((e, i) => {
+          if (!e.path || (e.role == "hider" && !show)) return;
+          X.strokeStyle = v(e.role == "hider" ? "--hide" : "--seek");
+          X.lineWidth = i == k ? 4 : 2;
+          X.setLineDash(e.type == "walk" ? [2, 6] : []);
+          line(e.path);
+        });
+        X.setLineDash([]);
+        if (E.kind == "radar") ring(E.xy, E.value, "--seek");
+        if (states[k].away) ring(states[k].away, 1000, "--shut");
+        const mark = (s, col, t) => {
+          const p = P(s);
+          X.fillStyle = v(col);
+          X.beginPath();
+          X.arc(...p, 9, 0, 7);
+          X.fill();
+          X.fillStyle = v("--panel");
+          X.font = "600 11px system-ui";
+          X.textAlign = "center";
+          X.textBaseline = "middle";
+          X.fillText(t, ...p);
+        };
+        if (E.kind == "thermometer") mark(E.mark, "--mute", "T");
+        if (show) mark(at.hider, "--hide", "H");
+        if (E.start >= G.hunt_start) mark(at.seeker, "--seek", "S");
+        const held = states[k].hand.reduce((t, c) => t + (BONUS[c] || 0), 0);
+        $("stats").innerHTML = `<div><span>Time</span><b>${T(E.end)}</b></div><div><span>Seeker's thinking¹</span><b>${dur(E.thought)}</b></div><div><span>Bonus held</span><b>${held} min</b></div><div><span>${{ caught: "Caught after", outlasted: "Won by lasting" }[G.reason] || "Never found"}</span><b>${dur(G.hunt_seconds)}</b></div><div><span>Time scored</span><b>${dur(G.score_seconds)}</b></div>`;
+        const row = (title, cards) => {
+          const t = document.createElement("dt"), d = document.createElement("dd");
+          t.textContent = title;
+          d.append(...(cards.length ? cards : ["None"]));
+          return [t, d];
+        };
+        const chip = (c, state = "") => {
+          const b = document.createElement("span");
+          b.className = "card " + state;
+          b.textContent = CARD[c] || c;
+          return b;
+        };
+        const waiting = states[k].shut.map((c) => chip(`Route ${c.route} closed until ${T(c.until)}`, "played"));
+        if (states[k].away) waiting.push(chip("Next question from at least 1 km away", "played"));
+        $("table").replaceChildren(...row("Hider holds", states[k].hand.map((c) => chip(c))), ...row("Seeker faces", waiting));
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "Play";
+      }
+      $("play").onclick = () => {
+        if (timer) return stop();
+        if (k == G.events.length - 1) go(0);
+        $("play").textContent = "Pause";
+        timer = setInterval(() => (k >= G.events.length - 1 ? stop() : go(k + 1)), 1800);
+      };
+      $("prev").onclick = () => { stop(); go(k - 1); };
+      $("next").onclick = () => { stop(); go(k + 1); };
+      $("scrub").oninput = (e) => { stop(); go(+e.target.value); };
+      $("show").onchange = $("follow").onchange = draw;
+      addEventListener("resize", draw);
+      matchMedia("(prefers-color-scheme:dark)").onchange = draw;
+      D.rounds.forEach((g, i) => $("pick").add(new Option(`Game ${g.game}, round ${g.round}: ${nice(g.hider)} hides from ${nice(g.seeker)}`, i)));
+      $("pick").onchange = (e) => load(+e.target.value);
+      load(0);
+    </script>
+  </body>
+</html>

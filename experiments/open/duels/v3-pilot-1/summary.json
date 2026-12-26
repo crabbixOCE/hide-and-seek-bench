@@ -1,0 +1,66 @@
+{
+ "players": {
+  "A": "gpt-6.3-astra",
+  "B": "claude-opus-5-5"
+ },
+ "effort": "medium",
+ "fast": [],
+ "rate": 1,
+ "winner": "A",
+ "minutes_hidden": {
+  "A": 529.9,
+  "B": 154.0
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "ended": "caught",
+   "minutes_hidden": 494.9,
+   "bonus_minutes": 35,
+   "hiding_spot": {
+    "x": 5150,
+    "y": 1110,
+    "streets": [],
+    "stops": []
+   }
+  },
+  {
+   "round": 2,
+   "ended": "caught",
+   "minutes_hidden": 129.0,
+   "bonus_minutes": 25,
+   "hiding_spot": {
+    "x": 6884,
+    "y": -3789,
+    "streets": [
+     "Fisher Crescent"
+    ],
+    "stops": []
+   }
+  }
+ ],
+ "tool_calls": {
+  "A": 96,
+  "B": 140
+ },
+ "rejected": {
+  "A": 0,
+  "B": 1
+ },
+ "thinking_seconds": {
+  "A": 290,
+  "B": 598
+ },
+ "missed_decisions": 0,
+ "foreign_tools": {
+  "A": [],
+  "B": []
+ },
+ "exit_codes": {
+  "A": 0,
+  "B": 0
+ },
+ "wall_seconds": 824,
+ "photo_credit": "KartaView contributors, CC BY-SA 4.0",
+ "void": false
+}

@@ -1,5 +1,7 @@
 # Rendering a match
 
+The Auckland film is made with `scripts/render_duel_video.py`, described in the [README](../README.md#replay-or-run). The rest of this page covers recordings made under the earlier rules.
+
 Use the renderer below with a local recording and the exact graph used to produce it. The optional video extra installs Pillow and an FFmpeg binary. An installed `ffmpeg` with libx264 takes precedence. For matching typography, install the Lato family including Heavy and Black. The renderer falls back to DejaVu Sans or Pillow’s default font.
 
 The renderer accepts a solo v3 trace, a solo series or a completed v2 game or report. Select an episode with `--episode 0` (the default). Older standalone v2 games can supply their clock through a matching sibling `summary.json` or a `rules` object in the config. The evaluator recomputes the events and scores before rendering. No player process runs. Only use recordings approved for disclosure, since the video reveals the target and hand.
