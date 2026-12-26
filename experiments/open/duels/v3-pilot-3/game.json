@@ -1,0 +1,891 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-pilot-3",
+ "rounds_planned": 2,
+ "winner": "A",
+ "seconds_hidden": {
+  "A": 16116,
+  "B": 8061
+ },
+ "rounds": [
+  {
+   "target": 287227,
+   "target_xy": [
+    -5632,
+    -3761
+   ],
+   "reason": "caught",
+   "hunt_seconds": 13416,
+   "bonus_seconds": 2700,
+   "score_seconds": 16116,
+   "questions": 10,
+   "rules": {
+    "deck_seed": 2111358649,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28819,
+     "end": 29015,
+     "why": "Dominion Road offers access to southern residential streets with many branches to search.",
+     "origin": 124257,
+     "to": 133271,
+     "metres": 272
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29015,
+     "end": 31256,
+     "why": "Lynbrooke has winding streets and short side paths far from the start, with time to scout for photo coverage.",
+     "trip": "T1250",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 133271,
+     "board": 1427,
+     "alight": 757,
+     "to": 166216,
+     "depart": 29389
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31256,
+     "end": 31838,
+     "why": "The spur off Gilletta Road is close to several streets by air but awkward to reach from Lynbrooke.",
+     "origin": 166216,
+     "to": 201120,
+     "metres": 807
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31841,
+     "end": 32123,
+     "why": "I need to check coverage farther up the main street.",
+     "origin": 201120,
+     "to": 31546,
+     "metres": 391
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32126,
+     "end": 32210,
+     "why": "Try the edge of photo range from White Swan Road.",
+     "origin": 31546,
+     "to": 287227,
+     "metres": 116
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32210,
+     "end": 32210,
+     "why": "A photo from the bus corridor could draw the seeker away from this side street.",
+     "stop": 287227
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32406,
+     "end": 32706,
+     "why": "Cheap first radar to see if the hider stayed near the central city.",
+     "kind": "radar",
+     "value": 4000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32706,
+     "end": 32706,
+     "drawn": [
+      "bonus15",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "The largest bonus is guaranteed time.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32710,
+     "end": 33010,
+     "why": "Photos are always 5 min; find out if hider is coastal.",
+     "kind": "photo",
+     "value": "A photo showing the sea, beach or a harbour if any is visible; otherwise the tallest building visible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K352991779",
+     "crop": [
+      50.0,
+      29.0,
+      100,
+      79.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33010,
+     "end": 33010,
+     "choice": "send",
+     "why": "I see no clear water view. This shows a two-storey building and a tall distant block while keeping the street anonymous.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33010,
+     "end": 33010,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5"
+     ],
+     "stop": 124257,
+     "why": "There is room for five extra minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33014,
+     "end": 33614,
+     "why": "Narrow the ring: between 4 and 8 km or further.",
+     "kind": "radar",
+     "value": 8000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33614,
+     "end": 33614,
+     "drawn": [
+      "bonus10",
+      "close_route"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus10"
+     ],
+     "stop": 124257,
+     "why": "Blocking a route now might give away the direction.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33620,
+     "end": 33920,
+     "why": "A street sign could reveal the suburb directly.",
+     "kind": "photo",
+     "value": "A street name sign, as close and legible as possible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K369517221",
+     "crop": [
+      50.0,
+      26.0,
+      100,
+      76.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33920,
+     "end": 33920,
+     "choice": "send",
+     "why": "The green street sign across the intersection is the clearest candidate in the available shots.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33920,
+     "end": 33920,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "The next distance question costs fifteen minutes and may reveal the entire sector.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33926,
+     "end": 33926,
+     "why": "Photo shows low ranges on horizon, maybe Waitakere; test westward direction.",
+     "stop": 124257
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33944,
+     "end": 34371,
+     "why": "Go to the train to make a long thermometer move.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34371,
+     "end": 35460,
+     "why": "Long westward move for the thermometer.",
+     "trip": "T1820",
+     "route": "E-W",
+     "towards": "Manukau 1 To Swanson 1 Via Waitemata 4",
+     "origin": 311055,
+     "board": 652,
+     "alight": 130,
+     "to": 300132,
+     "depart": 34380
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35460,
+     "end": 36360,
+     "why": "Am I closer after moving ~7 km southwest?",
+     "kind": "thermometer",
+     "value": 124257,
+     "stop": 300132,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36360,
+     "end": 36360,
+     "choice": "veto",
+     "why": "Delay confirmation that the western side is correct.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36366,
+     "end": 36666,
+     "why": "Signage could identify the suburb.",
+     "kind": "photo",
+     "value": "A shop front, business sign or bus stop sign.",
+     "stop": 300132,
+     "answer": "photo",
+     "photo": "K373191028",
+     "crop": [
+      0,
+      28.0,
+      51.0,
+      79.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36666,
+     "end": 36666,
+     "choice": "send",
+     "why": "The shopfront is visible beyond the fence with little detail on the surrounding junction.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36666,
+     "end": 36666,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 300132,
+     "why": "Another veto can keep the distance uncertain.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36672,
+     "end": 37872,
+     "why": "From Avondale this covers the whole western/southwestern part of the >8 km ring; splits west vs east.",
+     "kind": "radar",
+     "value": 4500,
+     "stop": 300132,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37872,
+     "end": 37872,
+     "choice": "veto",
+     "why": "This would narrow the possibilities to a small southwestern area.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37879,
+     "end": 38179,
+     "why": "Test whether the hider is near a rail line.",
+     "kind": "photo",
+     "value": "Railway tracks, a train or a train station.",
+     "stop": 300132,
+     "answer": "photo",
+     "photo": "K366566729",
+     "crop": [
+      45.0,
+      0,
+      95.0,
+      70.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38179,
+     "end": 38179,
+     "choice": "send",
+     "why": "No railway is visible in the loaded photos, so I chose a view of wires and sky.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38179,
+     "end": 38179,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus10",
+      "move_along"
+     ],
+     "stop": 300132,
+     "why": "Save this for when the seeker gets within walking distance.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38193,
+     "end": 38493,
+     "why": "Distant ranges or cones could indicate which side of the city the hider is on.",
+     "kind": "photo",
+     "value": "A wide view where distant hills, a mountain or a volcanic cone can be seen on the horizon.",
+     "stop": 300132,
+     "answer": "photo",
+     "photo": "K370531277",
+     "crop": [
+      37.0,
+      18.0,
+      100,
+      76.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38493,
+     "end": 38493,
+     "choice": "send",
+     "why": "This view shows the distant ridge over the road.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38493,
+     "end": 38493,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "move_along",
+      "bonus10"
+     ],
+     "stop": 300132,
+     "why": "Upgrade the smaller bonus and save the movement restriction.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38517,
+     "end": 38871,
+     "why": "Catch the 195 south to Blockhouse Bay.",
+     "origin": 300132,
+     "to": 174478,
+     "metres": 491
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 38871,
+     "end": 39886,
+     "why": "Go to Blockhouse Bay village where the photographed shops with ranges view may be.",
+     "trip": "T2480",
+     "route": "195",
+     "towards": "City Centre to New Lynn via Green Bay",
+     "origin": 174478,
+     "board": 197,
+     "alight": 1210,
+     "to": 58250,
+     "depart": 39469
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39893,
+     "end": 40773,
+     "why": "Donovan Street shops run east-west; looking west you would see the Waitakere Ranges like in the photo.",
+     "origin": 58250,
+     "to": 353567,
+     "metres": 1222
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40787,
+     "end": 42287,
+     "why": "The photos match this Lynfield/Blockhouse Bay streetscape; check whether the hider is close.",
+     "kind": "radar",
+     "value": 1500,
+     "stop": 353567,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 42287,
+     "end": 42287,
+     "drawn": [
+      "bonus10",
+      "move_along"
+     ],
+     "keep": "bonus10",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 353567,
+     "why": "The seeker is very close. Force a kilometre of movement for another question and bank the remaining bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42295,
+     "end": 42801,
+     "why": "Lollipops childcare next to small shops could match the purple fence photo.",
+     "origin": 353567,
+     "to": 168256,
+     "metres": 702
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42809,
+     "end": 42897,
+     "why": "Check the roundabout photos.",
+     "origin": 168256,
+     "to": 168379,
+     "metres": 122
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42903,
+     "end": 43398,
+     "why": "Check Lynfield shops and get beyond 1 km from the move_along point to ask again.",
+     "origin": 168379,
+     "to": 197899,
+     "metres": 687
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43409,
+     "end": 44969,
+     "why": "Blockhouse Bay village: small shops on a road sloping west toward the Waitakere Ranges, like photo 4.",
+     "origin": 197899,
+     "to": 302902,
+     "metres": 2166
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44976,
+     "end": 45032,
+     "why": "Check photos on the main road.",
+     "origin": 302902,
+     "to": 326022,
+     "metres": 77
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45048,
+     "end": 45727,
+     "why": "Rising Stars Childcare next to the Donovan St shops may be the purple fence; search around it.",
+     "origin": 326022,
+     "to": 95300,
+     "metres": 943
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45739,
+     "end": 45816,
+     "why": "Sweep Gilletta Road south.",
+     "origin": 95300,
+     "to": 327038,
+     "metres": 106
+    }
+   ]
+  },
+  {
+   "target": 211685,
+   "target_xy": [
+    5493,
+    -6930
+   ],
+   "reason": "caught",
+   "hunt_seconds": 6261,
+   "bonus_seconds": 1800,
+   "score_seconds": 8061,
+   "questions": 3,
+   "rules": {
+    "deck_seed": 2111358649,
+    "must_last": 16117,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28809,
+     "end": 29248,
+     "why": "Train east/south to a far corner.",
+     "origin": 124257,
+     "to": 320322,
+     "metres": 609
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29248,
+     "end": 31800,
+     "why": "Otahuhu is near the far southeast edge of the map, ~11.6 km from start.",
+     "trip": "T1209",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 320322,
+     "board": 651,
+     "alight": 1050,
+     "to": 308731,
+     "depart": 29940
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31800,
+     "end": 32342,
+     "why": "Head south-east toward the far edge, quiet residential streets.",
+     "origin": 308731,
+     "to": 265117,
+     "metres": 752
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32352,
+     "end": 32378,
+     "why": "Small step toward the main road for a 5th photo.",
+     "origin": 265117,
+     "to": 265109,
+     "metres": 35
+    },
+    {
+     "role": "hider",
+     "type": "wait",
+     "start": 32386,
+     "end": 32400,
+     "why": "Let the game place me at the nearest valid spot."
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32400,
+     "end": 32400,
+     "why": "Out of time, so moved to the nearest place that allows hiding.",
+     "stop": 211685,
+     "moved": true
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32703,
+     "why": "Separate the outer suburbs from central Auckland.",
+     "kind": "radar",
+     "value": 6000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32703,
+     "end": 32703,
+     "drawn": [
+      "bonus15",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "15 bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32706,
+     "end": 33006,
+     "why": "A readable street name can immediately identify the corridor.",
+     "kind": "photo",
+     "value": "A photo showing a street name sign, preferably a sharp close view of the sign face.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K364741679",
+     "crop": [
+      0,
+      0,
+      55.0,
+      55.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33006,
+     "end": 33006,
+     "choice": "send",
+     "why": "No street name sign visible in my photos; send a backlit sky crop that reveals little.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33006,
+     "end": 33006,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5"
+     ],
+     "stop": 124257,
+     "why": "More bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33011,
+     "end": 33311,
+     "why": "Identify a business to match against the map.",
+     "kind": "photo",
+     "value": "A storefront, commercial building or warehouse with a visible business logo or advertising sign on its facade.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K386239082",
+     "crop": [
+      18.0,
+      20.0,
+      68.0,
+      70.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33311,
+     "end": 33311,
+     "choice": "send",
+     "why": "Must send a fitting photo; crop out the laundromat board with its phone number.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33311,
+     "end": 33311,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus5",
+      "bonus10"
+     ],
+     "stop": 124257,
+     "why": "Bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33328,
+     "end": 33759,
+     "why": "Ulutoa matches a unique shop near Middlemore, served directly by the 321.",
+     "origin": 124257,
+     "to": 105613,
+     "metres": 598
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33759,
+     "end": 37923,
+     "why": "Approach along Walmsley Road so the walk covers the northwest side of the junction.",
+     "trip": "T1979",
+     "route": "321",
+     "towards": "Britomart To Middlemore Station Via Greenlane Hospital",
+     "origin": 105613,
+     "board": 108,
+     "alight": 741,
+     "to": 356674,
+     "depart": 34161
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37923,
+     "end": 38147,
+     "why": "Sweep the approach to the traffic lights shown beside the shop.",
+     "origin": 356674,
+     "to": 23988,
+     "metres": 310
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38147,
+     "end": 38293,
+     "why": "Check Golf Avenue, an easy place to hide just off the intersection.",
+     "origin": 23988,
+     "to": 208345,
+     "metres": 202
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38293,
+     "end": 38533,
+     "why": "Cover the bus stop and southwestern approach next.",
+     "origin": 208345,
+     "to": 342698,
+     "metres": 333
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38533,
+     "end": 38661,
+     "why": "Walk east along Mangere Road past Ulutoa and the dairy.",
+     "origin": 342698,
+     "to": 183371,
+     "metres": 177
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "gpt-6.3-astra",
+  "B": "claude-opus-5-5"
+ },
+ "effort": "medium"
+}

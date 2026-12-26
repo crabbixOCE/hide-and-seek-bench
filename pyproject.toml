@@ -16,3 +16,5 @@ include = ["transit_seek*"]
 
 [project.optional-dependencies]
 video = ["Pillow>=10.1", "imageio-ffmpeg>=0.5"]
+photos = ["Pillow>=10.1"]
+streets = ["osmium"]

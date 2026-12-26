@@ -1,0 +1,69 @@
+{
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium",
+ "rate": 1,
+ "winner": "B",
+ "minutes_hidden": {
+  "A": 267.8,
+  "B": 317.8
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "ended": "caught",
+   "minutes_hidden": 242.8,
+   "bonus_minutes": 25,
+   "hiding_spot": {
+    "x": 8792,
+    "y": -3066,
+    "streets": [
+     "Cardiff Road"
+    ],
+    "stops": []
+   }
+  },
+  {
+   "round": 2,
+   "ended": "outlasted",
+   "minutes_hidden": 267.8,
+   "bonus_minutes": 50,
+   "hiding_spot": {
+    "x": -5395,
+    "y": -3556,
+    "streets": [
+     "White Swan Road"
+    ],
+    "stops": [
+     "S758"
+    ]
+   }
+  }
+ ],
+ "tool_calls": {
+  "A": 85,
+  "B": 102
+ },
+ "rejected": {
+  "A": 0,
+  "B": 3
+ },
+ "thinking_seconds": {
+  "A": 285,
+  "B": 330
+ },
+ "missed_decisions": 0,
+ "foreign_tools": {
+  "A": [],
+  "B": []
+ },
+ "exit_codes": {
+  "B": 0,
+  "A": 0
+ },
+ "wall_seconds": 622,
+ "photo_credit": "KartaView contributors, CC BY-SA 4.0",
+ "void": false
+}

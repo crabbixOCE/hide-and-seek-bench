@@ -81,6 +81,8 @@ class Questions:
 
 
 class CardGame(Match):
+    kinds = QUESTIONS
+
     def __init__(self, city, *, deck_seed=0, questions=None, **options):
         super().__init__(city, **options)
         self.q = questions or Questions(city)
@@ -88,7 +90,7 @@ class CardGame(Match):
         self.deck_seed, self.random = deck_seed, random.Random(deck_seed)
         self.deck, self.spent = [], [c for c, n in DECK.items() for _ in range(n)]
         self.hand = []
-        self.uses = dict.fromkeys(QUESTIONS, 0)
+        self.uses = dict.fromkeys(self.kinds, 0)
         self.answered = set()        # exact questions already answered
         self.mark = None             # where the running thermometer started
         self.closed = {}             # route: reopening time
@@ -248,7 +250,7 @@ class CardGame(Match):
             if event["kind"] == "thermometer":
                 self.mark = None
             drawn = []
-            for _ in range(QUESTIONS[event["kind"]][1]):
+            for _ in range(self.kinds[event["kind"]][1]):
                 if not self.deck:
                     self.deck, self.spent = self.spent, []
                     self.random.shuffle(self.deck)

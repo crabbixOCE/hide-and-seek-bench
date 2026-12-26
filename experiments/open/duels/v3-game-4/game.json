@@ -1,0 +1,704 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-game-4",
+ "rounds_planned": 2,
+ "winner": "B",
+ "seconds_hidden": {
+  "A": 5977,
+  "B": 6878
+ },
+ "rounds": [
+  {
+   "target": 175067,
+   "target_xy": [
+    -6598,
+    -1714
+   ],
+   "reason": "caught",
+   "hunt_seconds": 5077,
+   "bonus_seconds": 900,
+   "score_seconds": 5977,
+   "questions": 5,
+   "rules": {
+    "deck_seed": 3670166967,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28821,
+     "end": 29248,
+     "why": "Head to the train station to leave the centre fast.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29248,
+     "end": 30600,
+     "why": "Go west to Avondale, leaving time to walk away from the station.",
+     "trip": "T981",
+     "route": "E-W",
+     "towards": "Manukau 2 To Swanson 2 Via Waitemata 4",
+     "origin": 311055,
+     "board": 652,
+     "alight": 130,
+     "to": 300132,
+     "depart": 29520
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30600,
+     "end": 31585,
+     "why": "Walk into quiet residential streets south-east of Avondale station.",
+     "origin": 300132,
+     "to": 175067,
+     "metres": 1367
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 31589,
+     "end": 31589,
+     "why": "Residential Avondale, ~10 km from start, generic road photos nearby.",
+     "stop": 175067
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32408,
+     "end": 32708,
+     "why": "Separate Auckland's inner suburbs from longer trips by train, busway or ferry.",
+     "kind": "radar",
+     "value": 10500,
+     "stop": 124257,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32708,
+     "end": 32708,
+     "drawn": [
+      "veto",
+      "close_route"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "A veto is useful against a later precise radar.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32712,
+     "end": 33012,
+     "why": "Auckland's harbours and volcanic cones can give a bearing.",
+     "kind": "photo",
+     "value": "A wide view showing water, skyline or distant hills, preferably with a recognizable landmark.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K1302326649",
+     "crop": [
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33012,
+     "end": 33012,
+     "choice": "send",
+     "why": "Required to send a fitting photo; this one shows only faint distant hills on a generic arterial road.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33012,
+     "end": 33012,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "Second veto for later precise questions.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33019,
+     "end": 33319,
+     "why": "Identify the shopping or industrial area visible downhill.",
+     "kind": "photo",
+     "value": "A view of commercial buildings with distinctive architecture, storefronts or a petrol station.",
+     "stop": 124257,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33319,
+     "end": 33319,
+     "choice": "veto",
+     "why": "The only fitting photo shows a branded petrol station at a junction, which would be easy to pinpoint.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33323,
+     "end": 33623,
+     "why": "A second attempt can reveal a business that anchors the search.",
+     "kind": "photo",
+     "value": "A view of commercial buildings with distinctive architecture, storefronts or a petrol station.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K1300160361",
+     "crop": [
+      0,
+      10.0,
+      55.0,
+      90.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33623,
+     "end": 33623,
+     "choice": "send",
+     "why": "Saving my last veto; framing out the street-name sign.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33623,
+     "end": 33623,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Free 15 minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33641,
+     "end": 34241,
+     "why": "Test whether this broad arterial is near the outer edge of the search area.",
+     "kind": "radar",
+     "value": 8500,
+     "stop": 124257,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34241,
+     "end": 34241,
+     "choice": "answer",
+     "why": "A coarse ring from the start is not worth my last veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34241,
+     "end": 34241,
+     "drawn": [
+      "close_route",
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Seeker is still sitting at the start; force them to travel before asking again.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 34261,
+     "end": 34351,
+     "why": "Catch the direct 24R to the Mobil on Tiverton Road, where Wolverton descends toward New Lynn.",
+     "origin": 124257,
+     "to": 309517,
+     "metres": 124
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34351,
+     "end": 36501,
+     "why": "Check the intersection and sweep west through both pictured bus stops.",
+     "trip": "T2036",
+     "route": "24R",
+     "towards": "City Centre To New Lynn Via Sandringham Rd",
+     "origin": 309517,
+     "board": 1723,
+     "alight": 1612,
+     "to": 102117,
+     "depart": 34654
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36501,
+     "end": 36659,
+     "why": "Cover the westbound pavement connecting the two photo locations.",
+     "origin": 102117,
+     "to": 325568,
+     "metres": 218
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36667,
+     "end": 36806,
+     "why": "Search the north leg of Blockhouse Bay Road by the lights.",
+     "origin": 325568,
+     "to": 175078,
+     "metres": 192
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36814,
+     "end": 36983,
+     "why": "Check the southern shopping strip within reach of both cameras.",
+     "origin": 175078,
+     "to": 325574,
+     "metres": 234
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36983,
+     "end": 37168,
+     "why": "Compare the westward view from the top of the hill.",
+     "origin": 325574,
+     "to": 102117,
+     "metres": 256
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37172,
+     "end": 37306,
+     "why": "The skyline matches exactly. Sweep east toward the reserve.",
+     "origin": 102117,
+     "to": 329617,
+     "metres": 185
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37306,
+     "end": 37477,
+     "why": "Pitcairn Place is a dead end inside the overlap of both camera radii.",
+     "origin": 329617,
+     "to": 276436,
+     "metres": 237
+    }
+   ]
+  },
+  {
+   "target": 12260,
+   "target_xy": [
+    4081,
+    -62
+   ],
+   "reason": "outlasted",
+   "hunt_seconds": 5978,
+   "bonus_seconds": 900,
+   "score_seconds": 6878,
+   "questions": 7,
+   "rules": {
+    "deck_seed": 3670166967,
+    "must_last": 5978,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28828,
+     "end": 28931,
+     "why": "The 70 reaches a large range of residential streets with time for a long walk.",
+     "origin": 124257,
+     "to": 124285,
+     "metres": 143
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 28931,
+     "end": 30896,
+     "why": "Walk north from Ballarat Street into the winding residential roads between Ellerslie and Remuera.",
+     "trip": "T1182",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 124285,
+     "board": 1521,
+     "alight": 141,
+     "to": 209271,
+     "depart": 29206
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30896,
+     "end": 32005,
+     "why": "Glenties Lane sits inside a loop with several alternative paths for the seeker to search.",
+     "origin": 209271,
+     "to": 12260,
+     "metres": 1539
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32018,
+     "end": 32018,
+     "why": "All five photos show a fairly generic road at least 178 m away. The long walk into this cul-de-sac makes even an accurate road identification costly.",
+     "stop": 12260
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32703,
+     "why": "Split near vs far quickly.",
+     "kind": "radar",
+     "value": 4000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32703,
+     "end": 32703,
+     "drawn": [
+      "veto",
+      "close_route"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "A veto will burn more time once radar costs increase.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32706,
+     "end": 33006,
+     "why": "Get direction hints cheaply.",
+     "kind": "photo",
+     "value": "A wide view showing water, skyline or distant hills.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K337227771",
+     "crop": [
+      16.0,
+      12.0,
+      89.0,
+      77.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33006,
+     "end": 33006,
+     "choice": "send",
+     "why": "This wide view shows the distant horizon between trees while omitting writing.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33006,
+     "end": 33006,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "Two vetoes can deny consecutive attempts to narrow the distance.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33009,
+     "end": 33609,
+     "why": "Narrow the ring.",
+     "kind": "radar",
+     "value": 7000,
+     "stop": 124257,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33609,
+     "end": 33609,
+     "choice": "veto",
+     "why": "Keep the distant suburbs in play and force another expensive question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33615,
+     "end": 33915,
+     "why": "Identifiable landmarks are the quickest way to place them.",
+     "kind": "photo",
+     "value": "A petrol station, shopping centre, or train station platform.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K1301828593",
+     "crop": [
+      46.0,
+      19.0,
+      98.0,
+      75.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33915,
+     "end": 33915,
+     "choice": "send",
+     "why": "None of the five pictures show those facilities. This shows the nearby low buildings.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33915,
+     "end": 33915,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "This cuts the remaining hunt by fifteen minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33920,
+     "end": 34820,
+     "why": "Need the distance band to pick a direction.",
+     "kind": "radar",
+     "value": 7000,
+     "stop": 124257,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34820,
+     "end": 34820,
+     "choice": "veto",
+     "why": "The seeker is still downtown with under 45 minutes left. Denying the radius again makes choosing a route hard.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34824,
+     "end": 35124,
+     "why": "Coastal or inland would cut the search area a lot.",
+     "kind": "photo",
+     "value": "The sea, a harbour, beach or any body of water.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K361568657",
+     "crop": [
+      43.0,
+      25.0,
+      95.0,
+      80.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 35124,
+     "end": 35124,
+     "choice": "send",
+     "why": "No water is visible in any available photo, so a residential frontage is an eligible fallback.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35124,
+     "end": 35124,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "70",
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Block the frequent direct bus for most of the remaining hunt.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 35130,
+     "end": 35569,
+     "why": "Head for an eastbound train towards Panmure.",
+     "origin": 124257,
+     "to": 320322,
+     "metres": 609
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 35569,
+     "end": 36900,
+     "why": "Get south-east towards the route 70 corridor.",
+     "trip": "T2165",
+     "route": "S-C",
+     "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+     "origin": 320322,
+     "board": 652,
+     "alight": 386,
+     "to": 296150,
+     "depart": 36000
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36900,
+     "end": 37200,
+     "why": "Last cheap attempt to find a distinctive feature.",
+     "kind": "photo",
+     "value": "A large roundabout, motorway, or bridge.",
+     "stop": 296150,
+     "answer": "photo",
+     "photo": "K354459231",
+     "crop": [
+      24.0,
+      26.0,
+      80.0,
+      83.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37200,
+     "end": 37200,
+     "choice": "send",
+     "why": "None of the requested features appear, so I can send a stretch of ordinary suburban road.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37200,
+     "end": 37200,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 296150,
+     "why": "A kilometre of movement before the next question should exhaust the remaining time.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "wait",
+     "start": 37207,
+     "end": 38378,
+     "why": "No realistic chance to locate the hider in the remaining time.",
+     "incomplete": true
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium"
+}

@@ -1,0 +1,70 @@
+{
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium",
+ "rate": 1,
+ "winner": "B",
+ "minutes_hidden": {
+  "A": 147.9,
+  "B": 197.9
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "ended": "caught",
+   "minutes_hidden": 112.9,
+   "bonus_minutes": 35,
+   "hiding_spot": {
+    "x": 8567,
+    "y": -3125,
+    "streets": [
+     "Ti Rakau Drive"
+    ],
+    "stops": [
+     "S1605",
+     "S1604"
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "ended": "outlasted",
+   "minutes_hidden": 147.9,
+   "bonus_minutes": 50,
+   "hiding_spot": {
+    "x": -4518,
+    "y": -2500,
+    "streets": [
+     "Jana Place"
+    ],
+    "stops": []
+   }
+  }
+ ],
+ "tool_calls": {
+  "A": 65,
+  "B": 61
+ },
+ "rejected": {
+  "A": 2,
+  "B": 1
+ },
+ "thinking_seconds": {
+  "A": 184,
+  "B": 165
+ },
+ "missed_decisions": 0,
+ "foreign_tools": {
+  "A": [],
+  "B": []
+ },
+ "exit_codes": {
+  "A": 0,
+  "B": 0
+ },
+ "wall_seconds": 378,
+ "photo_credit": "KartaView contributors, CC BY-SA 4.0",
+ "void": false
+}

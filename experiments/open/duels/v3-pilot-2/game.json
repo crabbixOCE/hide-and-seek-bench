@@ -1,0 +1,1040 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-pilot-2",
+ "rounds_planned": 2,
+ "winner": "B",
+ "seconds_hidden": {
+  "A": 13156,
+  "B": 15557
+ },
+ "rounds": [
+  {
+   "target": 42162,
+   "target_xy": [
+    6858,
+    -6188
+   ],
+   "reason": "caught",
+   "hunt_seconds": 10456,
+   "bonus_seconds": 2700,
+   "score_seconds": 13156,
+   "questions": 7,
+   "rules": {
+    "deck_seed": 2082122894,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28844,
+     "end": 29271,
+     "why": "Taking the southern line train to Otahuhu, far south-east corner of the map.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29271,
+     "end": 31140,
+     "why": "Train to Otahuhu.",
+     "trip": "T1145",
+     "route": "S-C",
+     "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+     "origin": 311055,
+     "board": 652,
+     "alight": 1050,
+     "to": 308731,
+     "depart": 29700
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31143,
+     "end": 31226,
+     "why": "Get to the bus stop for route 325.",
+     "origin": 308731,
+     "to": 90200,
+     "metres": 114
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 31226,
+     "end": 31620,
+     "why": "Hop east to Fort Richard Road.",
+     "trip": "T1600",
+     "route": "325",
+     "towards": "Mangere Town Ctr to Manukau Station Via Otahuhu & Otara",
+     "origin": 90200,
+     "board": 1436,
+     "alight": 430,
+     "to": 353893,
+     "depart": 31320
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31620,
+     "end": 32388,
+     "why": "Head into quiet residential streets in the far south-east, only served by half-hourly buses.",
+     "origin": 353893,
+     "to": 42162,
+     "metres": 1066
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32400,
+     "end": 32400,
+     "why": "Out of time, so hidden here.",
+     "stop": 42162
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32406,
+     "end": 32706,
+     "why": "A readable name could immediately identify the district.",
+     "kind": "photo",
+     "value": "A clearly legible street name sign or named business or public facility sign with the whole name visible",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K386232166",
+     "crop": [
+      62.0,
+      35.0,
+      100,
+      72.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32706,
+     "end": 32706,
+     "choice": "send",
+     "why": "The Fulton Hogan name on the truck fits the request for a legible business name, and it says almost nothing about where I am.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32706,
+     "end": 32706,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route"
+     ],
+     "stop": 124257,
+     "why": "Keeping close_route to block the train line later if they head south.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32712,
+     "end": 33012,
+     "why": "The median barrier suggests a motorway. A directional sign would locate the section.",
+     "kind": "photo",
+     "value": "A fully readable road sign showing a street name, motorway exit number or destination place name",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K368192897",
+     "crop": [
+      20.0,
+      40.0,
+      60.0,
+      80.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33012,
+     "end": 33012,
+     "choice": "send",
+     "why": "Every photo I can send is of the motorway, so I have to send a road sign. I chose a framing with just the small exit sign.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33012,
+     "end": 33012,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "bonus5"
+     ],
+     "stop": 124257,
+     "why": "Keep the bonus and save close_route for when they are nearer and depend on one particular bus route.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33038,
+     "end": 33465,
+     "why": "Karanga-a-Hape has direct trains to Ōtāhuhu near exit 441.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33465,
+     "end": 35100,
+     "why": "This train gets me to the local bus interchange by 09:45.",
+     "trip": "T1955",
+     "route": "S-C",
+     "towards": "Waitemata 4 Anti Clockwise To Pukekohe 1 Via NKT 4, PPK 1",
+     "origin": 311055,
+     "board": 652,
+     "alight": 1050,
+     "to": 308731,
+     "depart": 33660
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 35100,
+     "end": 36931,
+     "why": "Luke Street ends by the motorway north of the exit. Walking directly should beat the 327 for this side.",
+     "origin": 308731,
+     "to": 24188,
+     "metres": 2543
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36931,
+     "end": 37231,
+     "why": "Test the north approach to Princes Street and the nearby cul-de-sacs.",
+     "kind": "radar",
+     "value": 270,
+     "stop": 24188,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37231,
+     "end": 37231,
+     "drawn": [
+      "bonus15",
+      "move_along"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "close_route",
+      "bonus5",
+      "bonus15"
+     ],
+     "stop": 24188,
+     "why": "15 bonus minutes are guaranteed, so I take them over move_along.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37234,
+     "end": 37834,
+     "why": "This separates the bridge and nearby streets from the south approach or a more distant off-ramp.",
+     "kind": "radar",
+     "value": 510,
+     "stop": 24188,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37834,
+     "end": 37834,
+     "drawn": [
+      "bonus10",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "close_route",
+     "route": "327",
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus15"
+     ],
+     "stop": 24188,
+     "why": "Keep another bonus15. Closing route 327, the local bus nearest me, slows them down near my area.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37840,
+     "end": 38414,
+     "why": "Sweep the western edge of the northbound exit at Avenue Road.",
+     "origin": 24188,
+     "to": 23877,
+     "metres": 796
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38414,
+     "end": 38696,
+     "why": "Check the route to the next crossing along Water Street.",
+     "origin": 23877,
+     "to": 294598,
+     "metres": 391
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38696,
+     "end": 38971,
+     "why": "Trenwith Street crosses the motorway near the likely sign position.",
+     "origin": 294598,
+     "to": 309337,
+     "metres": 381
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38971,
+     "end": 39126,
+     "why": "Sweep Frank Grey Place to the Avenue Road East junction.",
+     "origin": 309337,
+     "to": 349734,
+     "metres": 214
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39126,
+     "end": 39426,
+     "why": "A neighbourhood view can distinguish industrial land north of the interchange from housing south of it.",
+     "kind": "photo",
+     "value": "A wide view showing a residential street with multiple complete houses, the pavement and the surrounding landscape all visible together",
+     "stop": 349734,
+     "answer": "photo",
+     "photo": "K364711051",
+     "crop": [
+      40.0,
+      0,
+      100,
+      35.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 39426,
+     "end": 39426,
+     "choice": "send",
+     "why": "None of my photos shows a residential street with houses. They are all motorway, so I sent a crop of sky and pylon.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 39426,
+     "end": 39426,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 349734,
+     "why": "A veto is useful against a revealing question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39430,
+     "end": 40330,
+     "why": "Check whether exit 441 is on the northern approach beyond Luke Street or within the southern neighbourhood.",
+     "kind": "radar",
+     "value": 650,
+     "stop": 349734,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 40330,
+     "end": 40330,
+     "choice": "veto",
+     "why": "A 'yes' would pin me to within 650 m of them. Vetoing throws away their expensive 15-minute question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40333,
+     "end": 41533,
+     "why": "The two possible approaches are far enough apart that resolving this saves a long detour.",
+     "kind": "radar",
+     "value": 650,
+     "stop": 349734,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 41533,
+     "end": 41533,
+     "drawn": [
+      "close_route",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 349734,
+     "why": "Taking bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 41540,
+     "end": 41600,
+     "why": "Check the short dead end right against the motorway.",
+     "origin": 349734,
+     "to": 238845,
+     "metres": 83
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 41600,
+     "end": 42046,
+     "why": "McManus Place runs close to the northbound lanes and has few nearby streets.",
+     "origin": 238845,
+     "to": 42194,
+     "metres": 619
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42046,
+     "end": 42107,
+     "why": "Cover the tail of the path within the radar circle.",
+     "origin": 42194,
+     "to": 104061,
+     "metres": 83
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42107,
+     "end": 42856,
+     "why": "Search the western counterpart on Harmony Avenue via the bridge.",
+     "origin": 104061,
+     "to": 42161,
+     "metres": 1040
+    }
+   ]
+  },
+  {
+   "target": 26203,
+   "target_xy": [
+    -7759,
+    255
+   ],
+   "reason": "outlasted",
+   "hunt_seconds": 13157,
+   "bonus_seconds": 2400,
+   "score_seconds": 15557,
+   "questions": 10,
+   "rules": {
+    "deck_seed": 2082122894,
+    "must_last": 13157,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28806,
+     "end": 29233,
+     "why": "The western train offers many possible suburban hiding areas within the hour.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29233,
+     "end": 30600,
+     "why": "Avondale leaves half an hour to reach an inconspicuous side street far from rail.",
+     "trip": "T981",
+     "route": "E-W",
+     "towards": "Manukau 2 To Swanson 2 Via Waitemata 4",
+     "origin": 311055,
+     "board": 652,
+     "alight": 130,
+     "to": 300132,
+     "depart": 29520
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30600,
+     "end": 32003,
+     "why": "The far end of Colorado Place is isolated from bus stops, main roads and most intersections.",
+     "origin": 300132,
+     "to": 26203,
+     "metres": 1949
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32012,
+     "end": 32012,
+     "why": "Holly Street at the map boundary has ordinary suburban photos and only one walking approach. The seeker needs a precise fix to come this far.",
+     "stop": 26203
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32703,
+     "why": "A cheap first radar to split the map near and far.",
+     "kind": "radar",
+     "value": 4000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32703,
+     "end": 32703,
+     "drawn": [
+      "close_route",
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5"
+     ],
+     "stop": 124257,
+     "why": "Five guaranteed minutes help while the seeker is still far away.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32707,
+     "end": 33007,
+     "why": "A street name would identify the area directly.",
+     "kind": "photo",
+     "value": "A street name sign with the street name clearly readable",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K1302344057",
+     "crop": [
+      76.0,
+      1.0,
+      99.0,
+      24.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33007,
+     "end": 33007,
+     "choice": "send",
+     "why": "Neither photo has a readable street sign. The tree canopy reveals little.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33007,
+     "end": 33007,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "This brings my total bonus to twenty minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33010,
+     "end": 33610,
+     "why": "Narrow down the distance band.",
+     "kind": "radar",
+     "value": 7000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33610,
+     "end": 33610,
+     "drawn": [
+      "move_along",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 124257,
+     "why": "They still have a broad search area and I can bank another ten minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33617,
+     "end": 33617,
+     "why": "Mark the start so I can test direction after travelling south-east by train.",
+     "stop": 124257
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33622,
+     "end": 34049,
+     "why": "Catch the southern line.",
+     "origin": 124257,
+     "to": 311055,
+     "metres": 592
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34049,
+     "end": 35100,
+     "why": "Ellerslie sits near the middle of the southern and eastern candidate areas.",
+     "trip": "T1911",
+     "route": "S-C",
+     "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+     "origin": 311055,
+     "board": 652,
+     "alight": 386,
+     "to": 296150,
+     "depart": 34200
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35100,
+     "end": 36000,
+     "why": "Splits the >7 km ring: the south-central and eastern areas come back yes, the far west, far south-west and Otahuhu come back no.",
+     "kind": "radar",
+     "value": 5000,
+     "stop": 296150,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36000,
+     "end": 36000,
+     "drawn": [
+      "bonus15",
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 296150,
+     "why": "The next distance question costs twenty minutes and may reveal which side of Auckland to search.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36008,
+     "end": 36308,
+     "why": "Bus stop signs show route numbers, which would pin down the area.",
+     "kind": "photo",
+     "value": "A bus stop sign or bus shelter with its text visible",
+     "stop": 296150,
+     "answer": "photo",
+     "photo": "K1300156513",
+     "crop": [
+      32.0,
+      0,
+      53.0,
+      21.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36308,
+     "end": 36308,
+     "choice": "send",
+     "why": "Neither available image has a bus stop, so I can show the clouds.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36308,
+     "end": 36308,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 296150,
+     "why": "Closing a route now might hint at the right direction.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36315,
+     "end": 37515,
+     "why": "Separates the west and south-west (no) from Otahuhu and the eastern bays (yes).",
+     "kind": "radar",
+     "value": 8000,
+     "stop": 296150,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37515,
+     "end": 37515,
+     "choice": "veto",
+     "why": "A negative answer would point strongly west from Ellerslie. A repeat costs twenty-five more minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37520,
+     "end": 37820,
+     "why": "Tells coastal spots (eastern bays, Tamaki estuary, Manukau shore) apart from inland suburbs.",
+     "kind": "photo",
+     "value": "Open water: the sea, a harbour, an estuary or a beach",
+     "stop": 296150,
+     "answer": "photo",
+     "photo": "K1302344057",
+     "crop": [
+      28.0,
+      2.0,
+      48.0,
+      23.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37820,
+     "end": 37820,
+     "choice": "send",
+     "why": "No water is visible in either image. This patch of sky keeps the street layout hidden.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37820,
+     "end": 37820,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 296150,
+     "why": "Forty minutes of bonuses puts the target just before noon.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 37830,
+     "end": 37830,
+     "why": "Mark Ellerslie, then head west to test west against east.",
+     "stop": 296150
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37848,
+     "end": 38096,
+     "why": "Board the 295 west.",
+     "origin": 296150,
+     "to": 240769,
+     "metres": 343
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 38096,
+     "end": 39360,
+     "why": "Royal Oak is about 2.8 km west-south-west, enough for a clean thermometer test.",
+     "trip": "T2597",
+     "route": "295",
+     "towards": "Ellerslie Station To City Centre Via Royal Oak",
+     "origin": 240769,
+     "board": 1449,
+     "alight": 1480,
+     "to": 224027,
+     "depart": 38400
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39360,
+     "end": 40860,
+     "why": "Closer means west or south-west. Farther means Otahuhu or the east.",
+     "kind": "thermometer",
+     "value": 296150,
+     "stop": 224027,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40860,
+     "end": 40860,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 224027,
+     "why": "They are still nearly eight kilometres away with just over 38 minutes left. Keeping the bonuses is enough.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40885,
+     "end": 41185,
+     "why": "The western line runs through Avondale and New Lynn but not the south-west suburbs.",
+     "kind": "photo",
+     "value": "Railway tracks, a level crossing, or a train",
+     "stop": 224027,
+     "answer": "photo",
+     "photo": "K1302344057",
+     "crop": [
+      76.0,
+      3.0,
+      98.0,
+      25.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 41185,
+     "end": 41185,
+     "choice": "send",
+     "why": "No railway is visible in either photo, so I can keep the view to foliage.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 41185,
+     "end": 41185,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 224027,
+     "why": "Travel toward me would satisfy move along anyway, so the bonus is more useful.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 41194,
+     "end": 42120,
+     "why": "Get to Dominion Road to switch to a 25L heading south-west to Lynfield.",
+     "trip": "T2852",
+     "route": "66",
+     "towards": "Sylvia Park To Pt Chevalier Beach Via Mt Albert Rd",
+     "origin": 224027,
+     "board": 1480,
+     "alight": 344,
+     "to": 102076,
+     "depart": 41677
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42120,
+     "end": 42389,
+     "why": "Catch a 25L toward Lynfield.",
+     "origin": 102076,
+     "to": 195438,
+     "metres": 373
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 42389,
+     "end": 43092,
+     "why": "Hillsborough Heights is central to Hillsborough, Lynfield and Waikowhai.",
+     "trip": "T2952",
+     "route": "25L",
+     "towards": "City Centre To Lynfield Via Dominion Rd",
+     "origin": 195438,
+     "board": 839,
+     "alight": 590,
+     "to": 31321,
+     "depart": 42661
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 43092,
+     "end": 44892,
+     "why": "Little time left. If yes, I search nearby. If no, they are probably out of reach anyway.",
+     "kind": "radar",
+     "value": 1500,
+     "stop": 31321,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 44892,
+     "end": 44892,
+     "drawn": [
+      "bonus5",
+      "move_along"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 31321,
+     "why": "The clock plus forty bonus minutes now clears the first-round total.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "wait",
+     "start": 44897,
+     "end": 45557,
+     "why": "Too little time left to reach any remaining candidate area.",
+     "incomplete": true
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium",
+ "fast": []
+}

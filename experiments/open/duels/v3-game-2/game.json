@@ -1,0 +1,1425 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-game-2",
+ "rounds_planned": 2,
+ "winner": "A",
+ "seconds_hidden": {
+  "A": 21141,
+  "B": 18295
+ },
+ "rounds": [
+  {
+   "target": 276408,
+   "target_xy": [
+    -6425,
+    -1794
+   ],
+   "reason": "caught",
+   "hunt_seconds": 18741,
+   "bonus_seconds": 2400,
+   "score_seconds": 21141,
+   "questions": 12,
+   "rules": {
+    "deck_seed": 3729731845,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28811,
+     "end": 29047,
+     "why": "Outbound buses to the west leave from Grafton Bridge.",
+     "origin": 124257,
+     "to": 133275,
+     "metres": 328
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29047,
+     "end": 31244,
+     "why": "Head far southwest into suburban Avondale/New Windsor.",
+     "trip": "T1138",
+     "route": "24R",
+     "towards": "City Centre To New Lynn Via Sandringham Rd",
+     "origin": 133275,
+     "board": 1451,
+     "alight": 1612,
+     "to": 102117,
+     "depart": 29350
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31244,
+     "end": 31553,
+     "why": "Quiet residential side street away from bus stops.",
+     "origin": 102117,
+     "to": 175011,
+     "metres": 428
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31556,
+     "end": 31748,
+     "why": "Find a spot with enough street photos.",
+     "origin": 175011,
+     "to": 329615,
+     "metres": 266
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31752,
+     "end": 31808,
+     "why": "Get onto an actual street.",
+     "origin": 329615,
+     "to": 276408,
+     "metres": 77
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 31808,
+     "end": 31808,
+     "why": "Suburban Pinewood Street, ~7km from start, with enough photos around.",
+     "stop": 276408
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32404,
+     "end": 32704,
+     "why": "Distant landmarks can identify a district cheaply.",
+     "kind": "photo",
+     "value": "A wide view showing the most distinctive skyline, mountains, distant terrain or waterfront visible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K353465825",
+     "crop": [
+      0,
+      0,
+      60.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32704,
+     "end": 32704,
+     "choice": "send",
+     "why": "Generic road under cloudy sky; no distinctive landmarks.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32704,
+     "end": 32704,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Free minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32710,
+     "end": 33010,
+     "why": "The multi-lane bridge could be in eastern Auckland or farther south. This tests the inner suburbs.",
+     "kind": "radar",
+     "value": 11500,
+     "stop": 124257,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33010,
+     "end": 33010,
+     "drawn": [
+      "bonus5",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "More bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33013,
+     "end": 33313,
+     "why": "I want to identify what the bridge crosses.",
+     "kind": "photo",
+     "value": "A view of water, river, estuary or boats, or if none a view of railway tracks or trains.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K353465825",
+     "crop": [
+      0,
+      0,
+      60.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33313,
+     "end": 33313,
+     "choice": "send",
+     "why": "Nothing fits; repeat the bland photo to give no new info.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33313,
+     "end": 33313,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Force the seeker to travel before asking more.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33318,
+     "end": 33318,
+     "why": "A southward baseline splits the isthmus from the North Shore.",
+     "stop": 124257
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33326,
+     "end": 33429,
+     "why": "The 70 reaches several major bridges on the eastern side.",
+     "origin": 124257,
+     "to": 124285,
+     "metres": 143
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33429,
+     "end": 34585,
+     "why": "Newmarket gives a southeast baseline and access to trains.",
+     "trip": "T1986",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 124285,
+     "board": 1521,
+     "alight": 1360,
+     "to": 336521,
+     "depart": 33994
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34585,
+     "end": 35185,
+     "why": "This tests the central suburbs and most of the Ellerslie corridor.",
+     "kind": "radar",
+     "value": 7400,
+     "stop": 336521,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35185,
+     "end": 35185,
+     "drawn": [
+      "bonus5",
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 336521,
+     "why": "Veto useful for later close-range questions.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35188,
+     "end": 36088,
+     "why": "This separates western and northern crossings from the southern suburbs.",
+     "kind": "thermometer",
+     "value": 124257,
+     "stop": 336521,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36088,
+     "end": 36088,
+     "choice": "answer",
+     "why": "Broad half-plane info; save the veto for sharper questions.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36088,
+     "end": 36088,
+     "drawn": [
+      "veto",
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 336521,
+     "why": "Make the seeker move again before the next question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 36097,
+     "end": 37260,
+     "why": "Ellerslie is a useful centre for testing bridges across the southern motorway.",
+     "trip": "T2223",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 336521,
+     "board": 1360,
+     "alight": 1425,
+     "to": 354785,
+     "depart": 36385
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37260,
+     "end": 38460,
+     "why": "This distinguishes the southeast from Mt Roskill, central Auckland and the bays.",
+     "kind": "radar",
+     "value": 3840,
+     "stop": 354785,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38460,
+     "end": 38460,
+     "choice": "answer",
+     "why": "A 'no' far from me helps little.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38460,
+     "end": 38460,
+     "drawn": [
+      "bonus10",
+      "bonus5"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 354785,
+     "why": "Fill hand with bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38464,
+     "end": 38764,
+     "why": "Housing type and topography may distinguish the remaining districts.",
+     "kind": "photo",
+     "value": "Show a residential side street with houses, trees and the road surface, preferably looking along the street away from the bridge.",
+     "stop": 354785,
+     "answer": "photo",
+     "photo": "K353465825",
+     "crop": [
+      0,
+      0,
+      60.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38764,
+     "end": 38764,
+     "choice": "send",
+     "why": "No side-street photo available; send the same bland one.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38764,
+     "end": 38764,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 354785,
+     "why": "Hand is full of better cards.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38784,
+     "end": 39198,
+     "why": "I can get a quick connection to Onehunga here.",
+     "origin": 354785,
+     "to": 240769,
+     "metres": 574
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 39198,
+     "end": 39198,
+     "why": "Moving west will test which side of the city contains this bridge.",
+     "stop": 240769
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 39201,
+     "end": 41340,
+     "why": "This reaches the southwestern motorway corridor where several bridges fit.",
+     "trip": "T2816",
+     "route": "295",
+     "towards": "Ellerslie Station To City Centre Via Royal Oak",
+     "origin": 240769,
+     "board": 1449,
+     "alight": 219,
+     "to": 250520,
+     "depart": 40200
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 41340,
+     "end": 42840,
+     "why": "Cover the central stretch of SH20 including Dominion Road and Onehunga.",
+     "kind": "radar",
+     "value": 3400,
+     "stop": 250520,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 42840,
+     "end": 42840,
+     "choice": "answer",
+     "why": "'No' is fine.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 42840,
+     "end": 42840,
+     "drawn": [
+      "bonus10",
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 250520,
+     "why": "Hand already optimal.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 42843,
+     "end": 44643,
+     "why": "A warmer answer favours the western end around Maioro Street.",
+     "kind": "thermometer",
+     "value": 240769,
+     "stop": 250520,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 44643,
+     "end": 44643,
+     "choice": "answer",
+     "why": "They likely already suspect west; save veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 44643,
+     "end": 44643,
+     "drawn": [
+      "bonus10",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "295",
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 250520,
+     "why": "Only route at the seeker's stop; strand them for 30 min.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44667,
+     "end": 44824,
+     "why": "The 66 gets me toward the Richardson Road overbridge.",
+     "origin": 250520,
+     "to": 207746,
+     "metres": 217
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 44824,
+     "end": 45959,
+     "why": "Transfer to Sandringham Road for Stoddard Road.",
+     "trip": "T3287",
+     "route": "66",
+     "towards": "Sylvia Park To Pt Chevalier Beach Via Mt Albert Rd",
+     "origin": 207746,
+     "board": 883,
+     "alight": 1284,
+     "to": 304322,
+     "depart": 45470
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45959,
+     "end": 47099,
+     "why": "Maioro Street has a wide crossing near the edge of the permitted distance.",
+     "origin": 304322,
+     "to": 177621,
+     "metres": 1582
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 47106,
+     "end": 47406,
+     "why": "Check for the red car imagery that covers the Maioro interchange.",
+     "kind": "photo",
+     "value": "A photo showing a traffic light, or if none a photo with a vehicle dashboard of a different colour than grey or black.",
+     "stop": 177621,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 47406,
+     "end": 47406,
+     "choice": "veto",
+     "why": "The fitting photo would show a distinctive hill view; seeker is close, so deny it.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 47410,
+     "end": 47710,
+     "why": "Intersections offer distinctive features for comparison.",
+     "kind": "photo",
+     "value": "A photo showing a traffic signal with red, amber or green lights.",
+     "stop": 177621,
+     "answer": "photo",
+     "photo": "K336402233",
+     "crop": [
+      30.0,
+      0,
+      80.0,
+      55.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 47710,
+     "end": 47710,
+     "choice": "send",
+     "why": "Must send the only photo with signals; tight crop around them.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 47710,
+     "end": 47710,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "close_route"
+     ],
+     "stop": 177621,
+     "why": "Hold to block a route when seeker is at a stop.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 47720,
+     "end": 49820,
+     "why": "Test both motorway crossings before moving farther west.",
+     "kind": "radar",
+     "value": 980,
+     "stop": 177621,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 49820,
+     "end": 49820,
+     "drawn": [
+      "move_along",
+      "bonus5"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "close_route"
+     ],
+     "stop": 177621,
+     "why": "Force them to relocate again.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 49829,
+     "end": 50830,
+     "why": "Tiverton Road has the right alignment and enough space for four lanes.",
+     "origin": 177621,
+     "to": 329692,
+     "metres": 1390
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 50834,
+     "end": 51141,
+     "why": "The dip visible west of here looks like the bridge in the second distinct view.",
+     "origin": 329692,
+     "to": 175004,
+     "metres": 426
+    }
+   ]
+  },
+  {
+   "target": 286647,
+   "target_xy": [
+    1878,
+    1117
+   ],
+   "reason": "caught",
+   "hunt_seconds": 15595,
+   "bonus_seconds": 2700,
+   "score_seconds": 18295,
+   "questions": 10,
+   "rules": {
+    "deck_seed": 3729731845,
+    "must_last": 21142,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28813,
+     "end": 28916,
+     "why": "The 70 opens up side streets around Epsom and Remuera.",
+     "origin": 124257,
+     "to": 124285,
+     "metres": 143
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 28916,
+     "end": 30073,
+     "why": "Market Road allows time to explore quiet residential streets well away from shops.",
+     "trip": "T1182",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 124285,
+     "board": 1521,
+     "alight": 520,
+     "to": 304488,
+     "depart": 29206
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30073,
+     "end": 31602,
+     "why": "A short path west of Victoria Avenue could be easy to miss even if the main road is identified.",
+     "origin": 304488,
+     "to": 204316,
+     "metres": 2123
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31605,
+     "end": 31715,
+     "why": "Check coverage closer to the bus route.",
+     "origin": 204316,
+     "to": 30072,
+     "metres": 152
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31718,
+     "end": 32027,
+     "why": "Remuera Road is more likely to have street photos available.",
+     "origin": 30072,
+     "to": 286645,
+     "metres": 429
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32034,
+     "end": 32166,
+     "why": "A side street offers more protection from someone walking down Victoria Avenue.",
+     "origin": 286645,
+     "to": 278575,
+     "metres": 183
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32172,
+     "end": 32287,
+     "why": "Return to the area with enough photos and maximise the distance to the main road.",
+     "origin": 278575,
+     "to": 286646,
+     "metres": 159
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32290,
+     "end": 32325,
+     "why": "Keep the residential view and push the shopping strip nearly 200 metres away.",
+     "origin": 286646,
+     "to": 286648,
+     "metres": 47
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32329,
+     "end": 32347,
+     "why": "Step back slightly to restore the five required images.",
+     "origin": 286648,
+     "to": 286647,
+     "metres": 24
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32351,
+     "end": 32351,
+     "why": "This spot has six usable views and is well outside catching range of the main shopping street and its bus stops.",
+     "stop": 286647
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32703,
+     "why": "Split near vs far first.",
+     "kind": "radar",
+     "value": 4000,
+     "stop": 124257,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32703,
+     "end": 32703,
+     "drawn": [
+      "bonus15",
+      "bonus5"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Bank the largest bonus available.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32707,
+     "end": 33007,
+     "why": "Distinguish waterfront/CBD vs suburbs.",
+     "kind": "photo",
+     "value": "A wide view showing water, the harbour, or tall city buildings if any.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K366322657",
+     "crop": [
+      0,
+      7.0,
+      75.0,
+      68.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33007,
+     "end": 33007,
+     "choice": "send",
+     "why": "No harbour or high-rise skyline is visible. This shows the tallest residential building.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33007,
+     "end": 33007,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Both top bonuses are now secured.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33010,
+     "end": 33610,
+     "why": "Narrow the ring.",
+     "kind": "radar",
+     "value": 2000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33610,
+     "end": 33610,
+     "drawn": [
+      "move_along",
+      "bonus5"
+     ],
+     "keep": "move_along",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "move_along"
+     ],
+     "stop": 124257,
+     "why": "Save this for when the seeker is much closer.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33616,
+     "end": 33916,
+     "why": "Identify which suburb via maunga or landmark.",
+     "kind": "photo",
+     "value": "A view showing a grassy volcanic hill / mountain, or if none, the most distinctive landmark building visible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K1139227482",
+     "crop": [
+      35.0,
+      9.0,
+      85.0,
+      59.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33916,
+     "end": 33916,
+     "choice": "send",
+     "why": "The clock tower is the most distinctive architectural feature. The frame leaves out shop names.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33916,
+     "end": 33916,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "move_along",
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "A veto can deny a critical distance check later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33941,
+     "end": 34104,
+     "why": "Catch Inner Link to Three Lamps.",
+     "origin": 124257,
+     "to": 62124,
+     "metres": 225
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34104,
+     "end": 35160,
+     "why": "Clock tower photo looks like the Old Ponsonby Post Office.",
+     "trip": "T1716",
+     "route": "INN",
+     "towards": "Inner Link Clockwise",
+     "origin": 62124,
+     "board": 1519,
+     "alight": 1602,
+     "to": 321254,
+     "depart": 34336
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 35176,
+     "end": 35308,
+     "why": "Find the spot of the hider's tower photo, likely south along Ponsonby Rd.",
+     "origin": 321254,
+     "to": 26460,
+     "metres": 182
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35316,
+     "end": 36216,
+     "why": "Check if hider is right around the Ponsonby shops.",
+     "kind": "radar",
+     "value": 300,
+     "stop": 26460,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36216,
+     "end": 36216,
+     "choice": "veto",
+     "why": "A veto here could encourage a longer search in Ponsonby, far from Remuera.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36220,
+     "end": 36520,
+     "why": "Closest view of the tower narrows the hider's position.",
+     "kind": "photo",
+     "value": "A photo showing the white clock tower building as large as possible.",
+     "stop": 26460,
+     "answer": "photo",
+     "photo": "K1139227482",
+     "crop": [
+      30.0,
+      13.0,
+      80.0,
+      63.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36520,
+     "end": 36520,
+     "choice": "send",
+     "why": "This is the clearest view of the clock and the maximum allowed magnification.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36520,
+     "end": 36520,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "move_along",
+      "veto"
+     ],
+     "stop": 26460,
+     "why": "Replace the spent veto for another expensive radar.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 36573,
+     "end": 37920,
+     "why": "Head toward Newmarket to connect with route 75 to Remuera.",
+     "trip": "T2400",
+     "route": "966",
+     "towards": "Highbury to Newmarket via Ponsonby and Auckland Hospital",
+     "origin": 26460,
+     "board": 1149,
+     "alight": 214,
+     "to": 312199,
+     "depart": 36840
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 37920,
+     "end": 39000,
+     "why": "Remuera shops: Westpac + possible clock tower, inside the 4 km ring.",
+     "trip": "T2415",
+     "route": "75",
+     "towards": "Wynyard Quarter To Glen Innes Via Remuera Rd",
+     "origin": 312199,
+     "board": 214,
+     "alight": 1225,
+     "to": 304498,
+     "depart": 38433
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39007,
+     "end": 39174,
+     "why": "Hider photo looked west past Westpac (left) toward the tower; go east of Westpac.",
+     "origin": 304498,
+     "to": 59082,
+     "metres": 231
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39186,
+     "end": 39244,
+     "why": "Find exact origin of hider's tower photo.",
+     "origin": 59082,
+     "to": 295085,
+     "metres": 80
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39253,
+     "end": 40453,
+     "why": "Confirm hider is around Remuera shops.",
+     "kind": "radar",
+     "value": 350,
+     "stop": 295085,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 40453,
+     "end": 40453,
+     "choice": "veto",
+     "why": "They have found the right shopping street. Denying confirmation buys time and keeps other districts possible.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40458,
+     "end": 40758,
+     "why": "See the hider's immediate street character.",
+     "kind": "photo",
+     "value": "A photo looking along the street where you are standing, showing houses or shops on both sides.",
+     "stop": 295085,
+     "answer": "photo",
+     "photo": "K1139227482",
+     "crop": [
+      12.0,
+      28.0,
+      95.0,
+      85.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 40758,
+     "end": 40758,
+     "choice": "send",
+     "why": "The view shows shops on both sides of the street. The camera location is excluded from photo requests.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40758,
+     "end": 40758,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "move_along"
+     ],
+     "stop": 295085,
+     "why": "Force the next question away from the shopping strip while keeping another move for later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 40776,
+     "end": 40953,
+     "why": "Check east-facing photos to match the hider's view.",
+     "origin": 295085,
+     "to": 304496,
+     "metres": 246
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 40990,
+     "end": 42140,
+     "why": "Connect to route 64 to Mt Eden Village.",
+     "trip": "T2854",
+     "route": "75",
+     "towards": "Glen Innes To Wynyard Quarter Via Remuera Rd",
+     "origin": 304496,
+     "board": 1224,
+     "alight": 672,
+     "to": 131116,
+     "depart": 41535
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 42140,
+     "end": 43140,
+     "why": "Mt Eden Village, the old post office clock tower.",
+     "trip": "T3062",
+     "route": "64",
+     "towards": "Newmarket To St Lukes Via Mt Eden",
+     "origin": 131116,
+     "board": 672,
+     "alight": 1640,
+     "to": 316758,
+     "depart": 42480
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43140,
+     "end": 43457,
+     "why": "Hider's photo was taken south of NZ Post looking north; go there.",
+     "origin": 316758,
+     "to": 144401,
+     "metres": 439
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43467,
+     "end": 43578,
+     "why": "Check De Post tower appearance.",
+     "origin": 144401,
+     "to": 86063,
+     "metres": 153
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 43606,
+     "end": 43906,
+     "why": "Remuera library area has a tall white apartment block; tests that hypothesis.",
+     "kind": "photo",
+     "value": "A photo showing a tall white multi-storey apartment tower (10+ floors).",
+     "stop": 86063,
+     "answer": "photo",
+     "photo": "K366322657",
+     "crop": [
+      0,
+      7.0,
+      75.0,
+      68.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 43906,
+     "end": 43906,
+     "choice": "send",
+     "why": "No ten-storey tower is available. The pale residential building is the closest match.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 43906,
+     "end": 43906,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "move_along",
+      "bonus10"
+     ],
+     "stop": 86063,
+     "why": "Forty minutes of bonuses now bring the winning time down to 14:12.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43916,
+     "end": 44131,
+     "why": "Catch 64 to Newmarket.",
+     "origin": 86063,
+     "to": 287323,
+     "metres": 299
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 44131,
+     "end": 44940,
+     "why": "Back to Newmarket for the 75.",
+     "trip": "T3234",
+     "route": "64",
+     "towards": "St Lukes To Newmarket Via Mt Eden",
+     "origin": 287323,
+     "board": 1641,
+     "alight": 214,
+     "to": 312199,
+     "depart": 44340
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 44940,
+     "end": 46087,
+     "why": "Return to Remuera library area.",
+     "trip": "T3290",
+     "route": "75",
+     "towards": "Wynyard Quarter To Glen Innes Via Remuera Rd",
+     "origin": 312199,
+     "board": 214,
+     "alight": 1217,
+     "to": 295085,
+     "depart": 45469
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 46087,
+     "end": 47587,
+     "why": "Confirm hider near Remuera library.",
+     "kind": "radar",
+     "value": 300,
+     "stop": 295085,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 47587,
+     "end": 47587,
+     "drawn": [
+      "bonus5",
+      "close_route"
+     ],
+     "keep": "bonus5",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 295085,
+     "why": "The seeker is back in Remuera. Force another kilometre before the next question and shorten the remaining hunt by five minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 47596,
+     "end": 47803,
+     "why": "Sweep Remuera Road shops westward within the 300 m circle.",
+     "origin": 295085,
+     "to": 304497,
+     "metres": 287
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 47803,
+     "end": 47995,
+     "why": "Sweep Victoria Ave north.",
+     "origin": 304497,
+     "to": 286646,
+     "metres": 266
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium"
+}

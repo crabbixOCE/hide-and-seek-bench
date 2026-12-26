@@ -1,0 +1,1496 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-pilot-1",
+ "rounds_planned": 2,
+ "winner": "A",
+ "seconds_hidden": {
+  "A": 31792,
+  "B": 9241
+ },
+ "rounds": [
+  {
+   "target": 229003,
+   "target_xy": [
+    5150,
+    1110
+   ],
+   "reason": "caught",
+   "hunt_seconds": 29692,
+   "bonus_seconds": 2100,
+   "score_seconds": 31792,
+   "questions": 20,
+   "rules": {
+    "deck_seed": 2119963351,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28835,
+     "end": 29266,
+     "why": "The hospital stop gives access to the 75 into the winding eastern suburbs.",
+     "origin": 124257,
+     "to": 105613,
+     "metres": 598
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29266,
+     "end": 31574,
+     "why": "Summerset St Johns leaves enough walking time to reach a secluded dead end among several winding streets.",
+     "trip": "T1185",
+     "route": "75",
+     "towards": "Wynyard Quarter To Glen Innes Via Remuera Rd",
+     "origin": 105613,
+     "board": 108,
+     "alight": 1503,
+     "to": 339602,
+     "depart": 29690
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31574,
+     "end": 32379,
+     "why": "Panapa Drive is away from bus routes and has several nearby branches that complicate a street search.",
+     "origin": 339602,
+     "to": 229003,
+     "metres": 1118
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32379,
+     "end": 32379,
+     "why": "This point is close to the limit of a full hour's travel, surrounded by residential streets with few obvious landmarks.",
+     "stop": 229003
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32405,
+     "end": 32705,
+     "why": "Split the region: is the hider within 3 km of the CBD start?",
+     "kind": "radar",
+     "value": 3000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32705,
+     "end": 32705,
+     "drawn": [
+      "move_along",
+      "bonus5"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [],
+     "stop": 124257,
+     "why": "Force a commitment to a direction before another range check at the start.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 32716,
+     "end": 33700,
+     "why": "Need to be 1 km away for next question; south is the bulk of land.",
+     "origin": 124257,
+     "to": 70050,
+     "metres": 1366
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33700,
+     "end": 34000,
+     "why": "Cheap question that could pinpoint the street.",
+     "kind": "photo",
+     "value": "A photo showing a street name sign, legible",
+     "stop": 70050,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34000,
+     "end": 34000,
+     "choice": "cannot",
+     "why": "One frame has a small green sign, but the letters are too blurry to read reliably. Neither other frame shows a legible street name.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 34004,
+     "end": 34004,
+     "why": "Mark here, then travel south to compare.",
+     "stop": 70050
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34007,
+     "end": 34307,
+     "why": "Identify neighbourhood type cheaply.",
+     "kind": "photo",
+     "value": "A photo of the nearest shop, business or public building with its name visible",
+     "stop": 70050,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34307,
+     "end": 34307,
+     "choice": "cannot",
+     "why": "The three available images show houses, trees and roadways without any named shops or public buildings.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 34316,
+     "end": 34617,
+     "why": "Catch 27W south.",
+     "origin": 70050,
+     "to": 212536,
+     "metres": 417
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34617,
+     "end": 35325,
+     "why": "Move ~2.5 km south for thermometer.",
+     "trip": "T2103",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 212536,
+     "board": 1431,
+     "alight": 147,
+     "to": 145718,
+     "depart": 34836
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35325,
+     "end": 35925,
+     "why": "Is the hider south-west (closer here) or north/east?",
+     "kind": "thermometer",
+     "value": 70050,
+     "stop": 145718,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35925,
+     "end": 35925,
+     "drawn": [
+      "bonus5",
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5"
+     ],
+     "stop": 145718,
+     "why": "Bank five minutes while the seeker is well out west.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35935,
+     "end": 36235,
+     "why": "Tests whether hider is coastal (bays / North Shore) or inland.",
+     "kind": "photo",
+     "value": "A photo showing the sea, harbour or any body of water",
+     "stop": 145718,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36235,
+     "end": 36235,
+     "choice": "cannot",
+     "why": "No water is visible in any available frame.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36248,
+     "end": 36548,
+     "why": "Hider seems somewhere without shops or signs; check for a park.",
+     "kind": "photo",
+     "value": "A photo of a park, reserve, sports field or grassy open space",
+     "stop": 145718,
+     "answer": "photo",
+     "photo": "K338669339",
+     "crop": [
+      54.0,
+      45.0,
+      94.0,
+      75.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36548,
+     "end": 36548,
+     "choice": "send",
+     "why": "This shows the open grassy area beside the road without identifying the intersection.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36548,
+     "end": 36548,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus5"
+     ],
+     "stop": 145718,
+     "why": "A second five-minute bonus brings the total to ten.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36554,
+     "end": 37454,
+     "why": "Splits nearer candidates (Pt Chev, Remuera, Ellerslie) from North Shore / far east.",
+     "kind": "radar",
+     "value": 5000,
+     "stop": 145718,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37454,
+     "end": 37454,
+     "drawn": [
+      "bonus5",
+      "close_route"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus5",
+      "bonus5"
+     ],
+     "stop": 145718,
+     "why": "There are multiple routes east, so a guaranteed bonus is preferable.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37465,
+     "end": 37514,
+     "why": "Board inbound bus.",
+     "origin": 145718,
+     "to": 77251,
+     "metres": 67
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 37514,
+     "end": 38820,
+     "why": "Head to city hub between North Shore and east.",
+     "trip": "T2354",
+     "route": "25B",
+     "towards": "Blockhouse Bay To City Centre Via Dominion Rd",
+     "origin": 77251,
+     "board": 148,
+     "alight": 80,
+     "to": 134860,
+     "depart": 37584
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 38820,
+     "end": 38820,
+     "why": "Start in city; will ride over the bridge to separate North Shore from east suburbs.",
+     "stop": 134860
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38845,
+     "end": 39119,
+     "why": "Catch eastbound train.",
+     "origin": 134860,
+     "to": 305939,
+     "metres": 380
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 39119,
+     "end": 39840,
+     "why": "Get into the eastern candidate region.",
+     "trip": "T2545",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 305939,
+     "board": 1573,
+     "alight": 828,
+     "to": 25882,
+     "depart": 39120
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39840,
+     "end": 41040,
+     "why": "Split eastern region: Meadowbank/St Johns/Kohimarama vs Glen Innes/Panmure/Ellerslie south.",
+     "kind": "radar",
+     "value": 2500,
+     "stop": 25882,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 41040,
+     "end": 41040,
+     "drawn": [
+      "close_route",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus5",
+      "bonus5",
+      "bonus10"
+     ],
+     "stop": 25882,
+     "why": "Ten extra minutes will help now that the seeker has a positive radar.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 41050,
+     "end": 41050,
+     "why": "Restart thermometer at Meadowbank to halve the 2.5 km circle.",
+     "stop": 25882
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 41072,
+     "end": 41400,
+     "why": "Move ~1 km east to split the circle east/west with the thermometer.",
+     "trip": "T2709",
+     "route": "782",
+     "towards": "Sylvia Park To Mission Bay Via Ellerslie And Meadowbank",
+     "origin": 25882,
+     "board": 826,
+     "alight": 1611,
+     "to": 275856,
+     "depart": 41100
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 41400,
+     "end": 42900,
+     "why": "East (St Johns/Kohimarama) vs west (Orakei/Remuera east) half of the circle.",
+     "kind": "thermometer",
+     "value": 25882,
+     "stop": 275856,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 42900,
+     "end": 42900,
+     "drawn": [
+      "close_route",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus5",
+      "bonus5",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 275856,
+     "why": "Upgrade a smaller bonus to bring the hand to thirty minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 42914,
+     "end": 44714,
+     "why": "Roughly halves the remaining east region around St Johns/Kohimarama.",
+     "kind": "radar",
+     "value": 1000,
+     "stop": 275856,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 44714,
+     "end": 44714,
+     "drawn": [
+      "bonus10",
+      "close_route"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus5",
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 275856,
+     "why": "Another five minutes gained, and the seeker can approach on foot anyway.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 44725,
+     "end": 44725,
+     "why": "Start here then head north to separate the Kohimarama piece from the south/east pieces.",
+     "stop": 275856
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44732,
+     "end": 47133,
+     "why": "Move ~750 m north for the thermometer.",
+     "origin": 275856,
+     "to": 294779,
+     "metres": 3334
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 47133,
+     "end": 49233,
+     "why": "North (Kohimarama) vs south/east pieces.",
+     "kind": "thermometer",
+     "value": 275856,
+     "stop": 294779,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 49233,
+     "end": 49233,
+     "drawn": [
+      "veto",
+      "bonus10"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 294779,
+     "why": "The next radar will be expensive and could identify the suburb. A veto should buy much more than five minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 49257,
+     "end": 49890,
+     "why": "Get to the east end of the remaining crescent for a radar.",
+     "trip": "T3836",
+     "route": "76",
+     "towards": "Britomart To Glen Innes Via Orakei",
+     "origin": 294779,
+     "board": 665,
+     "alight": 470,
+     "to": 180014,
+     "depart": 49604
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 49890,
+     "end": 52290,
+     "why": "Split the crescent: Glendowie/Apirana end vs Merton Rd/Meadowbank south end.",
+     "kind": "radar",
+     "value": 1100,
+     "stop": 180014,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52290,
+     "end": 52290,
+     "choice": "veto",
+     "why": "Keep the eastern side of the search zone in play and deny a costly measurement.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 52312,
+     "end": 52612,
+     "why": "Narrows to reserves with playgrounds.",
+     "kind": "photo",
+     "value": "A photo of children's playground equipment",
+     "stop": 180014,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52612,
+     "end": 52612,
+     "choice": "cannot",
+     "why": "None of the three photos shows playground equipment.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 52616,
+     "end": 52916,
+     "why": "If yes, hider is within 100 m of a bus stop I can enumerate.",
+     "kind": "photo",
+     "value": "A photo of the nearest bus stop (sign or shelter)",
+     "stop": 180014,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 52916,
+     "end": 52916,
+     "choice": "cannot",
+     "why": "There are no visible bus stops or shelters.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 52920,
+     "end": 53220,
+     "why": "General street character to compare with candidate areas.",
+     "kind": "photo",
+     "value": "A photo looking straight along the nearest road, showing the road and both sides",
+     "stop": 180014,
+     "answer": "photo",
+     "photo": "K344134563",
+     "crop": [
+      17.0,
+      40.0,
+      98.0,
+      80.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 53220,
+     "end": 53220,
+     "choice": "send",
+     "why": "This view down the road includes both verges and the bend.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 53220,
+     "end": 53220,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "75",
+     "discard": "none",
+     "hand": [
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 180014,
+     "why": "Block a potential ride into St Johns from Glen Innes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 53250,
+     "end": 53550,
+     "why": "Tests if hider is on a cul-de-sac.",
+     "kind": "photo",
+     "value": "A photo showing a dead-end / cul-de-sac turning circle at the end of a road",
+     "stop": 180014,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 53550,
+     "end": 53550,
+     "choice": "cannot",
+     "why": "The photos show bends and an intersection but no turning circle.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 53555,
+     "end": 53855,
+     "why": "Checks proximity to St Johns Bush or similar bush reserves.",
+     "kind": "photo",
+     "value": "A photo of dense native bush or forest (not just garden trees)",
+     "stop": 180014,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 53855,
+     "end": 53855,
+     "choice": "cannot",
+     "why": "I can see residential trees and shrubs but no identifiable native bush or forest.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 53865,
+     "end": 55146,
+     "why": "Move into the St Johns Park loop-street area that best matches the photos.",
+     "origin": 180014,
+     "to": 201848,
+     "metres": 1779
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 55153,
+     "end": 57853,
+     "why": "Splits the St Johns Park area from Meadowbank south / Ellerslie-Stonefields / Felton Mathew parts.",
+     "kind": "radar",
+     "value": 700,
+     "stop": 201848,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 57853,
+     "end": 57853,
+     "drawn": [
+      "bonus15",
+      "close_route"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 201848,
+     "why": "This brings the bonus to 45 minutes while the seeker is searching nearby on foot.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 57870,
+     "end": 58132,
+     "why": "Panapa Drive borders Allen Johnston and Ruka reserves — matches lawn and quiet-street photos.",
+     "origin": 201848,
+     "to": 229201,
+     "metres": 364
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58139,
+     "end": 58325,
+     "why": "Check Norman Lesser Drive photos.",
+     "origin": 229201,
+     "to": 291088,
+     "metres": 258
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58329,
+     "end": 58761,
+     "why": "Check Hapira Crescent.",
+     "origin": 291088,
+     "to": 158930,
+     "metres": 599
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58766,
+     "end": 59098,
+     "why": "Check Thorp Street.",
+     "origin": 158930,
+     "to": 276696,
+     "metres": 461
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 59101,
+     "end": 59332,
+     "why": "Check Tisdall Crescent.",
+     "origin": 276696,
+     "to": 8927,
+     "metres": 320
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 59337,
+     "end": 59804,
+     "why": "Check Cotton Street.",
+     "origin": 8927,
+     "to": 9406,
+     "metres": 648
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 59816,
+     "end": 60116,
+     "why": "Tests the north-east cluster of streets in the remaining zone.",
+     "kind": "photo",
+     "value": "A street photo taken on Simkin Avenue, Caulton Street, Lush Avenue, Strong Street or Cotton Street",
+     "stop": 9406,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 60116,
+     "end": 60116,
+     "choice": "cannot",
+     "why": "None of the available photos was taken on those streets.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 60119,
+     "end": 60419,
+     "why": "Tests the western cluster of streets in the remaining zone.",
+     "kind": "photo",
+     "value": "A street photo taken on Pānapa Drive, Coldham Crescent, Hoani Glade, Allen Johnston Place, Greenbank Drive or Worley Place",
+     "stop": 9406,
+     "answer": "photo",
+     "photo": "K344134563",
+     "crop": [
+      43.0,
+      52.0,
+      70.0,
+      78.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 60419,
+     "end": 60419,
+     "choice": "send",
+     "why": "This street view is on the requested stretch of the residential network.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 60419,
+     "end": 60419,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "bonus10",
+     "hand": [
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 9406,
+     "why": "The seeker has the right group of streets. Make them travel a kilometre to narrow it further.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 60427,
+     "end": 61527,
+     "why": "Allen Johnston Place / Pānapa Drive near the reserve fits the lawn and road photos.",
+     "origin": 9406,
+     "to": 6854,
+     "metres": 1527
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 61535,
+     "end": 61735,
+     "why": "Junction of Allen Johnston Place and Greenbank Drive loop.",
+     "origin": 6854,
+     "to": 228801,
+     "metres": 277
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 61739,
+     "end": 61817,
+     "why": "Sweep the southern part of Greenbank Drive.",
+     "origin": 228801,
+     "to": 181571,
+     "metres": 107
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 61822,
+     "end": 62092,
+     "why": "Sweep Pānapa Drive southwards.",
+     "origin": 181571,
+     "to": 278251,
+     "metres": 375
+    }
+   ]
+  },
+  {
+   "target": 16489,
+   "target_xy": [
+    6884,
+    -3789
+   ],
+   "reason": "caught",
+   "hunt_seconds": 7741,
+   "bonus_seconds": 1500,
+   "score_seconds": 9241,
+   "questions": 12,
+   "rules": {
+    "deck_seed": 2119963351,
+    "must_last": 31793,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28823,
+     "end": 29262,
+     "why": "Head to the train for a long trip south-east.",
+     "origin": 124257,
+     "to": 320322,
+     "metres": 609
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29262,
+     "end": 30900,
+     "why": "Go far south-east, then walk to a quiet residential spot.",
+     "trip": "T1102",
+     "route": "E-W",
+     "towards": "Henderson 2 To Sylvia Park 2 Via Waitemata 1",
+     "origin": 320322,
+     "board": 651,
+     "alight": 1517,
+     "to": 53207,
+     "depart": 29400
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 30900,
+     "end": 32217,
+     "why": "Quiet residential streets south-east of Sylvia Park, far from start.",
+     "origin": 53207,
+     "to": 349562,
+     "metres": 1829
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32224,
+     "end": 32317,
+     "why": "Get onto Fisher Crescent to find a photo spot.",
+     "origin": 349562,
+     "to": 16489,
+     "metres": 128
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32321,
+     "end": 32321,
+     "why": "Out of time; Fisher Crescent, far south-east of the start.",
+     "stop": 16489
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32404,
+     "end": 32704,
+     "why": "Divide Auckland into east and west using the location of available street imagery.",
+     "kind": "photo",
+     "value": "Any street photo taken east of the map's x=0 north-south line (camera x positive, use map position of the street in the photo).",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K337091783",
+     "crop": [
+      40.0,
+      75.0,
+      62.0,
+      96.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32704,
+     "end": 32704,
+     "choice": "send",
+     "why": "Honest answer, cropped to plain tarmac to reveal nothing else.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32704,
+     "end": 32704,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "move_along"
+     ],
+     "stop": 124257,
+     "why": "Save move_along for when the seeker gets close.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32707,
+     "end": 33007,
+     "why": "Check whether to target the outer eastern suburbs.",
+     "kind": "photo",
+     "value": "Any street photo taken east of x=4000 on the game map, showing the street ahead.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K337091783",
+     "crop": [
+      35.0,
+      58.0,
+      60.0,
+      82.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33007,
+     "end": 33007,
+     "choice": "send",
+     "why": "Honest: street ahead, cropped tightly to tarmac.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33007,
+     "end": 33007,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "move_along",
+      "bonus5"
+     ],
+     "stop": 124257,
+     "why": "Bank bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33010,
+     "end": 33310,
+     "why": "Distinguish the bays and Glen Innes from Panmure and further south.",
+     "kind": "photo",
+     "value": "Any street photo taken north of y=0 on the map.",
+     "stop": 124257,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33310,
+     "end": 33310,
+     "choice": "cannot",
+     "why": "All photos near me are south of y=0.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33313,
+     "end": 33613,
+     "why": "Test the southern reaches of the eastern bus network.",
+     "kind": "photo",
+     "value": "Any street photo taken south of y=-3000 on the game map.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K337091783",
+     "crop": [
+      35.0,
+      75.0,
+      60.0,
+      96.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33613,
+     "end": 33613,
+     "choice": "send",
+     "why": "Honest, cropped to tarmac.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33613,
+     "end": 33613,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "move_along"
+     ],
+     "stop": 124257,
+     "why": "Force the seeker to walk 1 km before each further question; I hold another for later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33621,
+     "end": 34600,
+     "why": "Grafton is just over a kilometre away and gives access to southbound trains.",
+     "origin": 124257,
+     "to": 300323,
+     "metres": 1359
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34600,
+     "end": 34900,
+     "why": "Determine whether to go directly to Otahuhu.",
+     "kind": "photo",
+     "value": "Any photo taken south of y=-4800 on the game map.",
+     "stop": 300323,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34900,
+     "end": 34900,
+     "choice": "cannot",
+     "why": "I'm at y≈-3789, nothing south of -4800 within 100 m.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34903,
+     "end": 35203,
+     "why": "Separate Pakuranga from Mount Wellington.",
+     "kind": "photo",
+     "value": "Any photo taken east of x=7500 on the game map.",
+     "stop": 300323,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 35203,
+     "end": 35203,
+     "choice": "cannot",
+     "why": "I'm at x≈6884; nothing east of 7500.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 35209,
+     "end": 36120,
+     "why": "Approach from Penrose to measure the distance east towards Sylvia Park and Panama Road.",
+     "trip": "T2045",
+     "route": "S-C",
+     "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+     "origin": 300323,
+     "board": 500,
+     "alight": 1132,
+     "to": 291711,
+     "depart": 35340
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36120,
+     "end": 36420,
+     "why": "Check the industrial area around the highway before heading east.",
+     "kind": "photo",
+     "value": "Any street photo taken west of x=5850 on the game map.",
+     "stop": 291711,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36420,
+     "end": 36420,
+     "choice": "cannot",
+     "why": "I'm at x≈6884; no photo west of 5850.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36423,
+     "end": 36723,
+     "why": "Check Carbine Road and the commercial district.",
+     "kind": "photo",
+     "value": "Any street photo taken north of y=-4000 on the game map.",
+     "stop": 291711,
+     "answer": "photo",
+     "photo": "K337091783",
+     "crop": [
+      35.0,
+      75.0,
+      60.0,
+      96.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36723,
+     "end": 36723,
+     "choice": "send",
+     "why": "Honest, cropped to tarmac.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36723,
+     "end": 36723,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "move_along",
+      "bonus5"
+     ],
+     "stop": 291711,
+     "why": "Bank bonus; save move_along for when seeker is close.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36729,
+     "end": 37029,
+     "why": "Separate Carbine Road from the eastern side streets.",
+     "kind": "photo",
+     "value": "Any street photo taken east of x=6600 on the game map.",
+     "stop": 291711,
+     "answer": "photo",
+     "photo": "K337091783",
+     "crop": [
+      35.0,
+      75.0,
+      60.0,
+      96.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37029,
+     "end": 37029,
+     "choice": "send",
+     "why": "Honest, cropped to tarmac.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37029,
+     "end": 37029,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "move_along",
+      "bonus5",
+      "bonus5"
+     ],
+     "stop": 291711,
+     "why": "Hand is now full with bonus cards and move_along held.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37039,
+     "end": 37153,
+     "why": "Transfer to the 66 for Sylvia Park.",
+     "origin": 291711,
+     "to": 344091,
+     "metres": 158
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37153,
+     "end": 37453,
+     "why": "Distinguish Gabador and Paisley from Fisher or the southern end of Carbine.",
+     "kind": "photo",
+     "value": "Any street photo taken north of y=-3540 on the game map.",
+     "stop": 344091,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37453,
+     "end": 37453,
+     "choice": "cannot",
+     "why": "My nearby photos are all south of y=-3540.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 37455,
+     "end": 38100,
+     "why": "Sylvia Park is within walking distance of the remaining streets.",
+     "trip": "T2186",
+     "route": "66",
+     "towards": "Pt Chevalier Beach To Sylvia Park Via Mt Albert Rd",
+     "origin": 344091,
+     "board": 1127,
+     "alight": 1418,
+     "to": 265826,
+     "depart": 37560
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38100,
+     "end": 38400,
+     "why": "Check the streets leading to Bernard Street and the waterfront.",
+     "kind": "photo",
+     "value": "Any street photo taken east of x=6950 on the map.",
+     "stop": 265826,
+     "answer": "cannot",
+     "photo": null,
+     "crop": null
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38400,
+     "end": 38400,
+     "choice": "cannot",
+     "why": "My photos are within 12 m of x≈6884, all west of 6950.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38406,
+     "end": 39680,
+     "why": "Sweep Carbine Road to the Fisher Crescent junction, covering the most likely road with a painted white line.",
+     "origin": 265826,
+     "to": 16478,
+     "metres": 1768
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39680,
+     "end": 39980,
+     "why": "A hit favors southern Carbine Road or the near part of Fisher Crescent. A miss favors the far bend.",
+     "kind": "radar",
+     "value": 222,
+     "stop": 16478,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 39980,
+     "end": 39980,
+     "drawn": [
+      "bonus10",
+      "close_route"
+     ],
+     "keep": "bonus10",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus5",
+      "bonus5",
+      "bonus10"
+     ],
+     "stop": 16478,
+     "why": "Seeker is ~230 m away; force them 1 km off before the next question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39983,
+     "end": 40141,
+     "why": "Follow Fisher Crescent all the way to the bend, just outside the radar circle.",
+     "origin": 16478,
+     "to": 16487,
+     "metres": 219
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "gpt-6.3-astra",
+  "B": "claude-opus-5-5"
+ },
+ "effort": "medium",
+ "fast": []
+}

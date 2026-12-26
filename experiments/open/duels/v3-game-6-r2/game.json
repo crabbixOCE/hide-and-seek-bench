@@ -1,0 +1,1171 @@
+{
+ "format": "transit-seek-open-v3",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v3-game-6-r2",
+ "rounds_planned": 2,
+ "winner": "B",
+ "seconds_hidden": {
+  "A": 16066,
+  "B": 19067
+ },
+ "rounds": [
+  {
+   "target": 15181,
+   "target_xy": [
+    8792,
+    -3066
+   ],
+   "reason": "caught",
+   "hunt_seconds": 14566,
+   "bonus_seconds": 1500,
+   "score_seconds": 16066,
+   "questions": 8,
+   "rules": {
+    "deck_seed": 450033771,
+    "must_last": null,
+    "rate": 1,
+    "bonus_capped": true
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28813,
+     "end": 28916,
+     "why": "Walk to the outbound route 70 stop.",
+     "origin": 124257,
+     "to": 124285,
+     "metres": 143
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 28916,
+     "end": 31847,
+     "why": "Head far east to Pakuranga, past Panmure, to spread the search area.",
+     "trip": "T1182",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 124285,
+     "board": 1521,
+     "alight": 1605,
+     "to": 342178,
+     "depart": 29206
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31847,
+     "end": 32222,
+     "why": "Move off the main road into a quiet residential crescent.",
+     "origin": 342178,
+     "to": 15181,
+     "metres": 520
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32225,
+     "end": 32225,
+     "why": "Quiet residential street in Pakuranga, far east of the start, with plenty of photos nearby.",
+     "stop": 15181
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32404,
+     "end": 32704,
+     "why": "A recognizable landscape could give a direction immediately.",
+     "kind": "photo",
+     "value": "A wide view showing the most distinctive landmark, skyline, mountain or waterfront visible, preferably with a street intersection.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K363283391",
+     "crop": [
+      20.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32704,
+     "end": 32704,
+     "choice": "send",
+     "why": "No real landmark nearby; send the blandest suburban view, cropped to drop the power pylon.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32704,
+     "end": 32704,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [],
+     "stop": 124257,
+     "why": "Force the seeker to travel 1 km before the next question, slowing them down.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 32720,
+     "end": 32720,
+     "why": "The northeast displacement will separate North Shore and eastern suburbs from the west and south.",
+     "stop": 124257
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 32724,
+     "end": 33420,
+     "why": "Britomart clears the distance requirement and gives access to trains and buses.",
+     "trip": "T1385",
+     "route": "72X",
+     "towards": "Botany And Howick To Britomart Express Via Panmure And Motor",
+     "origin": 124257,
+     "board": 1520,
+     "alight": 286,
+     "to": 126945,
+     "depart": 32872
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33420,
+     "end": 33720,
+     "why": "Check for a northern destination before choosing a transit corridor.",
+     "kind": "thermometer",
+     "value": 124257,
+     "stop": 126945,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33720,
+     "end": 33720,
+     "drawn": [
+      "bonus15",
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto"
+     ],
+     "stop": 126945,
+     "why": "A veto can block a key narrowing question later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33723,
+     "end": 34323,
+     "why": "Separate the outer suburbs reachable by express services from inner Auckland.",
+     "kind": "radar",
+     "value": 12500,
+     "stop": 126945,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34323,
+     "end": 34323,
+     "choice": "answer",
+     "why": "A yes within 12.5 km still leaves a huge area; save the veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34323,
+     "end": 34323,
+     "drawn": [
+      "bonus5",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15"
+     ],
+     "stop": 126945,
+     "why": "Bank 15 bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34333,
+     "end": 34633,
+     "why": "A building or bus might identify the suburb and save several distance questions.",
+     "kind": "photo",
+     "value": "A picture showing a public bus, bus stop, shop, school, church or other non-residential building.",
+     "stop": 126945,
+     "answer": "photo",
+     "photo": "K384641846",
+     "crop": [
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34633,
+     "end": 34633,
+     "choice": "send",
+     "why": "This photo has a bus in it, so it fits the request and I'm sending it honestly. It still shows only a generic palm-lined suburban road.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34633,
+     "end": 34633,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 126945,
+     "why": "More bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 34637,
+     "end": 34705,
+     "why": "Position for the westbound train.",
+     "origin": 126945,
+     "to": 300360,
+     "metres": 94
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 34705,
+     "end": 34705,
+     "why": "A westward train ride creates a useful east-west split.",
+     "stop": 300360
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 34709,
+     "end": 36180,
+     "why": "Mt Albert is close to western arterial roads and useful for ranging.",
+     "trip": "T1959",
+     "route": "E-W",
+     "towards": "Manukau 1 To Swanson 1 Via Waitemata 4",
+     "origin": 300360,
+     "board": 1682,
+     "alight": 943,
+     "to": 307480,
+     "depart": 34920
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36180,
+     "end": 37080,
+     "why": "Cover most western suburbs and the central isthmus with one circle.",
+     "kind": "radar",
+     "value": 6300,
+     "stop": 307480,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37080,
+     "end": 37080,
+     "choice": "answer",
+     "why": "A \"no\" only rules out the area out west where they already are. I'll keep the veto for later.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37080,
+     "end": 37080,
+     "drawn": [
+      "close_route",
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 307480,
+     "why": "A second veto protects me against the close-in questions that will come later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37084,
+     "end": 38284,
+     "why": "Distinguish the western fringe and southwest from eastern suburbs.",
+     "kind": "thermometer",
+     "value": 300360,
+     "stop": 307480,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38284,
+     "end": 38284,
+     "choice": "answer",
+     "why": "\"Colder\" tells them I'm not in the west, which they've mostly worked out already.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38284,
+     "end": 38284,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "70",
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 307480,
+     "why": "Route 70 is the direct bus out to Pakuranga, so closing it may slow them heading east.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38292,
+     "end": 38592,
+     "why": "The divided road with a palm median is distinctive. Its intersection could identify it.",
+     "kind": "photo",
+     "value": "A photo showing a large junction with traffic lights or a roundabout, including the surrounding buildings if possible.",
+     "stop": 307480,
+     "answer": "photo",
+     "photo": "K1301577373",
+     "crop": [
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38592,
+     "end": 38592,
+     "choice": "send",
+     "why": "No junction photo exists near me, so I'm sending a dim, generic road view.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38592,
+     "end": 38592,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 307480,
+     "why": "My hand is full, and I'd rather keep both vetoes than take a bonus10.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 38608,
+     "end": 41160,
+     "why": "Panmure gives access to the divided roads near Pakuranga and Mount Wellington.",
+     "trip": "T2650",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 307480,
+     "board": 942,
+     "alight": 1085,
+     "to": 310247,
+     "depart": 39000
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 41160,
+     "end": 42660,
+     "why": "Test both sides of Panmure including most of Pakuranga Road inside the map.",
+     "kind": "radar",
+     "value": 2350,
+     "stop": 310247,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 42660,
+     "end": 42660,
+     "choice": "answer",
+     "why": "A \"no\" still leaves a wide area around them. I'll save the vetoes for questions that would really narrow me down.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 42660,
+     "end": 42660,
+     "drawn": [
+      "bonus10",
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 310247,
+     "why": "The seeker is getting close, so the vetoes are worth more than bonus10.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42675,
+     "end": 42796,
+     "why": "Check the Ti Rakau Drive corridor where route 70 runs.",
+     "origin": 310247,
+     "to": 150491,
+     "metres": 167
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 42796,
+     "end": 43738,
+     "why": "The edge of the map is just inside the original radar range, with residential frontage.",
+     "trip": "T2887",
+     "route": "70",
+     "towards": "Britomart To Botany Via Panmure",
+     "origin": 150491,
+     "board": 1438,
+     "alight": 1605,
+     "to": 342178,
+     "depart": 43200
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43746,
+     "end": 44459,
+     "why": "Compare Pakuranga Road near the college with the photos, especially the curved streetlights.",
+     "origin": 342178,
+     "to": 209477,
+     "metres": 990
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44464,
+     "end": 45355,
+     "why": "Inspect the far end of Ti Rakau Drive for a matching median and side street.",
+     "origin": 209477,
+     "to": 101719,
+     "metres": 1237
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45362,
+     "end": 45790,
+     "why": "Roseburn Place is a dead end within photo range and just inside the first radar.",
+     "origin": 101719,
+     "to": 15241,
+     "metres": 594
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45790,
+     "end": 45986,
+     "why": "Sweep the remaining south carriageway near the map boundary.",
+     "origin": 15241,
+     "to": 305854,
+     "metres": 272
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45986,
+     "end": 46440,
+     "why": "Check Mattson Road and the path leading away from the palms.",
+     "origin": 305854,
+     "to": 288662,
+     "metres": 630
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 46440,
+     "end": 46966,
+     "why": "Cindy Place ends just behind the doctor’s office, close enough to see only arterial road photos.",
+     "origin": 288662,
+     "to": 15182,
+     "metres": 730
+    }
+   ]
+  },
+  {
+   "target": 56695,
+   "target_xy": [
+    -5395,
+    -3556
+   ],
+   "reason": "outlasted",
+   "hunt_seconds": 16067,
+   "bonus_seconds": 3000,
+   "score_seconds": 19067,
+   "questions": 10,
+   "rules": {
+    "deck_seed": 450033771,
+    "must_last": 16067,
+    "rate": 1,
+    "bonus_capped": true
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28831,
+     "end": 29027,
+     "why": "The 25B reaches a sprawling residential area with many cul-de-sacs and reserve paths.",
+     "origin": 124257,
+     "to": 133271,
+     "metres": 272
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29027,
+     "end": 31355,
+     "why": "I can approach a cluster of quiet side streets from Lewis Street.",
+     "trip": "T1250",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 133271,
+     "board": 1427,
+     "alight": 736,
+     "to": 303896,
+     "depart": 29389
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 31355,
+     "end": 32211,
+     "why": "Morpeth Place is secluded from bus routes and is surrounded by similar houses.",
+     "origin": 303896,
+     "to": 7494,
+     "metres": 1189
+    },
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 32218,
+     "end": 32360,
+     "why": "Try the closest through street for photos.",
+     "origin": 7494,
+     "to": 300742,
+     "metres": 197
+    },
+    {
+     "role": "hider",
+     "type": "wait",
+     "start": 32376,
+     "end": 32400,
+     "why": "The nearest eligible placement will keep me in this neighborhood given the photo shortage."
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32400,
+     "end": 32400,
+     "why": "Out of time, so moved to the nearest place that allows hiding.",
+     "stop": 56695,
+     "moved": true
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32412,
+     "end": 32712,
+     "why": "A cheap first radar to tell whether they're near the centre or far out.",
+     "kind": "radar",
+     "value": 6000,
+     "stop": 124257,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32712,
+     "end": 32712,
+     "drawn": [
+      "move_along",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 124257,
+     "why": "Fifteen guaranteed bonus minutes are valuable while the seeker still has many directions to try.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32716,
+     "end": 33016,
+     "why": "Water would point to a coastal suburb, which narrows the direction.",
+     "kind": "photo",
+     "value": "A wide view showing the sea, a beach, harbour or other water, or if none, the most distinctive building or landmark visible.",
+     "stop": 124257,
+     "answer": "photo",
+     "photo": "K352991803",
+     "crop": [
+      0,
+      20.0,
+      51.0,
+      91.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 33016,
+     "end": 33016,
+     "choice": "send",
+     "why": "The pale two-storey house with a dark roof stands out among the available buildings. The crop keeps the house in view and excludes most of the roadway.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33016,
+     "end": 33016,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto"
+     ],
+     "stop": 124257,
+     "why": "Save this for a costly distance question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 33032,
+     "end": 33274,
+     "why": "Catch route 30 south. The airport sign in the photo hints at the southern suburbs.",
+     "origin": 124257,
+     "to": 320298,
+     "metres": 336
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33274,
+     "end": 33274,
+     "why": "Mark the start in the city centre so I can test whether heading south brings me closer.",
+     "stop": 320298
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33277,
+     "end": 35460,
+     "why": "Head to Onehunga, the gateway to the southern and airport suburbs.",
+     "trip": "T1892",
+     "route": "30",
+     "towards": "City Centre To Onehunga Via Manukau Rd",
+     "origin": 320298,
+     "board": 1192,
+     "alight": 1410,
+     "to": 194100,
+     "depart": 33343
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35460,
+     "end": 36060,
+     "why": "Check whether heading south brought me closer.",
+     "kind": "thermometer",
+     "value": 320298,
+     "stop": 194100,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36060,
+     "end": 36060,
+     "choice": "answer",
+     "why": "Warmer from Onehunga may encourage a search farther south or east, well away from here.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36060,
+     "end": 36060,
+     "drawn": [
+      "bonus5",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15"
+     ],
+     "stop": 194100,
+     "why": "This brings the bonus to half an hour.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36067,
+     "end": 36967,
+     "why": "Test whether they're in the Mangere / Onehunga / Penrose area near here.",
+     "kind": "radar",
+     "value": 4000,
+     "stop": 194100,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36967,
+     "end": 36967,
+     "choice": "answer",
+     "why": "This still leaves both eastern and western options. A veto will cost even more time later.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36967,
+     "end": 36967,
+     "drawn": [
+      "bonus10",
+      "close_route"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 194100,
+     "why": "Forty bonus minutes make a catch after 12:48 sufficient for the win.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 36990,
+     "end": 36990,
+     "why": "Start at Onehunga so a short trip east tells me east vs west.",
+     "stop": 194100
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36996,
+     "end": 37162,
+     "why": "Catch the 74 east toward Panmure.",
+     "origin": 194100,
+     "to": 73200,
+     "metres": 230
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 37162,
+     "end": 38279,
+     "why": "Go about 3.5 km east to Sylvia Park, then read the thermometer.",
+     "trip": "T2449",
+     "route": "74",
+     "towards": "Onehunga To Glen Innes Via Panmure",
+     "origin": 73200,
+     "board": 353,
+     "alight": 1418,
+     "to": 265826,
+     "depart": 37200
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38279,
+     "end": 39479,
+     "why": "East or west?",
+     "kind": "thermometer",
+     "value": 194100,
+     "stop": 265826,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 39479,
+     "end": 39479,
+     "choice": "veto",
+     "why": "The seeker is far east. Denying the east-west split could delay the return trip significantly.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39487,
+     "end": 39787,
+     "why": "Water or a volcanic cone would help tell the Tamaki estuary side apart from the Manukau / Blockhouse Bay side.",
+     "kind": "photo",
+     "value": "A photo showing water (sea, estuary, creek or harbour) or a grassy volcanic cone/hill nearby.",
+     "stop": 265826,
+     "answer": "photo",
+     "photo": "K366566757",
+     "crop": [
+      46.0,
+      20.0,
+      100,
+      84.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 39787,
+     "end": 39787,
+     "choice": "send",
+     "why": "No water or clear volcanic cone is visible. This view shows the distant hillside beyond the street.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 39787,
+     "end": 39787,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "veto"
+     ],
+     "stop": 265826,
+     "why": "Another veto can deny a 25-minute radar.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39798,
+     "end": 41298,
+     "why": "I still need to settle east vs west, and the hider just vetoed the last try.",
+     "kind": "thermometer",
+     "value": 194100,
+     "stop": 265826,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 41298,
+     "end": 41298,
+     "choice": "veto",
+     "why": "A second veto keeps the seeker far from home with only 80 minutes before the bonus threshold.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 41317,
+     "end": 43117,
+     "why": "From Sylvia Park, 6 km takes in all the eastern candidates and none of the western ones, so this splits east from west.",
+     "kind": "radar",
+     "value": 6000,
+     "stop": 265826,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 43117,
+     "end": 43117,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "66",
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10"
+     ],
+     "stop": 265826,
+     "why": "Block the crosstown route toward Mount Roskill from Sylvia Park.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 43149,
+     "end": 43449,
+     "why": "Something non-residential could pin down which western suburb they're in.",
+     "kind": "photo",
+     "value": "A photo showing a shop, petrol station, school, church, park or playing field.",
+     "stop": 265826,
+     "answer": "photo",
+     "photo": "K369517185",
+     "crop": [
+      49.0,
+      28.0,
+      100,
+      95.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 43449,
+     "end": 43449,
+     "choice": "send",
+     "why": "The school side of the road is visible behind the parked cars, with trees and fencing.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 43449,
+     "end": 43449,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 265826,
+     "why": "Fifty bonus minutes move the winning threshold to 12:38.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43452,
+     "end": 43499,
+     "why": "Board the 74 west to Onehunga.",
+     "origin": 265826,
+     "to": 137581,
+     "metres": 65
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 43499,
+     "end": 44640,
+     "why": "Get back to Onehunga to change onto the 68 west toward Lynfield and Blockhouse Bay.",
+     "trip": "T3072",
+     "route": "74",
+     "towards": "Glen Innes To Onehunga Via Panmure",
+     "origin": 137581,
+     "board": 1442,
+     "alight": 354,
+     "to": 298684,
+     "depart": 43680
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44640,
+     "end": 44804,
+     "why": "Walk over to the 68 stop.",
+     "origin": 298684,
+     "to": 284895,
+     "metres": 227
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 44804,
+     "end": 45104,
+     "why": "Seeing which way the view opens might separate Lynfield/Blockhouse Bay from Avondale.",
+     "kind": "photo",
+     "value": "A photo looking downhill with the widest view of distant hills, ranges or water on the horizon.",
+     "stop": 284895,
+     "answer": "photo",
+     "photo": "K373190996",
+     "crop": [
+      36.0,
+      19.0,
+      100,
+      91.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 45104,
+     "end": 45104,
+     "choice": "send",
+     "why": "The downhill images were used earlier. This remaining photo has an open view toward the horizon beyond traffic.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 45104,
+     "end": 45104,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus15",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 284895,
+     "why": "My four cards already give the maximum possible bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 45108,
+     "end": 47213,
+     "why": "Sweep through Lynfield and New Windsor on the 68, hoping to pass close to the hider.",
+     "trip": "T3435",
+     "route": "68",
+     "towards": "Onehunga Station To New Lynn",
+     "origin": 284895,
+     "board": 1458,
+     "alight": 1555,
+     "to": 164298,
+     "depart": 45420
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 47221,
+     "end": 48467,
+     "why": "A last-ditch sweep along the Lynfield arterial roads, which look like the hider's photos.",
+     "incomplete": true,
+     "origin": 164298,
+     "to": 56694,
+     "metres": 1760
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium"
+}
