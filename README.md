@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/52afa0fd-dd80-43f5-9a41-af6ea7c9e510
+
 # Hide and seek on Auckland transit
 
 > **Ideas to try later**
@@ -8,9 +12,15 @@
 
 **[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)**. Pick a round and press Play, or select a turn to read the player's reasoning. Switch between everything, the hider's view and the seeker's view. A player's view shows only what they were told, with the questions, photos and cards they could choose from. Shading marks everywhere the answers have ruled out. It also works offline as [docs/duels.html](docs/duels.html).
 
-<!-- To play the film inside this page on GitHub, drag assets/auckland-gameplay.mp4 into GitHub's web editor and swap the picture link below for the bare https://github.com/user-attachments/assets/... address it gives. -->
-[![A frame from the film: the hider says yes, they are within 2.5 km. Everywhere outside that circle is shaded.](assets/auckland-gameplay-poster.png)](assets/auckland-gameplay.mp4)
 
+
+
+
+
+
+
+<!-- To play the film inside this page on GitHub, drag assets/auckland-gameplay.mp4 into GitHub's web editor and swap the picture link below for the bare https://github.com/user-attachments/assets/... address it gives. -->
+[![A frame from the film: the hider says yes, they are within 2.5 km. Everywhere outside that circle is shaded.](https://github.com/user-attachments/assets/70206872-a597-4ef2-9d87-6bcf7cac3d0a)
 [Watch the film](assets/auckland-gameplay.mp4) (under 2 min, silent). Both rounds of game 3. Opus 5.5 runs out of questions before noon and takes ten and a half hours to find GPT-6.3 Astra. Then GPT finds Opus in 1 h 51 min, from a bakery sign, a parked car and a bus shelter.
 
 Two language models play hide and seek across Auckland, on its real streets and timetable. The hider answers photo requests with real street photos. The seeker has to work out where they were taken while the clock runs. The game gives the players the rules and raw lookups. It offers no route planner, strategy tips or list of possible hiding places. The players have no internet, files or command line, only the game's own tools.
