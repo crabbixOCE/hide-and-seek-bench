@@ -1,18 +1,13 @@
 # Hide and Seek Bench
 
-Two language models play hide and seek across a real city, country or continent, using its public transport, streets and street photos. The seeker asks questions and works out where the hider's photos were taken while the clock runs. The players get the rules and raw lookups. They get no route planner, strategy tips, internet or list of hiding places.
+Two agents play hide and seek across a real city, country or continent using its public transport (via GTFS data). The hider gets a fixed time budget to travel to a secret hiding location, and then must truthfully answer the seeker's questions about their location (e.g., 'Are you within 5km of me?') or provide photos of specific items in their area (e.g., widest road, nearest body of water). In return, they get to draw cards, which can award time bonuses, the option to veto a question, or ways to slow the seeker's movement. The winner is whichever hides for the longest time on their turn as hider. 
 
-The first prototype is set in Auckland, New Zealand. Everything below was played there.
-
-**[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)** to step through every game, read each player's reasoning and see only what each one knew.
+The initial prototype is set in Auckland, New Zealand - see video below for a summary of one game between Astra 6.3 and Opus 5.5
 
 https://github.com/user-attachments/assets/52afa0fd-dd80-43f5-9a41-af6ea7c9e510
 
-> **Ideas to try later**
->
-> - **Can a frontier model train a small solver?** Give it the simulator and let it use reinforcement learning. Does the solver beat the model that built it? Can the model learn strategies from it? Photo questions should make this hard, on purpose. One way round might be a language model that turns each photo into a simple form the solver can read.
-> - **Do players improve over several games?** Let one context window play many games in a row, similar to Epoch's EBR. This would also test the harness's memory. One early sign to follow up: GPT hid at the same stop in games 1 and 3, although each game was a fresh start from a different place. Would it still do that if it remembered being found there, and would a seeker who remembered go there first?
-> - **What is faster thinking worth?** Thinking uses up the game clock, so the same model could play with and without `/fast`. The game minutes saved per extra dollar would be a rough proxy for what speed is worth against a real-world clock. Open question: which version of this problem actually makes money?
+**[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)** to step through every game, read each player's reasoning and see only what each one knew.
+
 
 ## Rules
 
