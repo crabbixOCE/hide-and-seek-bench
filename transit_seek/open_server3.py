@@ -77,8 +77,8 @@ Only the game tools are allowed. Keep playing until you are told the game is ove
 
 
 class DuelServer(MatchServer):
-    def __init__(self, duel, max_calls=500, poll=45):
-        super().__init__(duel, max_calls, {"A": TOOLS, "B": TOOLS})
+    def __init__(self, duel, max_calls=500, poll=45, tools=TOOLS):
+        super().__init__(duel, max_calls, {"A": tools, "B": tools})
         self.duel, self.poll = duel, poll
         self.turn = {"A": threading.Lock(), "B": threading.Lock()}
         self.left = {}
@@ -126,7 +126,7 @@ class DuelServer(MatchServer):
             with r.cv:
                 r.enter(role)
             try:
-                spec = next((t for t in TOOLS if t["name"] == name), None)
+                spec = next((t for t in self.tools[player] if t["name"] == name), None)
                 if spec is None:
                     raise Illegal("unknown tool")
                 schema, only = spec["inputSchema"], re.match(r"(Hider|Seeker):", spec["description"])

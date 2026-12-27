@@ -226,7 +226,7 @@ class PlayTest(unittest.TestCase):
         row = {"id": 1, "lat": 0, "lng": 0, "imageLthUrl": "u", "heading": None, "shotDate": None, "autoImgProcessingResult": "BLURRED",
                "visibility": "public", "projection": "PLANE"}
 
-        def get(self, url, suffix):
+        def get(self, url, suffix, tries=4):
             if suffix == ".jpg":
                 raise Unavailable("no")
             return json.dumps({"result": {"data": [row]}})

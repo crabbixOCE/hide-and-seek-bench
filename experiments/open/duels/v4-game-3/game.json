@@ -1,0 +1,2378 @@
+{
+ "format": "transit-seek-open-v4",
+ "city_sha256": "dd39950150275419893e422f3db3f2506fd7e1893cc9c02b6e238f337d5302a5",
+ "date": "2026-12-18",
+ "seed": "v4-game-3",
+ "rounds_planned": 2,
+ "winner": "A",
+ "seconds_hidden": {
+  "A": 42011,
+  "B": 9075
+ },
+ "rounds": [
+  {
+   "target": 292736,
+   "target_xy": [
+    -6235,
+    -3663
+   ],
+   "zone": 304620,
+   "reason": "caught",
+   "hunt_seconds": 37811,
+   "bonus_seconds": 4200,
+   "score_seconds": 42011,
+   "questions": 21,
+   "rules": {
+    "start_stop": 442,
+    "deck_seed": 1028735051,
+    "must_last": null,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28822,
+     "end": 29921,
+     "why": "Grafton Bridge has outbound buses to several southern suburbs with winding residential streets.",
+     "origin": 320210,
+     "to": 133271,
+     "metres": 1526
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29921,
+     "end": 32197,
+     "why": "Francis Curtis Avenue is near the edge of the network with several long residential loops and few obvious landmarks.",
+     "trip": "T1418",
+     "route": "25B",
+     "towards": "City Centre To Blockhouse Bay Via Dominion Rd",
+     "origin": 133271,
+     "board": 1427,
+     "alight": 433,
+     "to": 304620,
+     "depart": 30289
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 32197,
+     "end": 32197,
+     "why": "This zone covers both sides of Donovan Street and leaves the seeker many side streets to check.",
+     "stop": 304620,
+     "zone": 433
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32403,
+     "why": "Start by bounding the distance.",
+     "kind": "radar",
+     "value": 2500,
+     "stop": 320210,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32403,
+     "end": 32403,
+     "drawn": [
+      "veto",
+      "bonus5"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto"
+     ],
+     "stop": 320210,
+     "why": "A veto can earn extra draws on a key question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32406,
+     "end": 32406,
+     "why": "Narrow the ring.",
+     "kind": "radar",
+     "value": 5000,
+     "stop": 320210,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32406,
+     "end": 32406,
+     "choice": "veto",
+     "why": "The 5 km split is worth repeating for the seeker, giving a second draw.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32409,
+     "end": 32409,
+     "why": "Bound the outer distance.",
+     "kind": "radar",
+     "value": 10000,
+     "stop": 320210,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32409,
+     "end": 32409,
+     "drawn": [
+      "close_route",
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [],
+     "stop": 320210,
+     "why": "Force a direction choice before the seeker narrows the range further.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 32414,
+     "end": 32414,
+     "why": "Begin a thermometer from start to find direction.",
+     "stop": 320210
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 32428,
+     "end": 33180,
+     "why": "Head to the train for a quick thermometer leg.",
+     "origin": 320210,
+     "to": 320322,
+     "metres": 1044
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33180,
+     "end": 33720,
+     "why": "Newmarket is just over 3 km from the thermometer start, so I can ask the 3000 m thermometer there.",
+     "trip": "T1769",
+     "route": "S-C",
+     "towards": "Newmarket 2 Anti Clockwise To Pukekohe 3 Via NKT 4, PPK 1",
+     "origin": 320322,
+     "board": 652,
+     "alight": 982,
+     "to": 75494,
+     "depart": 33300
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 33720,
+     "end": 33720,
+     "why": "Is the hider to the SE or NW?",
+     "kind": "thermometer",
+     "value": 320210,
+     "stop": 75494,
+     "size": 3000,
+     "answer": "warmer"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 33720,
+     "end": 33720,
+     "drawn": [
+      "veto",
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [],
+     "stop": 75494,
+     "why": "A warmer reading to the southeast could pull the search farther east.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 33731,
+     "end": 33731,
+     "why": "New thermometer from Newmarket to test north-south.",
+     "stop": 75494
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33732,
+     "end": 34560,
+     "why": "Ellerslie is ~4 km south of Newmarket for a thermometer.",
+     "trip": "T1955",
+     "route": "S-C",
+     "towards": "Waitemata 4 Anti Clockwise To Pukekohe 1 Via NKT 4, PPK 1",
+     "origin": 75494,
+     "board": 982,
+     "alight": 386,
+     "to": 296150,
+     "depart": 34080
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34560,
+     "end": 34560,
+     "why": "North vs south of the Newmarket–Ellerslie midpoint.",
+     "kind": "thermometer",
+     "value": 75494,
+     "stop": 296150,
+     "size": 1000,
+     "answer": "colder"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34560,
+     "end": 34560,
+     "drawn": [
+      "bonus15",
+      "close_route"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15"
+     ],
+     "stop": 296150,
+     "why": "This is the largest time bonus available.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34566,
+     "end": 34566,
+     "why": "Cut the region from here.",
+     "kind": "radar",
+     "value": 5000,
+     "stop": 296150,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34566,
+     "end": 34566,
+     "drawn": [
+      "close_route",
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto"
+     ],
+     "stop": 296150,
+     "why": "Save a veto for a photo that would identify the neighbourhood.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34566,
+     "end": 34566,
+     "drawn": [
+      "veto",
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 296150,
+     "why": "This brings the bonus to 25 minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34591,
+     "end": 34591,
+     "why": "Distinguish coastal east from inland west.",
+     "kind": "photo",
+     "value": "water",
+     "stop": 296150,
+     "answer": "none"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34591,
+     "end": 34591,
+     "choice": "none",
+     "why": "I checked all 28 photos. The distant views show ridges and houses, with no discernible water.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34591,
+     "end": 34591,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10",
+      "close_route"
+     ],
+     "stop": 296150,
+     "why": "Save this to block a connecting bus later.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 34616,
+     "end": 34616,
+     "why": "Is the zone near the western rail line?",
+     "kind": "photo",
+     "value": "rail",
+     "stop": 296150,
+     "answer": "none"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 34616,
+     "end": 34616,
+     "choice": "none",
+     "why": "None of the 28 photos reviewed shows a railway or station.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 34616,
+     "end": 34616,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10",
+      "close_route",
+      "bonus10"
+     ],
+     "stop": 296150,
+     "why": "Raise the score bonus to 35 minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 34641,
+     "end": 34889,
+     "why": "Get to the 295 stop.",
+     "origin": 296150,
+     "to": 240769,
+     "metres": 343
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 34889,
+     "end": 35137,
+     "why": "Catch the 09:46 O-W train west to Kingsland instead.",
+     "origin": 240769,
+     "to": 296150,
+     "metres": 343
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 35137,
+     "end": 36240,
+     "why": "Kingsland is just north of the candidate wedge; good for a radar and buses south.",
+     "trip": "T2131",
+     "route": "O-W",
+     "towards": "Onehunga To Henderson 2 Via Newmarket 1",
+     "origin": 296150,
+     "board": 385,
+     "alight": 692,
+     "to": 87744,
+     "depart": 35160
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36249,
+     "end": 36249,
+     "why": "Tallest structure may identify the area.",
+     "kind": "photo",
+     "value": "tallest",
+     "stop": 87744,
+     "answer": "photo",
+     "photo": "K370531365",
+     "crop": [
+      0,
+      0,
+      78.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36249,
+     "end": 36249,
+     "choice": "send",
+     "why": "The transformer pole with overhead lines appears to be among the tallest structures in the available views.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36249,
+     "end": 36249,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10",
+      "close_route",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 87744,
+     "why": "That gives 45 bonus minutes with both tactical cards still available.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36254,
+     "end": 36254,
+     "why": "Widest road may identify the arterial.",
+     "kind": "photo",
+     "value": "road",
+     "stop": 87744,
+     "answer": "photo",
+     "photo": "K370531349",
+     "crop": [
+      0,
+      0,
+      82.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36254,
+     "end": 36254,
+     "choice": "send",
+     "why": "Donovan Street has wide shoulders, a median and space for cyclists here.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36254,
+     "end": 36254,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "close_route",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 87744,
+     "why": "Bank 55 minutes and hold the veto for shops.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36260,
+     "end": 36260,
+     "why": "Industry presence would point to Mt Roskill/Stoddard Rd areas.",
+     "kind": "photo",
+     "value": "industry",
+     "stop": 87744,
+     "answer": "none"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36260,
+     "end": 36260,
+     "choice": "none",
+     "why": "The photos show homes and shops, with no clear factory, warehouse or active building site.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36260,
+     "end": 36260,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "veto",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 87744,
+     "why": "The veto may prevent a much more useful clue.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36263,
+     "end": 36263,
+     "why": "Shops row would identify a shopping strip.",
+     "kind": "photo",
+     "value": "shops",
+     "stop": 87744,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36263,
+     "end": 36263,
+     "choice": "veto",
+     "why": "Shop signs can reveal the street immediately.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36267,
+     "end": 36267,
+     "why": "Places of worship can be matched on the map.",
+     "kind": "photo",
+     "value": "worship",
+     "stop": 87744,
+     "answer": "none"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36267,
+     "end": 36267,
+     "choice": "none",
+     "why": "No identifiable place of worship appears in the reviewed photos.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36267,
+     "end": 36267,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 87744,
+     "why": "Delay a repeat shop request until the seeker travels.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36292,
+     "end": 36402,
+     "why": "Get to the southbound Sandringham Rd stop.",
+     "origin": 87744,
+     "to": 313581,
+     "metres": 151
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 36402,
+     "end": 37650,
+     "why": "Head into the wedge centre to use radar 1000.",
+     "trip": "T2270",
+     "route": "24R",
+     "towards": "City Centre To New Lynn Via Sandringham Rd",
+     "origin": 313581,
+     "board": 1285,
+     "alight": 1055,
+     "to": 206464,
+     "depart": 37020
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37650,
+     "end": 38916,
+     "why": "Walk to the middle of the candidate wedge on Mt Albert Rd to use radar 1000.",
+     "origin": 206464,
+     "to": 338065,
+     "metres": 1758
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38916,
+     "end": 38916,
+     "why": "Test the middle of the wedge.",
+     "kind": "radar",
+     "value": 1000,
+     "stop": 338065,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38916,
+     "end": 38916,
+     "drawn": [
+      "bonus5",
+      "close_route"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 338065,
+     "why": "An hour of bonus time is now secured if caught.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38926,
+     "end": 38926,
+     "why": "A far view could show the harbour, Maungawhau or the city.",
+     "kind": "photo",
+     "value": "view",
+     "stop": 338065,
+     "answer": "photo",
+     "photo": "K369517267",
+     "crop": [
+      0,
+      0,
+      76.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38926,
+     "end": 38926,
+     "choice": "send",
+     "why": "This downhill view reaches to the distant ridgeline.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38926,
+     "end": 38926,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 338065,
+     "why": "Equal or higher bonuses already fill the hand.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38956,
+     "end": 39311,
+     "why": "Catch the 25B south toward Richardson/White Swan Rd.",
+     "origin": 338065,
+     "to": 306418,
+     "metres": 492
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 39311,
+     "end": 39773,
+     "why": "Dominion Rd/Richardson Rd junction sits in the middle of the southern candidate area.",
+     "trip": "T2594",
+     "route": "25L",
+     "towards": "City Centre To Lynfield Via Dominion Rd",
+     "origin": 306418,
+     "board": 922,
+     "alight": 345,
+     "to": 149150,
+     "depart": 39480
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39784,
+     "end": 39784,
+     "why": "House style separates Balmoral villas from Mt Roskill state houses.",
+     "kind": "photo",
+     "value": "home",
+     "stop": 149150,
+     "answer": "photo",
+     "photo": "K352991751",
+     "crop": [
+      0,
+      0,
+      75.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 39784,
+     "end": 39784,
+     "choice": "send",
+     "why": "The single-storey home with a pitched roof is typical of this street.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 39784,
+     "end": 39784,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 149150,
+     "why": "Closing a local route would reveal the direction of travel.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 39797,
+     "end": 39797,
+     "why": "A park photo could be identifiable.",
+     "kind": "photo",
+     "value": "green",
+     "stop": 149150,
+     "answer": "photo",
+     "photo": "K382007750",
+     "crop": [
+      0,
+      0,
+      78.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 39797,
+     "end": 39797,
+     "choice": "send",
+     "why": "The trees on the left appear to be the eastern edge of Blockhouse Bay Recreational Reserve.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 39797,
+     "end": 39797,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus5"
+     ],
+     "stop": 149150,
+     "why": "No increase in bonus time.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39813,
+     "end": 40162,
+     "why": "Check street photos further south on Dominion Rd Ext.",
+     "origin": 149150,
+     "to": 327881,
+     "metres": 484
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 40177,
+     "end": 40934,
+     "why": "Head up Richardson Rd toward the White Swan junction, checking photos.",
+     "origin": 327881,
+     "to": 173104,
+     "metres": 1050
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40940,
+     "end": 40940,
+     "why": "More reference imagery.",
+     "kind": "photo",
+     "value": "steepest",
+     "stop": 173104,
+     "answer": "photo",
+     "photo": "K373191058",
+     "crop": [
+      23.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 40940,
+     "end": 40940,
+     "choice": "send",
+     "why": "This downhill stretch appears to have the steepest drop among the street views.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40940,
+     "end": 40940,
+     "drawn": [
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "bonus5",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 173104,
+     "why": "This gives the maximum 70-minute hand.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40946,
+     "end": 40946,
+     "why": "Test the Richardson/May Rd area directly.",
+     "kind": "radar",
+     "value": 500,
+     "stop": 173104,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40946,
+     "end": 40946,
+     "drawn": [
+      "move_along",
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 173104,
+     "why": "The seeker has spent all radar questions and my hand is optimal.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 40950,
+     "end": 40950,
+     "why": "Re-ask: a shop row is the most identifiable feature.",
+     "kind": "photo",
+     "value": "shops",
+     "stop": 173104,
+     "answer": "photo",
+     "photo": "K369517223",
+     "crop": [
+      12.0,
+      0,
+      90.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 40950,
+     "end": 40950,
+     "choice": "send",
+     "why": "The storefronts are visible down the left side with limited readable signage.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40950,
+     "end": 40950,
+     "drawn": [
+      "bonus5"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 173104,
+     "why": "All held cards are worth more.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 40950,
+     "end": 40950,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 173104,
+     "why": "Only a tree photo remains, so preserve the bonus.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 40956,
+     "end": 41352,
+     "why": "Check whether the White Swan/Richardson shops match the shop photo.",
+     "origin": 173104,
+     "to": 98402,
+     "metres": 550
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 41377,
+     "end": 42271,
+     "why": "Halesowen Ave on Dominion Rd is in the northern candidate area; check photos there.",
+     "trip": "T2937",
+     "route": "25B",
+     "towards": "Blockhouse Bay To City Centre Via Dominion Rd",
+     "origin": 98402,
+     "board": 1727,
+     "alight": 546,
+     "to": 344303,
+     "depart": 41601
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42291,
+     "end": 42501,
+     "why": "Check Landscape Rd shops against the hider's takeaway photo.",
+     "origin": 344303,
+     "to": 216520,
+     "metres": 291
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 42510,
+     "end": 42510,
+     "why": "If the hider has taken a spot, this photo must be within 100 m of it.",
+     "kind": "photo",
+     "value": "tree",
+     "stop": 216520,
+     "answer": "photo",
+     "photo": "K382007698",
+     "crop": [
+      0,
+      0,
+      75.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 42510,
+     "end": 42510,
+     "choice": "send",
+     "why": "The broad canopy on the left looks largest compared with the nearby cars.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 42510,
+     "end": 42510,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "none",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus15",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus10",
+      "bonus15"
+     ],
+     "stop": 216520,
+     "why": "No questions remain to veto.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42518,
+     "end": 42899,
+     "why": "Compare photos further north on Dominion Rd.",
+     "origin": 216520,
+     "to": 318521,
+     "metres": 529
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 42909,
+     "end": 43526,
+     "why": "Check Balmoral Rd west of Dominion for the downhill view toward the ranges.",
+     "origin": 318521,
+     "to": 207203,
+     "metres": 857
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43550,
+     "end": 43913,
+     "why": "Survey Dominion Rd north of Balmoral, a likely zone centre.",
+     "origin": 207203,
+     "to": 28122,
+     "metres": 503
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 43922,
+     "end": 44328,
+     "why": "Sweep Balmoral Rd east of Dominion past Potters Park.",
+     "origin": 28122,
+     "to": 127456,
+     "metres": 563
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 44339,
+     "end": 45285,
+     "why": "Sweep north along Dominion Rd toward Ballantyne Square.",
+     "origin": 127456,
+     "to": 134216,
+     "metres": 1314
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45299,
+     "end": 45711,
+     "why": "Sweep side streets east of Dominion Rd.",
+     "origin": 134216,
+     "to": 316530,
+     "metres": 572
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 45711,
+     "end": 46643,
+     "why": "Continue sweeping south through the grid east of Dominion Rd.",
+     "origin": 316530,
+     "to": 318096,
+     "metres": 1293
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 46643,
+     "end": 47448,
+     "why": "Sweep the grid west of Dominion Rd.",
+     "origin": 318096,
+     "to": 358457,
+     "metres": 1118
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 47448,
+     "end": 48268,
+     "why": "Sweep north through the west grid.",
+     "origin": 358457,
+     "to": 270426,
+     "metres": 1138
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 48268,
+     "end": 49089,
+     "why": "Sweep back south on a different set of streets.",
+     "origin": 270426,
+     "to": 318508,
+     "metres": 1139
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 49089,
+     "end": 50362,
+     "why": "Sweep the north-east part of the candidate area.",
+     "origin": 318508,
+     "to": 127838,
+     "metres": 1767
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 50362,
+     "end": 52148,
+     "why": "Sweep south along the eastern edge.",
+     "origin": 127838,
+     "to": 146482,
+     "metres": 2480
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 52148,
+     "end": 53595,
+     "why": "Sweep the middle-east strip north.",
+     "origin": 146482,
+     "to": 344538,
+     "metres": 2009
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 53595,
+     "end": 53956,
+     "why": "Sweep the northern grid streets.",
+     "origin": 344538,
+     "to": 315157,
+     "metres": 501
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 53956,
+     "end": 54771,
+     "why": "Sweep east along northern streets toward Valley Rd.",
+     "origin": 315157,
+     "to": 317898,
+     "metres": 1131
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 54771,
+     "end": 55945,
+     "why": "Catch the 24B toward New Windsor.",
+     "origin": 317898,
+     "to": 291158,
+     "metres": 1630
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 55945,
+     "end": 57198,
+     "why": "New Windsor Shops fits the shop row and the view west toward the Waitakeres.",
+     "trip": "T4605",
+     "route": "24B",
+     "towards": "City Centre To Blockhouse Bay Via Sandringham Rd",
+     "origin": 291158,
+     "board": 541,
+     "alight": 975,
+     "to": 326708,
+     "depart": 56070
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 57214,
+     "end": 58154,
+     "why": "Check Lynfield (White Swan/Hillsborough Rd) shops against the photo.",
+     "origin": 326708,
+     "to": 303967,
+     "metres": 1305
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58161,
+     "end": 58373,
+     "why": "Sweep White Swan Rd south toward Lynfield College.",
+     "origin": 303967,
+     "to": 327058,
+     "metres": 293
+    },
+    {
+     "role": "hider",
+     "type": "take_spot",
+     "start": 58440,
+     "end": 58440,
+     "stop": 292736,
+     "why": "Lewis Street is a short dead end separated from the photographed main road by more than the catch radius. A through search could easily pass it.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58378,
+     "end": 58666,
+     "why": "Continue the sweep west along the main road.",
+     "origin": 327058,
+     "to": 98326,
+     "metres": 399
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 58677,
+     "end": 59024,
+     "why": "Sweep west along White Swan Rd toward Blockhouse Bay.",
+     "origin": 98326,
+     "to": 303896,
+     "metres": 481
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 59037,
+     "end": 59685,
+     "why": "Sweep north along Blockhouse Bay Rd within the likely zone.",
+     "origin": 303896,
+     "to": 294437,
+     "metres": 899
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 59689,
+     "end": 60283,
+     "why": "Sweep Terry St east and Boundary Rd.",
+     "origin": 294437,
+     "to": 326909,
+     "metres": 824
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 60287,
+     "end": 60453,
+     "why": "Sweep Boundary Rd south.",
+     "origin": 326909,
+     "to": 166006,
+     "metres": 230
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 60453,
+     "end": 60908,
+     "why": "Sweep Gilletta Rd south of White Swan Rd.",
+     "origin": 166006,
+     "to": 31549,
+     "metres": 631
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 60908,
+     "end": 61534,
+     "why": "Sweep Lynbrooke Ave.",
+     "origin": 31549,
+     "to": 353512,
+     "metres": 869
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 61534,
+     "end": 62429,
+     "why": "Sweep toward Hillsborough Rd/Tropicana area.",
+     "origin": 353512,
+     "to": 327069,
+     "metres": 1242
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 62432,
+     "end": 62855,
+     "why": "Sweep White Swan Rd north of Hillsborough Rd.",
+     "origin": 327069,
+     "to": 282574,
+     "metres": 587
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 62862,
+     "end": 63416,
+     "why": "Sweep Kimber Hall Ave.",
+     "origin": 282574,
+     "to": 326377,
+     "metres": 769
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 63416,
+     "end": 63808,
+     "why": "Sweep Battersby Ave area.",
+     "origin": 326377,
+     "to": 138481,
+     "metres": 544
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 63808,
+     "end": 64321,
+     "why": "Check the Shreeji Takeaway shops against the hider's shop photo.",
+     "origin": 138481,
+     "to": 326801,
+     "metres": 711
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 64326,
+     "end": 64523,
+     "why": "Look along White Swan Rd by Haycock Ave shops.",
+     "origin": 326801,
+     "to": 327416,
+     "metres": 273
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 64528,
+     "end": 64871,
+     "why": "Sweep Marshall Laing/Griffen Park side streets east of White Swan Rd.",
+     "origin": 327416,
+     "to": 168737,
+     "metres": 475
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 64871,
+     "end": 65119,
+     "why": "Sweep Webster Ave.",
+     "origin": 168737,
+     "to": 168659,
+     "metres": 344
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 65119,
+     "end": 65665,
+     "why": "Sweep Boyce Ave and Doug Goodwin Pl loop.",
+     "origin": 168659,
+     "to": 168856,
+     "metres": 757
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 65665,
+     "end": 66331,
+     "why": "Sweep Haycock Ave / Ellis Ave northwest.",
+     "origin": 168856,
+     "to": 282739,
+     "metres": 924
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 66331,
+     "end": 66956,
+     "why": "Sweep Parfitt St / Graham Bell Ave.",
+     "origin": 282739,
+     "to": 252619,
+     "metres": 868
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 66956,
+     "end": 67364,
+     "why": "Sweep Subritzky Ave / Parfitt south side.",
+     "origin": 252619,
+     "to": 327024,
+     "metres": 566
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 67364,
+     "end": 69178,
+     "why": "Check Blockhouse Bay village shops and sweep on the way.",
+     "origin": 327024,
+     "to": 58250,
+     "metres": 2519
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 69182,
+     "end": 69570,
+     "why": "Sweep Crudge St / Windermere Cres toward Donovan St west.",
+     "origin": 58250,
+     "to": 326022,
+     "metres": 538
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 69570,
+     "end": 69886,
+     "why": "Sweep Exminster/Rathlin streets.",
+     "origin": 326022,
+     "to": 85350,
+     "metres": 439
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 69886,
+     "end": 70211,
+     "why": "Sweep Lewis St.",
+     "origin": 85350,
+     "to": 292735,
+     "metres": 450
+    }
+   ]
+  },
+  {
+   "target": 301112,
+   "target_xy": [
+    6626,
+    1999
+   ],
+   "zone": 332108,
+   "reason": "caught",
+   "hunt_seconds": 6675,
+   "bonus_seconds": 2400,
+   "score_seconds": 9075,
+   "questions": 12,
+   "rules": {
+    "start_stop": 442,
+    "deck_seed": 1028735051,
+    "must_last": 42012,
+    "rate": 1
+   },
+   "events": [
+    {
+     "role": "hider",
+     "type": "walk",
+     "start": 28813,
+     "end": 29565,
+     "why": "Get to the train for a long trip out of the centre.",
+     "origin": 320210,
+     "to": 320322,
+     "metres": 1044
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 29565,
+     "end": 31140,
+     "why": "Head east to Glen Innes, then move away from the rail into generic suburbs.",
+     "trip": "T1209",
+     "route": "E-W",
+     "towards": "Swanson 1 To Manukau 1 Via Waitemata 1",
+     "origin": 320322,
+     "board": 651,
+     "alight": 472,
+     "to": 343277,
+     "depart": 29940
+    },
+    {
+     "role": "hider",
+     "type": "ride",
+     "start": 31140,
+     "end": 31376,
+     "why": "Lintaine Place sits in generic St Johns/Glen Innes suburbs, about 800 m from the rail line and well away from water.",
+     "trip": "T1605",
+     "route": "75",
+     "towards": "Glen Innes To Wynyard Quarter Via Remuera Rd",
+     "origin": 343277,
+     "board": 1401,
+     "alight": 738,
+     "to": 332108,
+     "depart": 31200
+    },
+    {
+     "role": "hider",
+     "type": "lock_in",
+     "start": 31381,
+     "end": 31381,
+     "why": "Generic suburban zone in St Johns/Glen Innes, 800 m from rail, no coast, 51 photos.",
+     "stop": 332108,
+     "zone": 738
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 32403,
+     "end": 32403,
+     "why": "Shop signs can identify a suburb or even the street.",
+     "kind": "photo",
+     "value": "shops",
+     "stop": 320210,
+     "answer": "photo",
+     "photo": "K378978854",
+     "crop": [
+      0,
+      25.0,
+      75.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 32403,
+     "end": 32403,
+     "choice": "send",
+     "why": "This is the only clear row of shops in the zone. I framed it as tightly as the rules allow.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 32403,
+     "end": 32403,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto"
+     ],
+     "stop": 320210,
+     "why": "A veto protects against the next revealing question.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 32422,
+     "end": 33898,
+     "why": "The bakery sign points to St Heliers, served by the TāmakiLink from Commerce Street.",
+     "origin": 320210,
+     "to": 103017,
+     "metres": 2049
+    },
+    {
+     "role": "seeker",
+     "type": "ride",
+     "start": 33898,
+     "end": 35219,
+     "why": "Start at the waterfront and check the shopfronts and road layout before heading inland.",
+     "trip": "T2033",
+     "route": "TMK",
+     "towards": "Britomart To Glen Innes Via Tamaki Dr And St Heliers",
+     "origin": 103017,
+     "board": 285,
+     "alight": 1440,
+     "to": 316065,
+     "depart": 33900
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35219,
+     "end": 35219,
+     "why": "A kilometre separates the waterfront shops from the Maskell Street shops.",
+     "kind": "radar",
+     "value": 1000,
+     "stop": 316065,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 35219,
+     "end": 35219,
+     "choice": "answer",
+     "why": "A \"no\" sends them away from the St Heliers village they've wrongly guessed, so no need to veto.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35219,
+     "end": 35219,
+     "drawn": [
+      "bonus5",
+      "close_route"
+     ],
+     "keep": "bonus5",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus5"
+     ],
+     "stop": 316065,
+     "why": "Bonus minutes count if I'm caught.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 35227,
+     "end": 35227,
+     "why": "Check if the widest road is St Heliers Bay Road or a different arterial.",
+     "kind": "photo",
+     "value": "road",
+     "stop": 316065,
+     "answer": "photo",
+     "photo": "K342075077",
+     "crop": [
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 35227,
+     "end": 35227,
+     "choice": "send",
+     "why": "This multi-lane approach with turn arrows is the widest road in the zone, and it isn't very distinctive.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 35227,
+     "end": 35227,
+     "drawn": [
+      "move_along"
+     ],
+     "keep": "move_along",
+     "play": "move_along",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus5"
+     ],
+     "stop": 316065,
+     "why": "Force the seeker to travel 1 km before the next question to slow them down.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 35233,
+     "end": 36014,
+     "why": "Check the five-way intersection and get within range for local photos.",
+     "origin": 316065,
+     "to": 231385,
+     "metres": 1084
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36018,
+     "end": 36189,
+     "why": "The traffic lights and wide approach likely lie southwest toward Long Drive.",
+     "origin": 231385,
+     "to": 98528,
+     "metres": 237
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36189,
+     "end": 36189,
+     "why": "A long view may now be restricted to the hiding spot and provide a road alignment.",
+     "kind": "photo",
+     "value": "view",
+     "stop": 98528,
+     "answer": "photo",
+     "photo": "K337150257",
+     "crop": [
+      0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36189,
+     "end": 36189,
+     "choice": "send",
+     "why": "A long view down the road to the distant horizon, which is about as far as views reach in this zone.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36189,
+     "end": 36189,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus5",
+      "veto"
+     ],
+     "stop": 98528,
+     "why": "A second veto for the radar questions that would pin me down.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 36193,
+     "end": 36193,
+     "why": "Determine whether to search the school junction or move further toward the downhill bus stops.",
+     "kind": "radar",
+     "value": 500,
+     "stop": 98528,
+     "answer": "no"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 36193,
+     "end": 36193,
+     "choice": "answer",
+     "why": "\"No\" is true and gives little away.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 36193,
+     "end": 36193,
+     "drawn": [
+      "move_along",
+      "bonus15"
+     ],
+     "keep": "bonus15",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus5",
+      "veto",
+      "bonus15"
+     ],
+     "stop": 98528,
+     "why": "Bonus minutes as insurance.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "start_thermometer",
+     "start": 36200,
+     "end": 36200,
+     "why": "Compare the western end of the candidate area to this junction.",
+     "stop": 98528
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36203,
+     "end": 36418,
+     "why": "Check for the bakery at the Ashby Avenue lights and match the earlier road photo.",
+     "origin": 98528,
+     "to": 306023,
+     "metres": 298
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36424,
+     "end": 36633,
+     "why": "Check the southbound descent for the bus shelter and the two tall trees.",
+     "origin": 306023,
+     "to": 294972,
+     "metres": 290
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 36639,
+     "end": 37033,
+     "why": "The other descent from the Caltex junction follows St Heliers Bay Road past Maxine Place.",
+     "origin": 294972,
+     "to": 235454,
+     "metres": 547
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37039,
+     "end": 37039,
+     "why": "Verify that the bakery name reflects the actual suburb before committing to a street sweep.",
+     "kind": "radar",
+     "value": 2500,
+     "stop": 235454,
+     "answer": "yes"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37039,
+     "end": 37039,
+     "choice": "answer",
+     "why": "A \"yes\" at 2500 m tells them nothing new, so I'm saving the vetoes.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37039,
+     "end": 37039,
+     "drawn": [
+      "close_route",
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "TMK",
+     "discard": "none",
+     "hand": [
+      "veto",
+      "bonus5",
+      "veto",
+      "bonus15"
+     ],
+     "stop": 235454,
+     "why": "Close TMK, which runs past their stop and through my zone.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "take_spot",
+     "start": 37171,
+     "end": 37171,
+     "stop": 301112,
+     "why": "South-east corner, far from where the seeker entered and away from the bakery, road and view photo spots, with 4 photos within 100 m.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37048,
+     "end": 37257,
+     "why": "Two adjacent shops share the Saint Heliers branding at West Tamaki Road.",
+     "origin": 235454,
+     "to": 349120,
+     "metres": 289
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37266,
+     "end": 37266,
+     "why": "A home near the hiding spot can distinguish the side streets from the major roads.",
+     "kind": "photo",
+     "value": "home",
+     "stop": 349120,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37266,
+     "end": 37266,
+     "choice": "veto",
+     "why": "Any home photo must now come from within 100 m of my spot, which would make it easy to locate.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37269,
+     "end": 37269,
+     "why": "Look for a downhill stretch with matching markings near the precise spot.",
+     "kind": "photo",
+     "value": "steepest",
+     "stop": 349120,
+     "answer": "photo",
+     "photo": "K438152205",
+     "crop": [
+      0,
+      0,
+      100,
+      80.0
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37269,
+     "end": 37269,
+     "choice": "send",
+     "why": "The least distinctive street view near my spot: sun glare and generic trees.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37269,
+     "end": 37269,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "veto",
+      "bonus15",
+      "veto"
+     ],
+     "stop": 349120,
+     "why": "More vetoes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37273,
+     "end": 37670,
+     "why": "Sweep the road to Apirana Avenue and check Lintaine Place for the uphill photo.",
+     "origin": 349120,
+     "to": 332108,
+     "metres": 551
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37677,
+     "end": 37677,
+     "why": "Identify utility lines, large buildings or traffic lights in the immediate area.",
+     "kind": "photo",
+     "value": "tallest",
+     "stop": 332108,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37677,
+     "end": 37677,
+     "choice": "veto",
+     "why": "They're close, and another photo from right by my spot would help them match it.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 37680,
+     "end": 37680,
+     "why": "Compare trees and the side of the street carrying power lines.",
+     "kind": "photo",
+     "value": "tree",
+     "stop": 332108,
+     "answer": "photo",
+     "photo": "K413485450",
+     "crop": [
+      0,
+      0,
+      75.0,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 37680,
+     "end": 37680,
+     "choice": "send",
+     "why": "Generic trees on a grass verge. Keeping my last veto for a radar question.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 37680,
+     "end": 37680,
+     "drawn": [
+      "veto"
+     ],
+     "keep": "veto",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "veto",
+      "veto"
+     ],
+     "stop": 332108,
+     "why": "Keep vetoes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37685,
+     "end": 37904,
+     "why": "The silver wagon also appears on Apirana. Trace it back through the roundabout to St Johns Road.",
+     "origin": 332108,
+     "to": 179961,
+     "metres": 304
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37908,
+     "end": 37971,
+     "why": "Find the tree photo on the eastern approach to the roundabout.",
+     "origin": 179961,
+     "to": 179956,
+     "metres": 87
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 37979,
+     "end": 38161,
+     "why": "Glen Atkinson Street is the residential branch close to the tree photo and fits the overhead wires.",
+     "origin": 179956,
+     "to": 19550,
+     "metres": 253
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38165,
+     "end": 38468,
+     "why": "Check Kohimarama Road alongside St Thomas’ School for the power poles and yellow line.",
+     "origin": 19550,
+     "to": 138654,
+     "metres": 420
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38473,
+     "end": 38624,
+     "why": "Check eastbound shots between the school entrance and the roundabout.",
+     "origin": 138654,
+     "to": 98717,
+     "metres": 209
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38629,
+     "end": 38629,
+     "why": "Obtain another close view to identify which branch of the road network matches.",
+     "kind": "photo",
+     "value": "home",
+     "stop": 98717,
+     "answer": "veto"
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38629,
+     "end": 38629,
+     "choice": "veto",
+     "why": "They're searching the wrong side of the zone, and a home photo would point them to Apirana Ave.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "ask",
+     "start": 38632,
+     "end": 38632,
+     "why": "A third local photo should pin down the likely hiding street.",
+     "kind": "photo",
+     "value": "home",
+     "stop": 98717,
+     "answer": "photo",
+     "photo": "K414869950",
+     "crop": [
+      25.0,
+      0,
+      100,
+      100
+     ]
+    },
+    {
+     "role": "hider",
+     "type": "reply",
+     "start": 38632,
+     "end": 38632,
+     "choice": "send",
+     "why": "Third time asked. I'm answering to earn the triple draw and keeping my last veto, with the photo framed to look generic.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38632,
+     "end": 38632,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 98717,
+     "why": "Bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38632,
+     "end": 38632,
+     "drawn": [
+      "close_route"
+     ],
+     "keep": "close_route",
+     "play": "close_route",
+     "route": "75",
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "veto",
+      "bonus10"
+     ],
+     "stop": 98717,
+     "why": "Slow their movement along St Heliers Bay Rd.",
+     "auto": false
+    },
+    {
+     "role": "hider",
+     "type": "cards",
+     "start": 38632,
+     "end": 38632,
+     "drawn": [
+      "bonus10"
+     ],
+     "keep": "bonus10",
+     "play": "none",
+     "route": null,
+     "discard": "none",
+     "hand": [
+      "bonus5",
+      "bonus15",
+      "veto",
+      "bonus10",
+      "bonus10"
+     ],
+     "stop": 98717,
+     "why": "More bonus minutes.",
+     "auto": false
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 38637,
+     "end": 39002,
+     "why": "Check Apirana Avenue south of Lintaine for a matching pair of bus stops.",
+     "origin": 98717,
+     "to": 86934,
+     "metres": 506
+    },
+    {
+     "role": "seeker",
+     "type": "walk",
+     "start": 39006,
+     "end": 39075,
+     "why": "The bus shelter and houses match exactly. Continue downhill along Apirana to cover the photo radius.",
+     "origin": 86934,
+     "to": 332104,
+     "metres": 95
+    }
+   ]
+  }
+ ],
+ "players": {
+  "A": "gpt-6.3-astra",
+  "B": "claude-opus-5-5"
+ },
+ "effort": "medium"
+}

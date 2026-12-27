@@ -59,12 +59,15 @@ class StreetRound(CardGame):
     """One round. at holds street spots rather than stops."""
     # kind: (seconds, cards drawn). radar and thermometer share one rising price.
     kinds = {"radar": (300, 2), "thermometer": (300, 2), "photo": (300, 1)}
+    format = FORMAT
 
-    def __init__(self, world, *, deck_seed=0, must_last=None, rate=1.0, bonus_capped=True, hider_timeout=600, timer=time.monotonic):
+    def __init__(self, world, *, deck_seed=0, must_last=None, rate=1.0, bonus_capped=True, start_stop=None, hider_timeout=600, timer=time.monotonic):
         day = DAY_END-HUNT
         super().__init__(world.city, deck_seed=deck_seed, questions=SimpleNamespace(), start=START, hide_seconds=HUNT-START,
                          hunt_seconds=day if must_last is None else min(day, max(1, must_last)), hider_timeout=hider_timeout)
         self.world, self.streets, self.must_last = world, world.streets, must_last
+        if start_stop is not None:
+            self.hub, self.visited = start_stop, [start_stop]
         self.hub_spot = world.stop_spot[self.hub]
         self.at = {"hider": self.hub_spot, "seeker": self.hub_spot}
         self.rate, self.timer = rate, timer
@@ -73,6 +76,11 @@ class StreetRound(CardGame):
         self.busy = dict(self.now)      # when the current journey ends
         self.since = {"hider": None, "seeker": None}
         self.sent = {}                  # photo id: record, for the hider's own photos
+
+    @staticmethod
+    def setup(world, seed, pair):
+        """Later rules set up each pair of rounds differently."""
+        return {}
 
     # ---- the clock: real seconds between a player's calls are game seconds ----
     def enter(self, role):
@@ -169,7 +177,7 @@ class StreetRound(CardGame):
             if not here:
                 raise Illegal("you are not at a stop, so name one")
             stop = f"S{here[0]}"
-        return super().departures(role, stop, after or clock(max(self.now[role], self.busy[role])), route, limit)
+        return super().departures(role, stop, after or clock(max(self.now[role], self.busy[role]) % 86400), route, limit)
 
     def map(self, role, centre="", width_m=1000):
         from .street_map import draw
@@ -211,6 +219,12 @@ class StreetRound(CardGame):
                 **({"could_not_load": failed} if failed else {}), "images": images}
 
     # ---- moving ----
+    def _check_today(self, end):
+        """Later rules pause the clock at night, so an action has to finish by the evening."""
+
+    def _approach(self, path, before):
+        """Later rules let the hider move until the seeker is close. path is [(spot, seconds from now)]."""
+
     def _travelled(self, role, spot, start, end):
         self.at[role], self.busy[role] = spot, end
         out = {"arrive": clock(end), "at": self.spot(spot)}
@@ -237,19 +251,23 @@ class StreetRound(CardGame):
             before = self._begin(role)
             t, dest = self._trip(trip), self.city.stop(to_stop)
             route, head, calls = self.city.trips[t]
-            here = set(self.stops_at(self.at[role]))
-            k = next((i for i, c in enumerate(calls) if c[0] in here and c[3] and c[2] >= before), None)
+            here, day = set(self.stops_at(self.at[role])), before//86400*86400
+            k = next((i for i, c in enumerate(calls) if c[0] in here and c[3] and c[2]+day >= before), None)
             if k is None:
                 raise Illegal(f"that trip does not leave from where you are at or after {clock(before)}")
-            self._check_board(role, route, calls[k][2])
+            self._check_board(role, route, calls[k][2]+day)
             j = next((i for i in range(k+1, len(calls)) if calls[i][0] == dest and calls[i][4]), None)
             if j is None:
                 raise Illegal("that trip does not let you off there after this stop")
             data = dict(trip=f"T{t}", route=route, towards=head, origin=self.at[role], board=calls[k][0], alight=dest,
-                        to=self.world.stop_spot[dest], depart=calls[k][2])
-            if calls[j][1] > self._limit(role):
+                        to=self.world.stop_spot[dest], depart=calls[k][2]+day)
+            end = calls[j][1]+day
+            self._check_today(end)
+            if end > self._limit(role):
                 return self._over_time(role, "ride", before, why, **data)
-            out = self._travelled(role, data["to"], before, calls[j][1])
+            if role == "seeker":
+                self._approach([(data["to"], end-before)], before)
+            out = self._travelled(role, data["to"], before, end)
             self._log(role, "ride", before, why, **data)
             if role == "seeker" and self._caught(data["to"]):
                 self._finish("caught")
@@ -265,6 +283,9 @@ class StreetRound(CardGame):
             path = self.streets.path(here, dest, (self._limit(role)-before)*WALK_MPS+1000)
             if path is None:
                 return self._over_time(role, "walk", before, why, origin=here, to=dest)
+            self._check_today(before+math.ceil(path[-1][1]/WALK_MPS))
+            if role == "seeker":
+                self._approach([(s, metres/WALK_MPS) for s, metres in path], before)
             caught = role == "seeker" and next((k for k, (s, _) in enumerate(path) if self._caught(s)), None)
             if caught not in (None, False):
                 path = path[:caught+1]
@@ -288,9 +309,10 @@ class StreetRound(CardGame):
                 h, m = map(int, str(until).split(":")[:2])
             except ValueError:
                 raise Illegal("until is a clock time such as 10:35") from None
-            end = h*3600+m*60
+            end = before//86400*86400+h*3600+m*60
             if end <= before:
                 raise Illegal(f"it is already {clock(before)}")
+            self._check_today(end)
             if end > self._limit(role):
                 return self._over_time(role, "wait", before, why)
             self.busy[role] = end
@@ -353,7 +375,7 @@ class StreetRound(CardGame):
             return {"hidden_at": self.spot(self.target), "hunt_starts": clock(self.hunt_start), "do": "call wait_for_turn"}
 
     # ---- questions ----
-    def price(self, kind):
+    def price(self, kind, value=None):
         return self.kinds[kind][0]*(1 if kind == "photo" else self.uses["radar"]+self.uses["thermometer"]+1)
 
     def _limits(self):
@@ -368,33 +390,40 @@ class StreetRound(CardGame):
             self._log(role, "start_thermometer", before, why, stop=self.mark)
             return {"thermometer_started_at": self.spot(self.mark)}
 
+    def _away(self, spot):
+        return math.dist(self.streets.xy[spot], self.streets.xy[self.target])
+
+    def _parse(self, kind, value, here):
+        """The question's value, its true answer and anything else worth recording."""
+        if kind == "radar":
+            try:
+                metres = int(float(value))
+            except ValueError:
+                raise Illegal("radar needs a distance in metres") from None
+            if metres < 1:
+                raise Illegal("radar needs a distance in metres")
+            return metres, "yes" if self._away(here) <= metres else "no", {}
+        if kind == "thermometer":
+            if self.mark is None or self.mark == here:
+                raise Illegal("call start_thermometer, travel, then ask")
+            new, old = self._away(here), self._away(self.mark)
+            return self.mark, "warmer" if new < old else "colder" if new > old else "same", {}
+        wanted = str(value or "").strip()[:300]
+        if not wanted:
+            raise Illegal("say what you want a photo of")
+        return wanted, None, {}
+
     def ask(self, role, kind, value="", why=""):
         with self.cv:
             before = self._begin(role)
             if kind not in self.kinds:
                 raise Illegal(f"kinds: {', '.join(self.kinds)}")
             here, xy = self.at[role], self.streets.xy
+            parsed, truth, extra = self._parse(kind, value, here)
             if self.away_from is not None and math.dist(xy[here], xy[self.away_from]) < MOVE_ALONG_M:
                 raise Illegal(f"move_along: your next question must be asked at least {MOVE_ALONG_M} m from where it was played")
-            away = lambda s: math.dist(xy[s], xy[self.target])
-            if kind == "radar":
-                try:
-                    parsed = int(float(value))
-                except ValueError:
-                    raise Illegal("radar needs a distance in metres") from None
-                if parsed < 1:
-                    raise Illegal("radar needs a distance in metres")
-                truth = "yes" if away(here) <= parsed else "no"
-            elif kind == "thermometer":
-                if self.mark is None or self.mark == here:
-                    raise Illegal("call start_thermometer, travel, then ask")
-                parsed = self.mark
-                truth = "warmer" if away(here) < away(parsed) else "colder" if away(here) > away(parsed) else "same"
-            else:
-                parsed, truth = str(value or "").strip()[:300], None
-                if not parsed:
-                    raise Illegal("say what you want a photo of")
-            data, seconds = dict(kind=kind, value=parsed, stop=here), self.price(kind)
+            data, seconds = dict(kind=kind, value=parsed, stop=here, **extra), self.price(kind, extra.get("size", parsed))
+            self._check_today(before+seconds)
             if before+seconds > self.deadline:
                 return self._over_time(role, "ask", before, why, **data)
             self.uses[kind] += 1
@@ -411,7 +440,7 @@ class StreetRound(CardGame):
                 return {"answer": "The hider vetoed this question.", **out}
             if event["answer"] == CANNOT:
                 return {"answer": "No photo came back.", **out}
-            if kind == "photo":
+            if event.get("photo"):
                 return {"answer": "photo", **out, "images": [self.shot(event)]}
             return {"answer": event["answer"], **out}
 
@@ -490,13 +519,16 @@ class StreetRound(CardGame):
         return {**out, "truthful_answer": p["truth"], "do": "call answer"}
 
     # ---- state ----
+    def _prices(self):
+        return {"question_minutes_now": {k: self.price(k)/60 for k in self.kinds}}
+
     def status(self, role):
         with self.cv:
             now = self.now[role]
             out = {"you_are": role, "phase": self.phase, "time": clock(now), "at": self.spot(self.at[role])}
             if self.busy[role] > now:
                 out["travelling_until"] = clock(self.busy[role])
-            out["question_minutes_now"] = {k: self.price(k)/60 for k in self.kinds}
+            out.update(self._prices())
             out.update(self._limits())
             if role == "hider":
                 out.update(hide_by=clock(self.hunt_start), hand=list(self.hand), bonus_minutes_held=self.bonus()//60)
@@ -511,12 +543,19 @@ class StreetRound(CardGame):
                 "from": self.spot(e["stop"]), "answer": e["answer"]}
 
     def result(self):
-        hunt = self.now["seeker"]-self.hunt_start
+        hunt = self.elapsed(self.now["seeker"])
         return {"target": self.target, "target_xy": None if self.target is None else [round(v) for v in self.streets.xy[self.target]],
                 "reason": self.reason, "hunt_seconds": hunt, "bonus_seconds": self.bonus(), "score_seconds": min(hunt+self.bonus(), DAY_END-HUNT) if self.bonus_capped else hunt+self.bonus(),
                 "questions": sum(e["type"] == "ask" and not e.get("incomplete") for e in self.events),
                 "rules": {"deck_seed": self.deck_seed, "must_last": self.must_last, "rate": self.rate,
                           **({"bonus_capped": True} if self.bonus_capped else {})}, "events": self.events}
+
+    # Seconds of hunting so far, and back again. Later rules leave out the nights.
+    def elapsed(self, t):
+        return t-self.hunt_start
+
+    def at_elapsed(self, seconds):
+        return self.hunt_start+seconds
 
     def _finish(self, reason):
         self.now["seeker"] = math.ceil(max(self.now["seeker"], self.busy["seeker"]))
@@ -526,9 +565,10 @@ class StreetRound(CardGame):
 class Duel:
     """Rounds between players A and B. They swap roles each round, and the longer total hide wins."""
 
-    def __init__(self, world, *, rounds=2, seed="game", **options):
+    def __init__(self, world, *, rounds=2, seed="game", game=StreetRound, **options):
         if rounds < 2 or rounds % 2:
             raise ValueError("a game has an even number of rounds")
+        self.game = game
         self.world, self.count, self.seed, self.options = world, rounds, seed, options
         self.rounds, self.told = [], {"A": -1, "B": -1}
         self._start()
@@ -538,7 +578,8 @@ class Duel:
         if n == self.count-1:                         # the last hider can stop once they have won
             mine, theirs = self.total(self.hider(n)), self.total(self.seeker(n))
             must = max(1, theirs-mine+1)
-        self.rounds.append(StreetRound(self.world, deck_seed=zlib.crc32(f"{self.seed}/{n//2}".encode()), must_last=must, **self.options))
+        self.rounds.append(self.game(self.world, deck_seed=zlib.crc32(f"{self.seed}/{n//2}".encode()), must_last=must,
+                                     **self.game.setup(self.world, self.seed, n//2), **self.options))
 
     hider = staticmethod(lambda n: "AB"[n % 2])
     seeker = staticmethod(lambda n: "BA"[n % 2])
@@ -574,15 +615,16 @@ class Duel:
 
     def result(self):
         city = self.world.city
-        return {"format": FORMAT, "city_sha256": city.data["source_sha256"], "date": city.data["date"], "seed": self.seed, "rounds_planned": self.count,
+        return {"format": self.game.format, "city_sha256": city.data["source_sha256"], "date": city.data["date"], "seed": self.seed, "rounds_planned": self.count,
                 "winner": self.winner() if self.over else None, "seconds_hidden": {p: self.total(p) for p in "AB"},
                 "rounds": [r.result() for r in self.rounds]}
 
 
-def replay(world, result):
+def replay(world, result, game=StreetRound):
     """Re-run every action and check positions, clocks, answers and scores. Photos are not fetched."""
-    duel = Duel(world, rounds=result["rounds_planned"], seed=result["seed"], rate=result["rounds"][0]["rules"]["rate"],
-                bonus_capped=result["rounds"][0]["rules"].get("bonus_capped", False))
+    rules = result["rounds"][0]["rules"]
+    duel = Duel(world, rounds=result["rounds_planned"], seed=result["seed"], rate=rules["rate"], game=game,
+                **({"bonus_capped": rules.get("bonus_capped", False)} if game is StreetRound else {}))
     for n, saved in enumerate(result["rounds"]):
         g, events = duel.rounds[n], iter(saved["events"])
         g.world = SimpleNamespace(**{**vars(world), "photos_near": lambda *_: [True]*PHOTOS_MIN})
@@ -604,17 +646,19 @@ def replay(world, result):
             g.now[role] = max(g.now[role], e["start"])
             if kind == "ride": g.ride(role, e["trip"], f"S{e['alight']}", why)
             elif kind == "walk": g.walk(role, ",".join(map(repr, g.streets.xy[e["to"]])), why)
-            elif kind == "wait": g.wait(role, "23:59" if e.get("incomplete") else clock(e["end"]), why)
+            elif kind == "wait": g.wait(role, "23:59" if e.get("incomplete") else clock(e["end"] % 86400), why)
             elif kind == "start_thermometer": g.start_thermometer(role, why)
             elif kind == "lock_in":
-                if e.get("moved"):
+                if e.get("moved") or "zone" in e:
                     g.at["hider"] = e["stop"]
-                g._hide(why, e["start"], **({"moved": True} if e.get("moved") else {}))
+                g._hide(why, e["start"], **{k: e[k] for k in ("moved", "zone") if k in e})
+            elif kind == "take_spot":
+                g.recorded_spot = e["stop"], why, e["auto"]
             elif kind == "ask":
                 want = _Any((e.get("photo"), e.get("crop")))
-                g.ask(role, e["kind"], str(e["value"]), why)
+                g.ask(role, e["kind"], str(e.get("size", e["value"])), why)
         if g.phase != "over":
-            g.now["seeker"] = g.busy["seeker"] = max(g.busy["seeker"], g.hunt_start+saved["hunt_seconds"])
+            g.now["seeker"] = g.busy["seeker"] = max(g.busy["seeker"], g.at_elapsed(saved["hunt_seconds"]))
             g.abandon(saved["reason"])
         if g.result() != saved:
             raise ValueError(f"replay mismatch in round {n+1}")

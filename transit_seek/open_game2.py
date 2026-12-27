@@ -82,6 +82,7 @@ class Questions:
 
 class CardGame(Match):
     kinds = QUESTIONS
+    hand_limit = HAND_LIMIT
 
     def __init__(self, city, *, deck_seed=0, questions=None, **options):
         super().__init__(city, **options)
@@ -249,15 +250,18 @@ class CardGame(Match):
             self.answered.add(p["key"])
             if event["kind"] == "thermometer":
                 self.mark = None
-            drawn = []
-            for _ in range(self.kinds[event["kind"]][1]):
-                if not self.deck:
-                    self.deck, self.spent = self.spent, []
-                    self.random.shuffle(self.deck)
-                if self.deck:
-                    drawn.append(self.deck.pop())
-            self.pending = {"stage": "cards", "event": event, "drawn": drawn}
+            self.pending = {"stage": "cards", "event": event, "drawn": self._draw(self.kinds[event["kind"]][1])}
         self.cv.notify_all()
+
+    def _draw(self, count):
+        drawn = []
+        for _ in range(count):
+            if not self.deck:
+                self.deck, self.spent = self.spent, []
+                self.random.shuffle(self.deck)
+            if self.deck:
+                drawn.append(self.deck.pop())
+        return drawn
 
     # ---- hider, second decision: keep one drawn card, and optionally play one ----
     def _deal(self, keep, play, route, discard, why, auto=False):
@@ -287,8 +291,8 @@ class CardGame(Match):
                 raise Illegal(f"you do not hold {discard}")
             hand.remove(discard)
             spent.append(discard)
-        if len(hand) > HAND_LIMIT:
-            raise Illegal(f"that leaves {len(hand)} cards and the limit is {HAND_LIMIT}. Play one, name one to discard, or keep none")
+        if len(hand) > self.hand_limit:
+            raise Illegal(f"that leaves {len(hand)} cards and the limit is {self.hand_limit}. Play one, name one to discard, or keep none")
         self.hand = hand
         self.spent += spent
         if play == "close_route":

@@ -20,7 +20,9 @@ The Helsinki graph contains 413 stops and 3,387 directed links. The same importe
 
 `datasets/auckland_streets.json.gz` is adapted from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, and is available under the [ODbL](https://opendatacommons.org/licenses/odbl/). It was cut from the BBBike Auckland extract to the polygon in `configs/auckland_isthmus.geojson`.
 
-The street photos in `experiments/open/duels`, `docs/duels.html` and the Auckland film come from [KartaView](https://kartaview.org) contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were cropped by the players and resized. Only photos that KartaView had already blurred for faces and number plates are used. `game.json` records each photo's KartaView number.
+`datasets/auckland_map.json.gz` is the map drawn in the replay page and the film. Its coast, water, parks, railway, roads and suburb names are adapted from a newer copy of the same extract, downloaded on 27 December 2026, under the ODbL. The lines that services follow are adapted from the shapes in the Auckland Transport feed listed above, under CC BY 4.0.
+
+The street photos in `experiments/open/duels`, `docs/duels.html`, `docs/duels-v3.html` and the Auckland film come from [KartaView](https://kartaview.org) contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were cropped by the players and resized. Only photos that KartaView had already blurred for faces and number plates are used. `game.json` records each photo's KartaView number.
 
 ## Scope of review
 

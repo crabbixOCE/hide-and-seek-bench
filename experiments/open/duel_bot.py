@@ -13,7 +13,7 @@ import numpy as np
 
 from transit_seek.open_game import Illegal, WALK_MPS
 from transit_seek.open_game2 import BONUS, HAND_LIMIT
-from transit_seek.open_game3 import CATCH_M, HUNT, PHOTO_M, PHOTOS_MIN, START, START_M, StreetRound
+from transit_seek.open_game3 import CATCH_M, DAY_END, HUNT, PHOTO_M, PHOTOS_MIN, START, START_M, StreetRound
 from transit_seek.open_routes import Routes
 from .duel import GAMES, world
 
@@ -52,10 +52,12 @@ def reachable(g):
 def go(g, goal):
     """One leg of the quickest trip to a street spot."""
     here, now = g.at["seeker"], max(g.now["seeker"], g.busy["seeker"])
+    day = now//86400*86400              # later rules carry on the next morning, on the same timetable
+    now -= day
     direct = now+far(here, [goal])[0]*1.3/WALK_MPS
     d0, d1 = np.hypot(*(STOPS-XY[here]).T), np.hypot(*(STOPS-XY[goal]).T)
     s0 = int(d0.argmin())
-    best, leg = R.arrivals(s0, math.ceil(now+d0[s0]*1.3/WALK_MPS), g.deadline, g.closed)
+    best, leg = R.arrivals(s0, math.ceil(now+d0[s0]*1.3/WALK_MPS), min(g.deadline-day, DAY_END), {r: t-day for r, t in g.closed.items()})
     end = min((s for s in best if d1[s] < 2500), key=lambda s: best[s]+d1[s]*1.3/WALK_MPS, default=None)
     if end is None or best[end]+d1[end]*1.3/WALK_MPS >= direct:
         return g.walk("seeker", ",".join(map(str, XY[goal])))

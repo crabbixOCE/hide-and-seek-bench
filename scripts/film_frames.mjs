@@ -24,7 +24,7 @@ try {
   await run("ready.then(() => 1)");
   const total = await run("TOTAL");
   if (poster) writeFileSync(poster, await shot(+posterAt, "image/png"));
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", FPS, "-i", "-", "-an", "-c:v", "libx264", "-crf", "21", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", FPS, "-i", "-", "-an", "-c:v", "libx264", "-crf", "26", "-preset", "veryslow", "-tune", "animation", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
   const ended = new Promise((done) => ff.on("close", done));
   for (let n = 0; n < total * FPS; n++) if (!ff.stdin.write(await shot(n / FPS, "image/jpeg"))) await new Promise((r) => ff.stdin.once("drain", r));
   ff.stdin.end();

@@ -13,20 +13,25 @@
   <body>
     <canvas id="c" width="1280" height="720"></canvas>
     <script>
-      // One round as a film. frame(t) draws the moment t seconds in, so frames can be captured in any order.
+      // A whole game as a film. frame(t) draws the moment t seconds in, so frames can be captured in any order.
       const D = /*DATA*/null,
-        G = D.round,
+        ROUNDS = D.rounds.map((g) => ({ ...g, events: g.events.filter((e) => e.part !== 0) })),
         X = document.getElementById("c").getContext("2d");
+      let G = ROUNDS[0];                      // the round on screen
       const W = 1280, H = 720, PANEL = 400, MW = W - PANEL, MAP_H = 566;
-      const INK = "#1c2423", MUTE = "#63706d", LINE = "#d8dedb", SEEK = "#c2481f", HIDE = "#1668a8", GROUND = "#eef0ed", ROAD = "#cdd5d1", SHUT = "#8a5a00";
+      const INK = "#1c2423", MUTE = "#63706d", LINE = "#d8dedb", SEEK = "#c2481f", HIDE = "#1668a8", SHUT = "#8a5a00";
+      const MAP = { land: "#f0f1ec", park: "#d9e6d0", water: "#c3d9e6", road: "#ffffff", edge: "#c9cfca", rail: "#7d8785", halo: "#f6f7f3e6", suburb: "#46524f", street: "#7b8683" };
       const nice = (m) => ({ "claude-opus-5-5": "Opus 5.5", "gpt-6.3-astra": "GPT-6.3 Astra", "gemini-4-neon": "Gemini 4 Neon" })[m] || m;
       const CARD = { bonus5: "+5 min", bonus10: "+10 min", bonus15: "+15 min", veto: "Veto", close_route: "Close a route", move_along: "Move along" };
-      const T = (s) => String((s / 3600) | 0).padStart(2, 0) + ":" + String(((s / 60) | 0) % 60).padStart(2, 0);
+      const DAY = 86400;
+      const T = (s) => String(((s % DAY) / 3600) | 0).padStart(2, 0) + ":" + String(((s / 60) | 0) % 60).padStart(2, 0);
+      const hunted = (t) => Math.floor(t / DAY) * 39600 + (t % DAY) - G.hunt_start;         // the clock stops from 20:00 to 09:00
       const dur = (s) => { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${(m / 60) | 0}h ${String(m % 60).padStart(2, 0)}m`; };
       const km = (m) => (m < 1000 ? Math.round(m) + " m" : +(m / 1000).toFixed(1) + " km");
       const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
       const mix = (a, b, u) => a + (b - a) * u;
       const font = (size, weight = 400) => (X.font = `${weight} ${size}px Lato, system-ui, sans-serif`);
+      const SAID = 0.48;                      // how far into a question the answer appears
       const hand = (e) => (e.type == "cards" ? e.hand : null);
 
       function wrap(text, width, max = 9) {
@@ -55,35 +60,53 @@
         if (stroke) { X.strokeStyle = stroke; X.lineWidth = 1; X.stroke(); }
       };
 
+      const place = (n = "") => (n.startsWith("near ") ? n : "at " + n), to = (n) => (n.startsWith("near ") ? "to a spot " : "to ") + n;
+      /*RULED_OUT*/
+      /*BASEMAP*/
+      const BASE = makeBase(D.base);
+
       // ---- what happens in each scene ----
       function words(e) {
-        if (e.type == "ride") return `Takes route ${e.route} to ${e.name}`;
-        if (e.type == "walk") return `Walks ${km(e.metres)} to ${e.name}`;
+        if (e.type == "ride") return `Takes route ${e.route} ${to(e.name)}`;
+        if (e.type == "walk") return e.part == 1 ? "Walks into the zone" : `Walks ${e.part ? "on " : ""}${km(e.metres)} ${to(e.name)}`;
         if (e.type == "wait") return `Waits until ${T(e.end)}`;
-        if (e.type == "lock_in") return `Hides ${e.name.startsWith("near ") ? "" : "at "}${e.name}`;
+        if (e.type == "lock_in") return `Picks a zone around ${e.name}`;
+        if (e.type == "take_spot") return `The seeker is in the zone, so picks an exact spot: ${e.name}`;
         if (e.type == "start_thermometer") return "Marks this spot, to compare later";
-        if (e.type == "reply") return { veto: "Vetoes the question", send: "Picks a photo to send" }[e.choice] || "Answers";
+        if (e.type == "reply") return { veto: "Spends a veto card. The question gets no answer", send: "Picks a photo to send", none: "Says there is no photo of that" }[e.choice] || "Answers";
         if (e.type == "cards") {
-          if (e.play == "close_route") return `Closes route ${e.route} for 30 minutes`;
-          if (e.play == "move_along") return "Makes the seeker move 1 km before asking again";
-          return `Keeps a card: ${CARD[e.keep]}`;
+          const kept = e.keep == "none" ? "Keeps no card" : `Keeps ${CARD[e.keep]}`;
+          if (e.play == "close_route") return `${kept}. Plays Close a route: no route ${e.route} for 30 minutes`;
+          if (e.play == "move_along") return `${kept}. Plays Move along: the seeker must go 1 km before asking again`;
+          return kept;
         }
-        return { radar: `“Are you within ${km(e.value)} of me?”`, thermometer: "“Am I closer than before?”", photo: `“${e.value}”` }[e.kind];
+        return { radar: `“Are you within ${km(e.value)} of me, ${place(e.name)}?”`, thermometer: `“Am I closer here, ${place(e.name)}, than I was ${place(e.then)}?”`, photo: `“Send a photo of ${D.menu.photo[e.value]}”` }[e.kind];
       }
-      const keepScene = (e) => !(e.type == "cards" && e.keep == "none" && e.play == "none") && !(e.type == "wait") && !(e.type == "reply" && e.choice == "answer");
-      const INTRO = 5, OUTRO = 7;
-      const scenes = [];
-      let clock = INTRO;
-      G.events.forEach((e, i) => {
-        if (!keepScene(e)) return;
-        const read = (words(e).length * 0.6 + (e.why || "").length) / 27 + 0.6;
-        const least = { ride: 3, walk: 2.2, ask: 3.2, reply: e.choice == "send" ? 5 : 2.4, cards: 1.7, lock_in: 2.4, start_thermometer: 2 }[e.type] || 2;
-        const last = i == G.events.length - 1;
-        const long = Math.max(least, Math.min(read, 6)) + (last ? 1 : 0);
-        scenes.push({ e, i, from: clock, long });
-        clock += long;
+      // Each round shows the turns in its cut. A cut entry is a turn's number, or [first, last] to run through several at once,
+      // with an optional caption and the number of the turn whose reason to print. Turns left out still move the pieces and count as known. Without a cut, every big turn is shown.
+      const LEAD = 0.7, BLEND = 0.2;            // seconds to run through skipped moves, and to fade from one shot to the next
+      const TITLE = 2.8, CARD_TIME = 1.4, FOUND = 2.4, OUTRO = 5;
+      const big = (e) => !(e.type == "cards" && e.keep == "none" && e.play == "none") && !["wait", "start_thermometer"].includes(e.type) && !(e.type == "reply" && e.choice == "answer") && !(e.type == "walk" && e.metres < 700);
+      const parts = [{ kind: "title", from: 0, long: TITLE }];
+      let clock = TITLE;
+      const push = (part) => { parts.push({ ...part, from: clock }); clock += part.long; };
+      ROUNDS.forEach((g, r) => {
+        const last = g.events.length - 1;
+        let shownTo = 0;
+        push({ kind: "card", g, r, long: CARD_TIME });
+        for (const entry of D.cuts?.[r] || g.events.filter((e, i) => big(e) || i == last).map((e) => e.n)) {
+          const [a, b, say, because] = [entry].flat(), end = typeof b == "number" ? b : a;
+          const picked = g.events.map((e, i) => i).filter((i) => g.events[i].n >= a && g.events[i].n <= end);
+          const i = picked.at(-1), first = picked[0], e = g.events[i];
+          const many = i > first, metres = g.events.slice(first, i + 1).reduce((t, q) => t + (q.type == "walk" ? q.metres : 0), 0);
+          const long = many ? Math.min(5.5, 1.7 + 0.18 * (i - first)) : { ride: 1.7, walk: 1.6, lock_in: 1.8, take_spot: 2.3, reply: e.choice == "send" ? 2 : 1.5, cards: e.play == "none" ? 1.1 : 1.6, ask: e.kind == "photo" ? 1.3 : 2 }[e.type] || 1.5;
+          const lead = g.events.slice(shownTo, first).some((q) => q.path) ? LEAD : 0;
+          shownTo = i + 1;
+          push({ kind: "scene", lead, g, r, e, i, first, many, metres, say, why: (g.events.find((q) => q.n == because) || (e.type == "cards" ? e : g.events[first])).why || e.why, long: lead + long + (i == last || (many && e.start < g.hunt_start) ? 0.8 : 0) });
+        }
+        push({ kind: "found", g, r, long: FOUND });
       });
-      const TOTAL = clock + OUTRO;
+      const TOTAL = clock + OUTRO, scenes = parts.filter((p) => p.kind == "scene");
 
       // ---- where everyone is ----
       const lengths = new Map();
@@ -98,29 +121,31 @@
         const v = (d - L[i - 1]) / (L[i] - L[i - 1] || 1);
         return { at: [mix(path[i - 1][0], path[i][0], v), mix(path[i - 1][1], path[i][1], v)], n: i };
       };
-      const hideout = G.events.find((e) => e.type == "lock_in").xy;
-      const view = scenes.map(({ e, i }) => {
-        let seeker = G.start, hider = G.start;
-        G.events.slice(0, i).forEach((p) => {
+      const same = (a, b) => a.join() == b.join();
+      for (const c of scenes) {
+        const { g, e, i, first } = c, moves = g.events.slice(first, i + 1).filter((q) => q.path);
+        let seeker = g.start, hider = g.start;
+        g.events.slice(0, first).forEach((p) => {
           if (p.path) p.role == "seeker" ? (seeker = p.path.at(-1)) : (hider = p.path.at(-1));
         });
-        const pts = e.role == "hider" && e.start < G.hunt_start ? [hider] : [seeker];
-        const gap = Math.hypot(seeker[0] - hideout[0], seeker[1] - hideout[1]);
-        if (e.start >= G.hunt_start && !(e.type == "walk" && gap > 3 * e.metres)) pts.push(hideout);     // a short walk far away fills the frame
-        if (e.path) pts.push(...e.path);
-        if (e.type == "lock_in") pts.push(e.xy);
+        const pts = e.role == "hider" && e.start < g.hunt_start ? [hider] : [seeker];
+        const gap = Math.hypot(seeker[0] - g.zone[0], seeker[1] - g.zone[1]), reach = moves.reduce((t, q) => Math.max(t, ...q.path.map((p) => Math.hypot(p[0] - seeker[0], p[1] - seeker[1]))), 0);
+        if (e.start >= g.hunt_start && !(moves.length && gap > 2.2 * reach)) pts.push(g.zone);     // a short walk far away fills the frame
+        moves.forEach((q) => pts.push(...q.path));
+        if (e.type == "lock_in" || e.type == "take_spot") pts.push([g.zone[0] - 450, g.zone[1] - 450], [g.zone[0] + 450, g.zone[1] + 450]);
         if (e.kind == "thermometer") pts.push(e.mark);
+        if (e.kind == "radar") for (const s of [-1, 1]) pts.push([0, 1].map((a) => clamp(e.xy[a] + s * e.value, D.box[a], D.box[a + 2])));     // the whole circle, or as much as the city fills
         const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-        let w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+        const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
         const pad = Math.max(350, Math.max(w, h) * 0.16);
-        const z = Math.min(MW / (w + 2 * pad), MAP_H / (h + 2 * pad));
-        return [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2, Math.log(z)];
-      });
+        c.cam = [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2, Math.log(Math.min(MW / (w + 2 * pad), MAP_H / (h + 2 * pad)))];
+      }
+      scenes.forEach((c, n) => { c.last = scenes[n - 1]?.g == c.g ? scenes[n - 1] : c; c.before = c.last.cam; });
 
       const photos = {};
       const ready = Promise.all([
         document.fonts.ready,
-        ...G.events.filter((e) => e.photo).map((e) => new Promise((done) => {
+        ...ROUNDS.flatMap((g) => g.events).filter((e) => e.photo).map((e) => new Promise((done) => {
           const im = (photos[e.photo] = new Image());
           im.onload = done;
           im.src = e.photo;
@@ -128,22 +153,22 @@
       ]);
 
       // ---- drawing ----
-      function map(cam) {
-        const z = Math.exp(cam[2]), P = (p) => [(p[0] - cam[0]) * z + MW / 2, MAP_H / 2 - (p[1] - cam[1]) * z + 0];
-        X.fillStyle = GROUND;
-        X.fillRect(0, 0, W, H);
-        X.lineJoin = X.lineCap = "round";
-        X.strokeStyle = ROAD;
-        const span = [cam[0] - MW / z, cam[0] + MW / z, cam[1] - MAP_H / z, cam[1] + MAP_H / z];
-        for (const [w, pts] of D.roads) {
-          if (w < 2 && z < 0.12) continue;
-          if (!pts.some((p) => p[0] > span[0] && p[0] < span[1] && p[1] > span[2] && p[1] < span[3])) continue;
-          X.lineWidth = Math.max(0.8, w * Math.min(2, z * 14));
-          X.beginPath();
-          pts.forEach((p, n) => (n ? X.lineTo(...P(p)) : X.moveTo(...P(p))));
-          X.stroke();
-        }
-        return P;
+      const FAMILY = "Lato, system-ui, sans-serif";
+      // Names that keep clear of where the pieces end up.
+      const named = (c) => (c.names ||= (() => {
+        const z = Math.exp(c.cam[2]), P = (p) => [(p[0] - c.cam[0]) * z + MW / 2, MAP_H / 2 - (p[1] - c.cam[1]) * z];
+        const past = c.g.events.slice(0, c.i + 1), last = (role) => past.findLast((q) => q.role == role && q.path)?.path.at(-1) || c.g.start;
+        const zoned = past.some((q) => q.type == "lock_in"), fixed = past.findLast((q) => q.type == "take_spot"), avoid = [];
+        const [hx, hy] = P(fixed ? fixed.xy : zoned ? c.g.zone : last("hider"));
+        avoid.push(zoned && !fixed ? { x: hx, y: hy, a: 115, b: 14 } : { x: hx + 45, y: hy, a: 65, b: 16 });
+        if (c.e.start >= c.g.hunt_start) { const [x, y] = P(last("seeker")); avoid.push({ x: x + 45, y, a: 65, b: 16 }); }
+        answered(c.i, c.g).forEach((q) => { const [x, y] = P(q.xy); avoid.push({ x, y, a: 16, b: 16 }); });
+        return baseNames(X, BASE, { cam: [c.cam[0], c.cam[1], z], w: MW, h: MAP_H, family: FAMILY, avoid });
+      })());
+      function map(cam, w = MW, h = MAP_H) {
+        const z = Math.exp(cam[2]);
+        drawBase(X, BASE, { cam: [cam[0], cam[1], z], w, h, ink: MAP });
+        return (p) => [(p[0] - cam[0]) * z + w / 2, h / 2 - (p[1] - cam[1]) * z];
       }
       function trail(P, path, u, color, width, dashed) {
         const { at, n } = along(path, u);
@@ -157,7 +182,7 @@
         X.setLineDash([]);
         return at;
       }
-      function mark(p, color, letter, label) {
+      function mark(p, color, letter, label, left) {
         X.beginPath();
         X.arc(...p, 15, 0, 7);
         X.fillStyle = color;
@@ -169,7 +194,7 @@
         write(letter, p[0], p[1] + 5.5, "#fff", "center");
         if (!label) return;
         font(15, 700);
-        const w = X.measureText(label).width + 16, right = p[0] + 24 + w < MW - 8;
+        const w = X.measureText(label).width + 16, right = !left && p[0] + 24 + w < MW - 8;
         const x = right ? p[0] + 22 : p[0] - 22 - w;
         box(x, p[1] - 13, w, 26, 6, "#ffffffee");
         write(label, x + 8, p[1] + 5.5, color);
@@ -179,41 +204,69 @@
         return [x + (w - im.width * s) / 2, y + (h - im.height * s) / 2, im.width * s, im.height * s];
       }
 
-      function panel(n, u) {
-        const { e, i } = scenes[n], x = MW + 24, w = PANEL - 48;
+      // The clock and, for a run of turns, how far along each one is.
+      // Moves left out of the cut are run through quickly first, so nobody jumps across the map.
+      function progress(c, u) {
+        const { g, e, i, first, many, lead, last, s } = c, from = g.events[first].start, w = clamp(u / (many ? 0.92 : 0.75)), v = many ? mix(w, ease(w), 0.3) : ease(w);
+        const then = last == c ? from : last.e.end, share = (q, now) => clamp((now - q.start) / (q.end - q.start || 1));
+        if (s < lead) {
+          const now = mix(then, from, ease(s / lead));
+          return { now, part: (q, k) => (k <= last.i ? 1 : k < first ? share(q, now) : 0) };
+        }
+        const now = many || e.path || e.type == "ask" ? mix(from, e.end, v) : e.end;
+        return { now: lead ? now : mix(then, now, ease(s / 0.4)), part: (q, k) => (k < first ? 1 : many ? share(q, now) : v) };
+      }
+      function panel(c, u) {
+        const { e, i, r } = c, x = MW + 24, w = PANEL - 48;
         X.fillStyle = "#fff";
         X.fillRect(MW, 0, PANEL, H);
         X.fillStyle = LINE;
         X.fillRect(MW, 0, 1, H);
         const hunting = e.start >= G.hunt_start;
-        const now = mix(e.start, e.end, e.type == "ask" || e.path ? ease(u / 0.75) : 1);
+        const { now } = progress(c, u);
         font(60, 900);
         write(T(now), x, 72);
         font(17, 700);
-        write(hunting ? `Hunting for ${dur(now - G.hunt_start)}` : "The hider gets a head start", x, 100, MUTE);
+        write(`Round ${r + 1} of ${ROUNDS.length}`, x + w, 45, INK, "right");
+        if (r) write(`To beat: ${dur(ROUNDS[r - 1].score_seconds)}`, x + w, 69, MUTE, "right");
+        font(17, 700);
+        write(hunting ? `${now >= DAY ? `Day ${((now / DAY) | 0) + 1}. ` : ""}Hunting for ${dur(hunted(now))}` : "The hider has until 09:00", x, 100, MUTE);
         font(17, 700);
         [["seeker", SEEK, "Seeker"], ["hider", HIDE, "Hider"]].forEach(([r, c, label], k) => {
           X.beginPath(); X.arc(x + 7, 131 + k * 26, 7, 0, 7); X.fillStyle = c; X.fill();
           write(`${label}: ${nice(G[r])}`, x + 24, 137 + k * 26, INK);
         });
         // what the seeker has learned
-        const known = G.events.slice(0, i + 1).filter((q) => q.type == "ask" && (q != e || (u > 0.62 && q.kind != "photo")));
+        const known = G.events.slice(0, i + 1).filter((q) => q.type == "ask" && (q != e || (u > SAID && q.kind != "photo" && q.answer != "veto")));
         let y = 206;
         font(15, 700);
         write("What the seeker knows", x, y, MUTE);
         y += 26;
-        const facts = known.filter((q) => q.kind != "photo").slice(-5);
-        if (!facts.length) { font(17); write("Nothing yet", x, y, INK); y += 26; }
-        for (const q of facts) {
+        // An answer keeps the number it has on the map. The newest ones that fit are listed.
+        const pins = answered(i), lines = (q) => {
           font(17);
-          const said = { yes: "yes", no: "no", warmer: "yes", colder: "no", same: "no", veto: "vetoed" }[q.answer] || q.answer;
-          write(q.kind == "radar" ? `Within ${km(q.value)}?` : `Closer after moving ${km(Math.hypot(q.xy[0] - q.mark[0], q.xy[1] - q.mark[1]))}?`, x, y);
+          const n = pins.indexOf(q) + 1;
+          return wrap((n ? `${n}. ` : "") + (q.kind == "photo" ? `Photo of ${q.value}` : q.kind == "radar" ? `Within ${km(q.value)} of ${q.name.replace(/^near /, "")}` : `Closer to ${q.name.replace(/^near /, "")} than ${q.then.replace(/^near /, "")}`), w - 62, 2);
+        };
+        const facts = [];
+        let rows = 0;
+        for (const q of known.filter((q, k) => (q.kind != "photo" || q.answer == "none" || q.answer == "veto") && !known.slice(k + 1).some((p) => p.kind == q.kind && (p.size || p.value) == (q.size || q.value))).reverse()) {
+          const l = lines(q);
+          if (rows + l.length > 6) break;
+          rows += l.length;
+          facts.unshift([q, l]);
+        }
+        if (!facts.length) { font(17); write("Nothing yet", x, y, INK); }
+        for (const [q, l] of facts) {
+          font(17);
+          const said = { yes: "yes", no: "no", warmer: "yes", colder: "no", same: "no", veto: "vetoed", none: "none" }[q.answer] || q.answer;
+          l.forEach((s, k) => write(s, x, y + k * 23));
           font(17, 900);
           write(said, x + w, y, said == "yes" ? "#1f7a4d" : said == "no" ? SEEK : MUTE, "right");
-          y += 26;
+          y += 23 * l.length + 3;
         }
         // photos so far
-        const seen = known.filter((q) => q.photo && q != e && !(e.type == "reply" && q == ask(i) && u < 0.8)).slice(-2).reverse();
+        const seen = known.filter((q) => q.photo && q != e && !(e.type == "reply" && q == ask(i) && u < 0.86)).slice(-2).reverse();
         y = 380;
         seen.forEach((q, k) => {
           const im = photos[q.photo], h = 108, ww = w / 2 - 6, xx = x + k * (ww + 12);
@@ -242,49 +295,163 @@
           cx += cw + 8;
         });
         const shut = G.events.slice(0, i + 1).filter((q) => q.play == "close_route" && q.start + 1800 > now && q.start <= now).at(-1);
-        if (shut) { font(15, 700); write(`Route ${shut.route} closed until ${T(shut.start + 1800)}`, x, 640, SHUT); }
+        if (shut) { font(15, 700); write(`Route ${shut.route} closed until ${T(shut.start + 1800)}`, x, 668, SHUT); }
       }
+      const answered = (i, g = G) => g.events.slice(0, i + 1).filter((q) => ["yes", "no", "warmer", "colder"].includes(q.answer));
       const ask = (i) => G.events.slice(0, i).findLast((q) => q.type == "ask");
 
-      function caption(e, u) {
-        const color = e.role == "hider" ? HIDE : SEEK, photo = e.kind == "photo";
+      function caption(c, u) {
+        const { e, g, first, many, metres, say } = c, rides = g.events.slice(first, c.i + 1).filter((q) => q.type == "ride");
+        const title = say || (many ? (rides.length ? `Takes ${rides.map((q) => q.route).join(", then ")} ${to(e.name)}` : `Walks ${km(metres)} of streets`) : words(e));
+        const color = e.role == "hider" ? HIDE : SEEK;
         X.fillStyle = "#fff";
         X.fillRect(0, MAP_H, MW, H - MAP_H);
         X.fillStyle = color;
         X.fillRect(0, MAP_H, 6, H - MAP_H);
-        X.globalAlpha = ease(u * 6);
         font(16, 700);
         write(`${nice(G[e.role])}, ${e.role}`, 30, MAP_H + 31, color);
         font(24, 900);
         let y = MAP_H + 62;
-        for (const l of wrap(photo ? "Asks for: " + words(e) : words(e), MW - 60, 2)) { write(l, 30, y); y += 29; }
+        for (const l of wrap(title, MW - 60, 2)) { write(l, 30, y); y += 29; }
         font(19);
-        for (const l of wrap(e.why, MW - 60, y > MAP_H + 100 ? 1 : 2)) { write(l, 30, y + 1, MUTE); y += 25; }
+        for (const l of wrap(c.why, MW - 60, y > MAP_H + 100 ? 1 : 2)) { write(l, 30, y + 1, MUTE); y += 25; }
         X.globalAlpha = 1;
       }
 
-      function scene(n, u, t) {
-        const { e, i, long } = scenes[n];
-        const slide = ease((t - scenes[n].from) / 0.9), prev = view[Math.max(0, n - 1)];
-        const P = map(view[n].map((v, k) => mix(prev[k], v, slide)));
+      // The menu a question was picked from, and what it costs.
+      function menu(e, u) {
+        const all = { photo: Object.keys(D.menu.photo), radar: D.menu.radar, thermometer: D.menu.thermometer }[e.kind], pick = e.size || e.value;
+        X.globalAlpha = Math.min(ease(u * 8), 1 - ease((u - (e.kind == "photo" ? 0.86 : 0.36)) * 9));
+        if (X.globalAlpha < 0.01) return void (X.globalAlpha = 1);
+        const tall = e.kind == "photo" ? 150 : 108, y0 = MAP_H - tall - 18;
+        X.shadowColor = "#0003"; X.shadowBlur = 18;
+        box(24, y0, MW - 48, tall, 12, "#fff");
+        X.shadowBlur = 0;
+        font(17, 700);
+        write({ photo: "Photo menu", radar: "Radar menu: within", thermometer: "Thermometer menu: closer, after moving" }[e.kind], 46, y0 + 32, MUTE);
+        const n = D.menu.draws[e.kind], times = ["", "", ", twice", ", three times"][e.nth] ?? `, ${e.nth} times`;
+        write(`${e.nth > 1 ? "Vetoed before, so the" : "The"} hider draws ${n}${n == 1 ? " card" : " cards"}${times}`, MW - 46, y0 + 32, SEEK, "right");
+        let x = 46, y = y0 + 50;
+        const gone = new Set(G.events.slice(0, G.events.indexOf(e)).filter((q) => q.type == "ask" && q.answer != "veto").map((q) => `${q.kind} ${q.size || q.value}`));
+        for (const v of all) {
+          const off = gone.has(`${e.kind} ${v}`), label = e.kind == "photo" ? v : km(v), on = v == pick && u > 0.12;
+          font(18, on ? 900 : 400);
+          const w = X.measureText(label).width + 26;
+          if (x + w > MW - 46) { x = 46; y += 44; }
+          box(x, y, w, 34, 7, on ? SEEK : "#fff", on ? SEEK : LINE);
+          write(label, x + 13, y + 23, on ? "#fff" : off ? "#a3ada9" : INK);
+          if (off) { X.fillStyle = "#a3ada9"; X.fillRect(x + 9, y + 17, w - 18, 1.5); }
+          x += w + 9;
+        }
+        X.globalAlpha = 1;
+      }
+      const tile = (x, y, label, on, note) => {
+        X.shadowColor = "#0003"; X.shadowBlur = 14;
+        box(x, y, 168, 96, 10, "#fff");
+        X.shadowBlur = 0;
+        X.lineWidth = 3;
+        X.strokeStyle = on ? HIDE : LINE;
+        X.stroke();
+        font(21, 900);
+        write(label, x + 84, y + 46, on ? HIDE : INK, "center");
+        font(15, 700);
+        write(note, x + 84, y + 74, MUTE, "center");
+      };
+      // Cards drawn for an answer, or for all the draws of a question asked again. Each draw keeps one at most.
+      function draws({ first, i }, s) {
+        const turns = G.events.slice(first, i + 1), cards = turns.flatMap((e) => e.drawn.map((c, k) => [c, k == e.drawn.indexOf(e.keep)]));
+        const n = cards.length, x0 = MW / 2 - (n * 186 - 18) / 2, y = 60, decided = ease((s - 0.45) * 5);
+        X.globalAlpha = ease(s * 4);
+        const q = ask(first), nth = G.events.slice(G.events.indexOf(q), i + 1).filter((x) => x.type == "cards").length, each = `${turns[0].drawn.length} ${turns[0].drawn.length == 1 ? "card" : "cards"}`;
+        const say = turns.length > 1 ? `Asked ${q.nth} times, so draws ${each} ${q.nth} times` : `${q.nth > 1 ? `Asked ${q.nth} times, draw ${nth} of ${q.nth}: draws` : "Draws"} ${each}, may keep one`;
+        font(20, 900);
+        const w = X.measureText(say).width + 32;
+        box(MW / 2 - w / 2, 14, w, 34, 8, HIDE);
+        write(say, MW / 2, 38, "#fff", "center");
+        cards.forEach(([c, kept], k) => {
+          X.globalAlpha = ease(s * 7 - k * 0.6) * (kept ? 1 : 1 - 0.68 * decided);
+          tile(x0 + k * 186, y, CARD[c], kept && decided > 0.5, decided < 0.5 ? "" : kept ? "Kept" : "Thrown away");
+        });
+        X.globalAlpha = 1;
+      }
+      function veto(i, s) {
+        const q = ask(i);
+        X.globalAlpha = ease(s * 4);
+        tile(MW / 2 - 84, 60, "Veto", true, "Card spent");
+        const say = `No answer. If this is asked again, the hider draws ${["", "twice", "three times", "four times"][q.nth] || "even more"}`;
+        font(20, 900);
+        const w = X.measureText(say).width + 32;
+        box(MW / 2 - w / 2, 172, w, 36, 8, HIDE);
+        write(say, MW / 2, 197, "#fff", "center");
+        X.globalAlpha = 1;
+      }
+
+      // The hour the hider has to pick a zone.
+      const HOUR = 3600;
+      function countdown(left) {
+        const w = 240, x = 18, y = 18, mid = x + w / 2, color = left < 600 ? SEEK : HIDE;
+        X.shadowColor = "#0003"; X.shadowBlur = 18;
+        box(x, y, w, 104, 12, "#fff");
+        X.shadowBlur = 0;
+        font(16, 700);
+        write("Time left to hide", mid, y + 26, MUTE, "center");
+        font(46, 900);
+        const s = Math.max(0, Math.round(left)), text = `${String((s / 60) | 0).padStart(2, 0)}:${String(s % 60).padStart(2, 0)}`;
+        const digit = X.measureText("0").width, colon = X.measureText(":").width;      // fixed columns, so the figures do not jitter
+        let at = mid - (digit * 4 + colon) / 2;
+        for (const ch of text) { const wide = ch == ":" ? colon : digit; write(ch, at + wide / 2, y + 71, color, "center"); at += wide; }
+        box(x + 24, y + 84, w - 48, 8, 4, "#e3e8e5");
+        box(x + 24, y + 84, Math.max(8, (w - 48) * clamp(left / HOUR)), 8, 4, color);
+      }
+      function scene(c, u, at) {
+        c.s = at;
+        const { e, i, first, long, lead } = c, { part } = progress(c, u), s = Math.max(0, at - lead);
+        const slide = ease(at / 0.6), cam = c.cam.map((v, k) => mix(c.before[k], v, slide)), P = map(cam);
         X.save();
         X.beginPath();
         X.rect(0, 0, MW, MAP_H);
         X.clip();
+        const z = Math.exp(cam[2]), shown = e.type == "ask" && u < SAID ? i : i + 1;
+        // A walk under way has only ruled out the streets covered so far.
+        const sofar = G.events.slice(0, shown).flatMap((q, k) => {
+          const v = q.path ? part(q, k) : 1;
+          if (v >= 1) return [q];
+          if (v <= 0) return [];
+          const { at, n } = along(q.path, v);
+          return [{ ...q, path: [...q.path.slice(0, n), at] }];
+        });
+        const told = e.start >= G.hunt_start && shadeRuledOut(X, { P, z, w: MW, h: MAP_H, r: 1, past: sofar, start: G.start, zone: G.zone, menu: D.menu, told: "all", color: "rgba(28,36,35,.26)" });
+        const still = same(c.cam, c.before);
+        [[c.last, still ? 0 : 1 - slide * 2], [c, still ? 1 : slide * 2 - 1]].forEach(([at, alpha]) => {
+          if (alpha <= 0) return;
+          X.globalAlpha = alpha;
+          writeNames(X, named(at), P, MAP);
+          X.globalAlpha = 1;
+        });
         let seeker = G.start, hider = G.start;
-        G.events.slice(0, i + 1).forEach((q) => {
-          const mine = q == e, color = q.role == "hider" ? HIDE : SEEK;
-          if (q.path) {
+        G.events.slice(0, i + 1).forEach((q, k) => {
+          const mine = k >= first, color = q.role == "hider" ? HIDE : SEEK;
+          if (q.path && part(q, k) > 0) {
             const old = q.role == "hider" && e.start >= G.hunt_start;
             X.globalAlpha = mine ? 1 : old ? 0.25 : 0.45;
-            const at = trail(P, q.path, mine ? ease(u / 0.75) : 1, color, mine ? 5 : 3, q.type == "walk");
+            const at = trail(P, q.path, part(q, k), color, mine ? 5 : 3, q.type == "walk");
             X.globalAlpha = 1;
             q.role == "hider" ? (hider = at) : (seeker = at);
           }
-          if (q.type == "lock_in") hider = q.xy;
+          if (q.type == "lock_in" || q.type == "take_spot") hider = q.xy;
         });
+        const zoned = G.events.slice(0, i + 1).some((q) => q.type == "lock_in"), fixed = G.events.slice(0, i + 1).some((q) => q.type == "take_spot");
+        if (zoned) {
+          X.beginPath();
+          X.arc(...P(G.zone), D.menu.zone_m * z * (e.type == "lock_in" ? ease(u * 3) : 1), 0, 7);
+          X.fillStyle = "#1668a81c";
+          X.fill();
+          X.strokeStyle = HIDE;
+          X.lineWidth = 2;
+          X.stroke();
+        }
         if (e.kind == "radar") {
-          const R = e.value * Math.exp(view[n][2]), g = ease(u / 0.5), done = u > 0.62, yes = e.answer == "yes";
+          const R = e.value * z, g = ease(u / 0.42), done = u > SAID, yes = e.answer == "yes";
           X.beginPath();
           X.arc(...P(e.xy), R * g, 0, 7);
           X.fillStyle = done && e.answer != "veto" ? (yes ? "#1f7a4d22" : "#c2481f26") : "#63706d14";
@@ -293,24 +460,43 @@
           X.lineWidth = 2.5;
           X.stroke();
         }
+        answered(i).forEach((q, k) => q != e && mark(P(q.xy), MUTE, k + 1));
         if (e.kind == "thermometer") mark(P(e.mark), MUTE, "T", "Earlier");
-        mark(P(hider), HIDE, "H", nice(G.hider));
-        if (e.start >= G.hunt_start) mark(P(seeker), SEEK, "S", nice(G.seeker));
-        const said = e.type == "ask" && e.kind != "photo" && u > 0.62 ? { yes: "Yes", no: "No", warmer: "Yes, closer", colder: "No, further", same: "The same", veto: "Vetoed" }[e.answer] : null;
+        const [hx, hy] = P(hider), [sx, sy] = P(seeker), touching = e.start >= G.hunt_start && Math.abs(hy - sy) < 28 && Math.abs(hx - sx) < 170;
+        if (!zoned || fixed) mark([hx, hy], HIDE, "H", nice(G.hider), touching && hx <= sx);
+        else {
+          font(15, 700);
+          const p = P(G.zone), label = `${nice(G.hider)} is somewhere in here`, w = X.measureText(label).width + 16;
+          p[0] = clamp(p[0], w / 2 + 8, MW - w / 2 - 8);
+          box(p[0] - w / 2, p[1] - 13, w, 26, 6, "#ffffffee");
+          write(label, p[0], p[1] + 5.5, HIDE, "center");
+        }
+        if (e.start >= G.hunt_start) mark([sx, sy], SEEK, "S", nice(G.seeker), touching && (!zoned || fixed) && hx > sx);
+        if (e.start < G.hunt_start) countdown(G.hunt_start - progress(c, u).now);
+        const said = e.type == "ask" && e.kind != "photo" && e.answer != "veto" && u > SAID ? { yes: "Yes", no: "No", warmer: "Yes, closer", colder: "No, further", same: "The same", veto: "Vetoed" }[e.answer] : null;
         if (said) {
           font(54, 900);
-          const w = X.measureText(said).width + 56, pop = ease((u - 0.62) * long * 4);
+          const w = X.measureText(said).width + 56, pop = ease((u - SAID) * long * 4);
           X.globalAlpha = pop;
           box(MW / 2 - w / 2, 26, w, 84, 14, said[0] == "Y" ? "#1f7a4d" : said == "Vetoed" ? HIDE : SEEK);
           write(said, MW / 2, 87, "#fff", "center");
           X.globalAlpha = 1;
         }
+        if (told && !(e.type == "ask" && (e.kind == "photo" || u < SAID))) {
+          font(15, 700);
+          const w = X.measureText(told).width + 20;
+          box(12, MAP_H - 40, w, 28, 6, "#ffffffee");
+          write(told, 22, MAP_H - 21, INK);
+        }
+        if (e.type == "ask" && !e.incomplete) menu(e, u);
+        if (e.type == "cards") draws(c, s);
+        if (e.type == "reply" && e.choice == "veto") veto(i, s);
         X.restore();
-        panel(n, u);
-        caption(e, u);
+        panel(c, u);
+        caption(c, u);
         const q = e.type == "reply" && e.choice == "send" ? ask(i) : null;
         if (q?.photo) {
-          const im = photos[q.photo], g = ease((t - scenes[n].from) / 0.6), out = ease((u - 0.86) / 0.14);
+          const im = photos[q.photo], g = ease(s / 0.35), out = ease((u - 0.86) / 0.14);
           const big = fit(im, 60, 30, MW - 120, MAP_H - 60), small = fit(im, MW + 24, 380, (PANEL - 48) / 2 - 6, 108);
           const r = big.map((v, k) => mix(v, small[k], out));
           X.globalAlpha = g * (1 - out * 0.7);
@@ -325,60 +511,114 @@
         }
       }
 
-      function title(t) {
-        map([(D.box[0] + D.box[2]) / 2, (D.box[1] + D.box[3]) / 2, Math.log(Math.max(W / (D.box[2] - D.box[0]), H / (D.box[3] - D.box[1])) * 0.95)]);
-        X.fillStyle = "#eef0edcc";
-        X.fillRect(0, 0, W, H);
-        X.globalAlpha = ease(t * 2);
+      const whole = [(D.box[0] + D.box[2]) / 2, (D.box[1] + D.box[3]) / 2, Math.log(Math.max(W / (D.box[2] - D.box[0]), H / (D.box[3] - D.box[1])) * 0.95)];
+      const veil = (alpha) => { X.fillStyle = `rgba(244,245,242,${alpha})`; X.fillRect(0, 0, W, H); };
+      const run = (x, y, bits) => bits.forEach(([text, color]) => { write(text, x, y, color); x += X.measureText(text).width; });
+      function title(s) {
+        map(whole, W, H);
+        veil(0.8);
+        X.globalAlpha = ease(s * 3);
         font(72, 900);
-        write("Hide and seek in Auckland", 90, 230);
-        font(30, 700);
-        write(nice(G.hider), 90, 300, HIDE);
-        const w = X.measureText(nice(G.hider)).width;
-        write(" hides. ", 90 + w, 300);
-        const w2 = w + X.measureText(" hides. ").width;
-        write(nice(G.seeker), 90 + w2, 300, SEEK);
-        write(" seeks.", 90 + w2 + X.measureText(nice(G.seeker)).width, 300);
-        X.globalAlpha = 1;
-        ["Real streets, a real timetable and real street photos.", "Every question costs time, and thinking does too.", "Whoever stays hidden longer wins."].forEach((l, k) => {
-          X.globalAlpha = ease((t - 0.8 - k * 0.6) * 2);
-          font(26);
-          write(l, 90, 384 + k * 42, INK);
+        write("Hide and seek in Auckland", 90, 250);
+        font(34, 700);
+        write(`${nice(ROUNDS[0].hider)} against ${nice(ROUNDS[0].seeker)}`, 90, 318, MUTE);
+        ["Real streets, timetable and street photos.", "Each takes a turn to hide. Whoever stays hidden longer wins."].forEach((l, k) => {
+          X.globalAlpha = ease((s - 0.5 - k * 0.4) * 3);
+          font(27);
+          write(l, 90, 400 + k * 42, INK);
         });
         X.globalAlpha = 1;
       }
-      function ending(t) {
-        scene(scenes.length - 1, 1, scenes.at(-1).from + 99);
-        X.fillStyle = `rgba(238,240,237,${ease(t * 1.5)})`;
-        X.fillRect(0, 0, W, H);
-        X.globalAlpha = ease(t * 1.5 - 0.4);
-        const caught = G.reason == "caught";
-        font(60, 900);
-        write(caught ? `${nice(G.seeker)} finds ${nice(G.hider)}` : `${nice(G.hider)} stays hidden and wins`, 90, 190, caught ? SEEK : HIDE);
-        const n = G.events.filter((e) => e.type == "ask"), p = n.filter((e) => e.kind == "photo").length;
-        const rows = [["Time hidden", dur(G.hunt_seconds)], ["Bonus cards", "+" + dur(G.score_seconds - G.hunt_seconds)],
-          ["Questions", `${n.length}, ${p} for ${p == 1 ? "a photo" : "photos"}`]];
-        if (D.script) rows.push(["Search script on the same spot, without photos", dur(D.script * 60)]);
-        rows.forEach(([a, b], k) => {
-          X.globalAlpha = ease(t * 1.5 - 1 - k * 0.5);
-          font(28);
-          write(a, 90, 280 + k * 58, MUTE);
-          font(34, 900);
-          write(b, 1190, 280 + k * 58, INK, "right");
-          X.fillStyle = LINE;
-          X.fillRect(90, 298 + k * 58, 1100, 1);
-        });
-        X.globalAlpha = ease(t * 1.5 - 2);
-        font(17);
-        write("Timetable: Auckland Transport GTFS, CC BY 4.0, adapted. Streets: © OpenStreetMap contributors, ODbL.", 90, 640, MUTE);
-        write("Photos: KartaView contributors, CC BY-SA 4.0, cropped.", 90, 664, MUTE);
+      function card({ g, r }, s) {
+        map(whole, W, H);
+        veil(0.8);
+        X.globalAlpha = ease(s * 4);
+        font(34, 700);
+        write(`Round ${r + 1}`, 90, 300, MUTE);
+        font(64, 900);
+        run(90, 380, [[nice(g.hider), HIDE], [" hides", INK]]);
+        run(90, 456, [[nice(g.seeker), SEEK], [" seeks", INK]]);
         X.globalAlpha = 1;
       }
+      const caught = (g) => g.reason == "caught";
+      function found({ g }, s) {
+        const last = scenes.findLast((c) => c.g == g);
+        scene({ ...last, before: last.cam }, 1, 99);
+        X.globalAlpha = ease(s * 3);
+        X.fillStyle = "#1c2423b0";
+        X.fillRect(0, 0, MW, MAP_H);
+        X.shadowColor = "#0005"; X.shadowBlur = 24;
+        box(70, 150, MW - 140, 250, 16, "#fff");
+        X.shadowBlur = 0;
+        font(40, 900);
+        write(caught(g) ? `${nice(g.seeker)} finds ${nice(g.hider)}` : `${nice(g.hider)} is not found`, MW / 2, 215, caught(g) ? SEEK : HIDE, "center");
+        [["Hidden for", dur(g.hunt_seconds)], ["Bonus cards", dur(g.score_seconds - g.hunt_seconds)], ["Score", dur(g.score_seconds)]].forEach(([a, b], k) => {
+          X.globalAlpha = ease(s * 3 - 0.5 - k * 0.5);
+          const x = 70 + (MW - 140) * (k + 0.5) / 3;
+          font(18, 700);
+          write(a, x, 285, MUTE, "center");
+          font(36, 900);
+          write((k == 1 ? "+" : "") + b, x, 330, INK, "center");
+        });
+        X.globalAlpha = 1;
+      }
+      function ending(s) {
+        map(whole, W, H);
+        veil(0.88);
+        const sum = (p, key) => ROUNDS.filter((g) => g.hider == p).reduce((t, g) => t + g[key], 0);
+        const players = [ROUNDS[0].hider, ROUNDS[0].seeker].map((p) => ({ p, hunt: sum(p, "hunt_seconds"), score: sum(p, "score_seconds") })).sort((a, b) => b.score - a.score);
+        X.globalAlpha = ease(s * 3);
+        font(84, 900);
+        write(players[0].score == players[1].score ? "A draw" : `${nice(players[0].p)} wins`, 90, 200);
+        font(27);
+        write("Total time hidden, with bonus cards", 90, 250, MUTE);
+        const full = 1100, grow = ease((s - 0.4) / 1.1);
+        players.forEach(({ p, hunt, score }, k) => {
+          const y = 330 + k * 130, scale = (full / players[0].score) * grow;
+          X.globalAlpha = ease(s * 3 - 0.6);
+          font(28, 700);
+          write(nice(p), 90, y);
+          font(28, 900);
+          write(dur(score), 90 + full, y, INK, "right");
+          box(90, y + 18, full, 42, 6, "#dfe4e1");
+          X.save();
+          X.beginPath(); X.roundRect(90, y + 18, Math.max(1, score * scale), 42, 6); X.clip();
+          X.fillStyle = "#8db8d6"; X.fillRect(90, y + 18, score * scale, 42);
+          X.fillStyle = HIDE; X.fillRect(90, y + 18, hunt * scale, 42);
+          X.restore();
+        });
+        X.globalAlpha = ease(s * 3 - 1.5);
+        [[HIDE, "Until found"], ["#8db8d6", "Bonus cards"]].forEach(([c, label], k) => {
+          box(90 + k * 170, 558, 18, 18, 4, c);
+          font(18);
+          write(label, 116 + k * 170, 573, MUTE);
+        });
+        font(16);
+        write("Timetable: Auckland Transport GTFS, CC BY 4.0, adapted. Map: © OpenStreetMap contributors, ODbL.", 90, 650, MUTE);
+        write("Photos: KartaView contributors, CC BY-SA 4.0, cropped.", 90, 673, MUTE);
+        X.globalAlpha = 1;
+      }
+      const blends = new Map(), end = { kind: "end", from: clock };
       function frame(t) {
-        if (t < INTRO) return title(t);
-        if (t >= clock) return ending(t - clock);
-        const n = scenes.findLastIndex((s) => s.from <= t);
-        scene(n, (t - scenes[n].from) / scenes[n].long, t);
+        const p = t >= clock ? end : parts.findLast((q) => q.from <= t), s = t - p.from, before = p == end ? parts.at(-1) : parts[parts.indexOf(p) - 1];
+        if (!before || s >= BLEND) return shot(p, s);
+        if (!blends.has(p)) {
+          shot(before, before.long);
+          const c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          c.getContext("2d").drawImage(X.canvas, 0, 0);
+          blends.set(p, c);
+        }
+        shot(p, s);
+        X.globalAlpha = 1 - ease(s / BLEND);
+        X.drawImage(blends.get(p), 0, 0);
+        X.globalAlpha = 1;
+      }
+      function shot(p, s) {
+        G = p.g || ROUNDS[0];
+        X.clearRect(0, 0, W, H);
+        if (p.kind == "scene") scene(p, clamp((s - p.lead) / (p.long - p.lead)), s);
+        else ({ title, card: () => card(p, s), found: () => found(p, s), end: ending })[p.kind](s);
       }
       ready.then(() => {
         if (location.hash == "#capture") return;

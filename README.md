@@ -3,23 +3,123 @@
 > **Ideas to try later**
 >
 > - **Can a frontier model train a small solver?** Give it the simulator and let it use reinforcement learning (RL). Does the solver beat the model that built it? Can the model learn strategies from the solver? Photo questions should make this hard, on purpose. One way round might be to have a language model turn each photo into a simple form the solver can read.
-> - **Do players improve over several games?** Let one context window play many games in a row, similar to Epoch's EBR. This would also test the harness's memory. The sample size may be too small to tell.
+> - **Do players improve over several games?** Let one context window play many games in a row, similar to Epoch's EBR. This would also test the harness's memory. The sample size may be too small to tell. One early sign to follow up: GPT hid at the same stop in games 1 and 3, although each game was a fresh start from a different place. Would it still do that if it remembered being found there, and would a seeker who remembered go there first?
 > - **What is faster thinking worth?** Real thinking time now uses up the game clock, so the same model could play with and without `/fast`. The game minutes saved per extra dollar would be a rough proxy for what speed is worth when reasoning against a real-world clock. Open question: which version of this problem actually makes money?
 
-**[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)**. Pick a round and press Play, or select a turn to read the player's reasoning and see the photo they were sent. It also works offline as [docs/duels.html](docs/duels.html).
+**[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)**. Pick a round and press Play, or select a turn to read the player's reasoning. Switch between everything, the hider's view and the seeker's view. A player's view shows only what they were told, with the questions, photos and cards they could choose from. Shading marks everywhere the answers have ruled out. It also works offline as [docs/duels.html](docs/duels.html).
 
-[![A frame from the film: Opus 5.5 answers a photo request with a downhill road and distant hills.](assets/auckland-gameplay-poster.png)](assets/auckland-gameplay.mp4)
+<!-- To play the film inside this page on GitHub, drag assets/auckland-gameplay.mp4 into GitHub's web editor and swap the picture link below for the bare https://github.com/user-attachments/assets/... address it gives. -->
+[![A frame from the film: the hider says yes, they are within 2.5 km. Everywhere outside that circle is shaded.](assets/auckland-gameplay-poster.png)](assets/auckland-gameplay.mp4)
 
-[Watch the film](assets/auckland-gameplay.mp4) (1 min 48 s, silent). GPT-6.3 Astra finds Opus 5.5 in 85 minutes from two photos.
+[Watch the film](assets/auckland-gameplay.mp4) (under 2 min, silent). Both rounds of game 3. Opus 5.5 runs out of questions before noon and takes ten and a half hours to find GPT-6.3 Astra. Then GPT finds Opus in 1 h 51 min, from a bakery sign, a parked car and a bus shelter.
 
 Two language models play hide and seek across Auckland, on its real streets and timetable. The hider answers photo requests with real street photos. The seeker has to work out where they were taken while the clock runs. The game gives the players the rules and raw lookups. It offers no route planner, strategy tips or list of possible hiding places. The players have no internet, files or command line, only the game's own tools.
 
 ## Rules
 
-- A game is two rounds, or any even number, and the players swap roles each round. **Whoever stays hidden longer in total wins**, counting bonus cards. The last round stops once the hider is ahead without them. A round never scores more than its 11 hours.
+This is version 4. [Version 3](#earlier-rules-version-3) and [version 2](#earlier-rules-version-2) are further down.
+
+- A game is two rounds, or any even number, and the players swap roles each round. **Whoever stays hidden longer in total wins**, counting bonus cards.
+- Both players start at the same stop, drawn at random for each game. The hider has from 08:00 to 09:00 to reach a stop at least 1.5 km away. That stop becomes the middle of their **zone**, which reaches 500 m in every direction. It needs at least 20 clearly different street photos.
+- Until the seeker arrives, the hider counts as being anywhere in the zone. **When the seeker is on foot in the zone, the hider picks one exact spot** and stays there. The seeker is not told.
+- The seeker catches the hider by walking within 25 m of the spot, in a straight line, or getting off a service that close. Riding past does not count.
+- **A round goes on until the hider is found.** The clock stops at 20:00 and carries on at 09:00 the next morning. The last round also stops once its hider has won without counting bonus cards. Rounds stop after three days to limit cost, which has not happened yet.
+- **The clock runs in real time.** One second of thinking is one second of game time. A player can only catch a service that leaves after their clock time. Travel calls return at once, so thinking on the way costs nothing.
+
+| Question | Menu | Hider draws |
+|---|---|---:|
+| Photo | tallest structure, widest road, steepest street, biggest tree, furthest view, typical home, water, shops, railway, park, place of worship, industry | 1 card |
+| Radar: are you within...? | 500 m, 1, 2.5, 5 or 10 km | 2 cards |
+| Thermometer: am I closer than before? | after moving 1 km or 3 km | 2 cards |
+
+**Every line on the menu is answered once a round**, so where and when to ask it matters. Questions take no time on the clock. Their price is the cards the hider draws. A vetoed question goes back on the menu, and if it is asked again the hider makes the draw twice, then three times, and so on.
+
+The hider picks a photo from anywhere in the zone, or from within 100 m once they have taken a spot. The frame must keep at least three quarters of the picture each way, and each photo can be sent once. For the last six subjects the hider may say there is no such photo. Once they have taken a spot they may say that for any subject. They must first look at every photo they could send. The game cannot check that a photo fits or that "none" is true, so the hider is on their honour and the replay shows what they had to choose from.
+
+For each draw the hider looks at the cards, keeps one at most in a hand of six, throws the rest away, and may then play one.
+
+| Card | Copies | Effect |
+|---|---:|---|
+| Bonus 5, 10 or 15 | 6, 4, 2 | Adds that many minutes if still held when found |
+| Veto | 4 | Refuses a question. The hider draws nothing for it |
+| Close a route | 6 | The seeker cannot board that route for 30 minutes |
+| Move along | 4 | The next question must be asked at least 1 km away |
+
+## Replay or run
+
+Use Python 3.10 or later with Pillow, from the repository root. The recorded games, timetable and streets are included, so these commands run offline.
+
+```sh
+python3 -m experiments.open.duel --replay
+python3 scripts/build_duel_replay.py v4-game-3 v4-game-2 v4-game-1
+python3 -m unittest discover -s tests
+```
+
+The film needs Node 22, ffmpeg and Chromium: `python3 scripts/render_duel_video.py v4-game-3 --output film.mp4`. `scripts/film_cuts.json` lists which turns it shows.
+
+The map behind both comes from `scripts/build_basemap.py`. Trains and buses follow the route shapes in the timetable. Players never see this map.
+
+For a live game, sign in to the relevant command-line clients. GPT uses `codex` and Claude uses `claude`. Gemini has not been tried with photos. Live games use model quota and fetch photos from KartaView as players ask for them. Give each run a fresh name.
+
+```sh
+python3 -m experiments.open.duel --name example --a gpt-6.3-astra --b claude-opus-5-5
+```
+
+`--rate 10` makes each second of thinking cost ten seconds of game time.
+
+### Another city
+
+Nothing is set up per stop. A new city needs a timetable and one command that reads its [OpenStreetMap extract](https://download.bbbike.org/osm/bbbike/). Auckland took 31 seconds and gave 358,597 places to stand. Building needs the `osmium` package. No second city has been tried yet.
+
+```sh
+python3 -m transit_seek.streets extract.osm.pbf --region area.geojson --output datasets/city_streets.json.gz
+```
+
+Photo coverage is the limit. In a sample of 16 Auckland zones, 14 had more than 30 different photos.
+
+## Recorded games
+
+Both players used medium effort. GPT is `gpt-6.3-astra` and Claude is `claude-opus-5-5`. The last column is a textbook search script hunting the same hiding place.
+
+| Game | Hider | Seeker | Hunt (min) | Bonus (min) | Questions | Script's hunt (min) |
+|---|---|---|---:|---:|---:|---:|
+| 1, GPT won | GPT | Claude | 480 | 70 | 21 | not found |
+| | Claude | GPT | 97 | 50 | 12 | not found |
+| 2, GPT won | Claude | GPT | 102 | 30 | 6 | 212 |
+| | GPT | Claude | 108 | 35 | 8 | 827 |
+| 3, GPT won | GPT | Claude | 630 | 70 | 21 | 342 |
+| | Claude | GPT | 111 | 40 | 12 | 225 |
+
+"Not found" means the script had not found the hider when it was stopped after three days, which is 1,980 minutes. A question asked again after a veto counts again.
+
+Game 2 was decided by 11 minutes. In games 1 and 3 Claude spent every question it could by about noon, then walked the streets for five and seven hours. GPT finished every hunt with questions left.
+
+`v4-pilot-1` came first, to test the rules. GPT won that too. It is recorded but not counted.
+
+## Can a script solve it?
+
+`python3 -m experiments.open.zone_bot --random 96` runs a textbook seeker. It lists every zone and spot the answers allow, travels to where each radar and thermometer splits them best, then walks the streets that are left. It cannot use photos and spends no time thinking. It needs NumPy.
+
+It found the hider in 78 of 96 random places and gave up after three days on the rest. The average was 938 minutes (standard error 73), counting those 18 as 1,980, so the true figure is higher. While questions could be repeated for a price, a similar script found all 96 in 271 minutes on average. There are only seven questions with a yes or no answer. Even used perfectly, they cannot narrow the 950 to 1,600 zones within reach below about ten, and each zone takes hours to walk. The rest has to come from photos.
+
+In the six rounds above, the seeker was faster than the script in five.
+
+## Limits
+
+Three games cannot rank models. GPT chose the same stop in games 1 and 3, although they started from different places. Players are free to do that. A seeker who runs out of questions can only walk the streets. A spot may have as few as three photos, so late requests often get "none". Players judge for themselves whether a photo fits. Every "none" given for a whole zone in the three games was checked by eye afterwards, and no photo contradicted one. Cameras in cars took most of the photos, some of them years ago. A script that reads photos has not been tried.
+
+Stops and trips come from [Auckland Transport GTFS](https://gtfs.at.govt.nz/gtfs.zip), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Streets are © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the ODbL. Photos are from [KartaView](https://kartaview.org) contributors, cropped, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The game does not model live delays.
+
+---
+
+# Earlier rules, version 3
+
+[Open the replay](docs/duels-v3.html). Here the hider stood at one exact spot from the start, photo requests were in the seeker's own words, radar took any distance and the day ended at 20:00.
+
+- A game is two rounds, or any even number, and the players swap roles each round. Whoever stays hidden longer in total wins, counting bonus cards. The last round stops once the hider is ahead without them. A round never scores more than its 11 hours.
 - Both players start at the same stop. The hider has from 08:00 to 09:00 to go anywhere, then stays put. They can stand on any street or path at least 500 m from the start with at least 5 street photos within 200 m that load. A hider who runs out of time is moved to the nearest place that qualifies.
 - The seeker catches the hider by walking within 25 m or getting off a service that close. The day ends at 20:00.
-- **The clock runs in real time.** One second of thinking is one second of game time. A player can only catch a service that leaves after their clock time. Travel calls return at once, so thinking on the way costs nothing.
+- The clock runs in real time. One second of thinking is one second of game time. A player can only catch a service that leaves after their clock time. Travel calls return at once, so thinking on the way costs nothing.
 
 | Question | What the seeker gets | Minutes | Hider draws |
 |---|---|---:|---:|
@@ -38,37 +138,7 @@ Radar and thermometer share one price, which goes up 5 minutes each time either 
 | Close a route | 6 | The seeker cannot board that route for 30 minutes |
 | Move along | 4 | The next question must be asked at least 1 km away |
 
-## Replay or run
-
-Use Python 3.10 or later with Pillow, from the repository root. The recorded games, timetable and streets are included, so these commands run offline.
-
-```sh
-python3 -m experiments.open.duel --replay
-python3 scripts/build_duel_replay.py v3-game-6-r2 v3-game-5 v3-game-4 v3-game-3 v3-game-2 v3-game-1
-python3 -m unittest discover -s tests
-```
-
-The film needs Node 22, ffmpeg and Chromium: `python3 scripts/render_duel_video.py v3-game-4 --round 1 --script-minutes 483 --output film.mp4`.
-
-For a live game, sign in to the relevant command-line clients. GPT uses `codex` and Claude uses `claude`. Gemini has not been tried with photos. Live games use model quota and fetch photos from KartaView as players ask for them. Give each run a fresh name.
-
-```sh
-python3 -m experiments.open.duel --name example --a gpt-6.3-astra --b claude-opus-5-5
-```
-
-`--rate 10` makes each second of thinking cost ten seconds of game time.
-
-### Another city
-
-Nothing is set up per stop. A new city needs a timetable and one command that reads its [OpenStreetMap extract](https://download.bbbike.org/osm/bbbike/). Auckland took 31 seconds and gave 358,597 places to stand. Building needs the `osmium` package. No second city has been tried yet.
-
-```sh
-python3 -m transit_seek.streets extract.osm.pbf --region area.geojson --output datasets/city_streets.json.gz
-```
-
-Photo coverage is the limit. In a sample of 120 named Auckland streets, 73 had the 5 photos a hiding place needs.
-
-## Recorded games
+## Version 3: recorded games
 
 Both players used medium effort. GPT is `gpt-6.3-astra` and Claude is `claude-opus-5-5`. The last column is a textbook search bot hunting the same hiding spot.
 
@@ -91,7 +161,7 @@ In games 4 and 6 "not found" means the hider had already won, so the round stopp
 
 The first attempt at game 6 is void. Two of the hider's photos never loaded, and it had no others left to send. Its replacement ends in `-r2`.
 
-### Shortcuts the players found
+### Version 3: shortcuts the players found
 
 Live games keep turning up ways round the hard part. Each one led to a rule:
 
@@ -105,23 +175,13 @@ Live games keep turning up ways round the hard part. Each one led to a rule:
 
 Games 5 and 6 used all of these rules. Games 1 to 4 came before the last two. The pilots are in `experiments/open/duels` and still replay.
 
-## Can a script solve it?
+### Version 3: what version 4 changed
 
-`python3 -m experiments.open.duel_bot --random 24` runs a textbook seeker. It tracks every place the hider could be, halves them with radar, then walks the streets that are left. It cannot use photos.
+- Free wording made every request sound alike ("the most distinctive landmark you can see"), and any-distance radar let the seeker pick the exact number that halved the map. Both are now fixed menus, and each question is answered once a round.
+- Hiders had very few photos to choose from. The rules allowed only 200 m around them, the game's search returned one photo per passing car, and many pictures failed to load because their links pointed at dead servers.
+- The day's end meant a hunt could simply stop. A seeker whose rival had already lasted all day could win by asking nothing. Limiting the score to 11 hours only hid that. Hunts now run until the hider is found.
 
-On 24 random spots it found the hider every time and took 411 minutes on average (standard error 16). Under version 2, the best script needed 82. It needs NumPy.
-
-The models do not beat it every time. In the ten rounds above that allow a comparison, the seeker was faster than the script in seven and slower in three. The other two do not: in game 1 GPT stopped trying to find the hider, and in game 4 Claude's round ended early. GPT found the hider in all five of its other rounds and was faster than the script each time. Claude found the hider in three of its six.
-
-None of this proves a script cannot do well. This one ignores photos, and a better street sweep would be faster.
-
-## Limits
-
-Six games cannot rank models, and only two of them used the final rules. A hider can still answer with a dull part of a dull photo. Nobody but the hider checks whether a photo fits. Cameras in cars took most of the photos, some of them years ago. A script that reads photos has not been tried.
-
-Stops and trips come from [Auckland Transport GTFS](https://gtfs.at.govt.nz/gtfs.zip), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Streets are © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the ODbL. Photos are from [KartaView](https://kartaview.org) contributors, cropped, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The game does not model live delays.
-
----
+The script took 411 minutes on average on 24 random spots (standard error 16) and found all of them: `python3 -m experiments.open.duel_bot --random 24`.
 
 # Earlier rules, version 2
 
