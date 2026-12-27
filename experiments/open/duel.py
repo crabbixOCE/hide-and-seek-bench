@@ -1,4 +1,4 @@
-"""Live version 3 games between two CLI agents. Each keeps one session for the whole game.
+"""Live version 4 games between two CLI agents. Each keeps one session for the whole game.
 
 python3 -m experiments.open.duel --a gpt-6.3-astra --b claude-opus-5-5 --name demo
 python3 -m experiments.open.duel --replay
@@ -7,9 +7,11 @@ import argparse, json, os, re, subprocess, tempfile, threading, time
 from pathlib import Path
 
 from transit_seek.city import City
-from transit_seek.open_game3 import Duel, World, replay
-from transit_seek.open_server3 import DuelServer, brief
-from transit_seek.photos import CREDIT, KartaView
+from transit_seek import open_game3, open_game4
+from transit_seek.open_game3 import Duel, World
+from transit_seek.open_game4 import ZoneRound, gallery
+from transit_seek.open_server4 import brief, serve
+from transit_seek.photos import CREDIT, KartaView, Unavailable, picture
 from transit_seek.streets import Streets
 from .results import HERE
 from .run import KEYS, command, foreign_tools
@@ -42,14 +44,28 @@ def session(player, model, effort, server, logs, wall, codes):
     codes[player] = proc.returncode
 
 
-def play(name, a, b, effort="medium", rounds=2, rate=1.0, wall=7200, seed=None):
+def album(w, calls, rounds, folder):
+    """Small copies of every photo a hider looked through while answering, for the replay."""
+    folder.mkdir(parents=True)
+    for n, r in enumerate(rounds, 1):
+        if r.zone is None:
+            continue
+        zone = {p["id"]: p for p in gallery(w, r.zone)}
+        for i in sorted({i for c in calls if c["round"] == n and c["role"] == "hider" for i in c["photos"]} & set(zone)):
+            try:
+                (folder / f"{i}.jpg").write_bytes(picture(w.photos.image(zone[i]), 200))
+            except Unavailable:
+                pass
+
+
+def play(name, a, b, effort="medium", rounds=2, rate=1.0, wall=14400, seed=None):
     folder, logs = GAMES / name, HERE / "logs" / name
     if folder.exists():
         raise FileExistsError(folder)
     logs.mkdir(parents=True)
     models, codes, began = {"A": a, "B": b}, {}, time.time()
-    duel = Duel(world(), rounds=rounds, seed=seed or name, rate=rate)
-    server = DuelServer(duel)
+    duel = Duel(world(), rounds=rounds, seed=seed or name, rate=rate, game=ZoneRound)
+    server = serve(duel)
     try:
         threads = [threading.Thread(target=session, args=(p, m, effort, server, logs, wall, codes)) for p, m in models.items()]
         for t in threads:
@@ -73,6 +89,7 @@ def play(name, a, b, effort="medium", rounds=2, rate=1.0, wall=7200, seed=None):
             if e.get("photo"):
                 e = result["rounds"][n]["events"][i]
                 (folder / "photos" / f"{n+1}-{i}.jpg").write_bytes(r.shot(e))
+    album(duel.world, server.calls, duel.rounds, folder / "photos/album")
     (folder / "game.json").write_text(json.dumps(result, ensure_ascii=False, indent=1)+"\n")
     thinking = {p: round(sum(c["thought"] or 0 for c in server.calls if c["player"] == p)) for p in models}
     summary = {"players": models, "effort": effort, "rate": rate, "winner": result["winner"],
@@ -94,7 +111,8 @@ def play(name, a, b, effort="medium", rounds=2, rate=1.0, wall=7200, seed=None):
 
 def check(w, folder):
     saved = json.loads((folder / "game.json").read_text())
-    replay(w, {k: v for k, v in saved.items() if k not in ("players", "effort", "fast")})
+    rules = open_game4 if saved["format"] == open_game4.FORMAT else open_game3
+    rules.replay(w, {k: v for k, v in saved.items() if k not in ("players", "effort", "fast")})
     print("verified", folder.name)
 
 
@@ -102,7 +120,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--a"); p.add_argument("--b"); p.add_argument("--name"); p.add_argument("--effort", default="medium")
     p.add_argument("--rounds", type=int, default=2); p.add_argument("--rate", type=float, default=1, help="game seconds per real second of thinking")
-    p.add_argument("--seed", help="shuffles the decks; defaults to the name"); p.add_argument("--wall", type=int, default=7200)
+    p.add_argument("--seed", help="shuffles the decks; defaults to the name"); p.add_argument("--wall", type=int, default=14400)
     p.add_argument("--replay", action="store_true")
     a = p.parse_args()
     if a.replay:

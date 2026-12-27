@@ -25,6 +25,8 @@ class Illegal(ValueError):
 
 def clock(t):
     t = math.ceil(t)
+    if t >= (24+8)*3600:            # no timetable runs this late, so it is a later day of a long hunt
+        return f"day {t//86400+1} {clock(t % 86400)}"
     return f"{t//3600:02d}:{t//60%60:02d}:{t%60:02d}"
 
 

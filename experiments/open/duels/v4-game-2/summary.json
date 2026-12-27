@@ -1,0 +1,67 @@
+{
+ "players": {
+  "A": "claude-opus-5-5",
+  "B": "gpt-6.3-astra"
+ },
+ "effort": "medium",
+ "rate": 1,
+ "winner": "B",
+ "minutes_hidden": {
+  "A": 131.9,
+  "B": 142.7
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "ended": "caught",
+   "minutes_hidden": 102.0,
+   "bonus_minutes": 30,
+   "hiding_spot": {
+    "x": -6498,
+    "y": -2466,
+    "streets": [
+     "Margate Road"
+    ],
+    "stops": []
+   }
+  },
+  {
+   "round": 2,
+   "ended": "caught",
+   "minutes_hidden": 107.7,
+   "bonus_minutes": 35,
+   "hiding_spot": {
+    "x": 4956,
+    "y": -927,
+    "streets": [
+     "Banks Road"
+    ],
+    "stops": []
+   }
+  }
+ ],
+ "tool_calls": {
+  "A": 89,
+  "B": 86
+ },
+ "rejected": {
+  "A": 0,
+  "B": 1
+ },
+ "thinking_seconds": {
+  "A": 284,
+  "B": 219
+ },
+ "missed_decisions": 0,
+ "foreign_tools": {
+  "A": [],
+  "B": []
+ },
+ "exit_codes": {
+  "B": 0,
+  "A": 0
+ },
+ "wall_seconds": 646,
+ "photo_credit": "KartaView contributors, CC BY-SA 4.0",
+ "void": false
+}
