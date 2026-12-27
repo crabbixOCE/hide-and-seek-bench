@@ -77,4 +77,6 @@ Another city, country or continent needs a public transport timetable (GTFS), an
 
 ## Credits
 
+The game is inspired by [Jet Lag: The Game](https://store.nebula.tv/products/hideandseek) and its Hide + Seek format. This project is not affiliated with or endorsed by its makers.
+
 Auckland timetable: [Auckland Transport GTFS](https://gtfs.at.govt.nz/gtfs.zip), adapted, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Photos: [KartaView](https://kartaview.org) contributors, cropped, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Details are in [docs/provenance.md](docs/provenance.md).

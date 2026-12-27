@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "transit-seek-bench"
 version = "0.1.0"
-description = "A deterministic, clean-room transit search benchmark prototype"
+description = "Language models play hide and seek across a real city on public transport"
 requires-python = ">=3.10"
 
 [project.scripts]

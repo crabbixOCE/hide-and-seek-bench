@@ -14,7 +14,7 @@ from .runner import run_benchmark, verify_replay
 
 
 def _parser():
-    parser = argparse.ArgumentParser(prog="transit-seek", description="Clean-room transit search benchmark prototype")
+    parser = argparse.ArgumentParser(prog="transit-seek", description="Transit search benchmark prototype")
     commands = parser.add_subparsers(dest="command", required=True)
     importer = commands.add_parser("import-gtfs", help="derive a scheduled graph from a GTFS ZIP or directory")
     importer.add_argument("feed", type=Path)

@@ -26,4 +26,6 @@ The street photos in `experiments/open/duels`, `docs/duels.html`, `docs/duels-v3
 
 ## Scope of review
 
+This review dates from 21 December 2026 and predates rules versions 3 and 4. The mechanics of version 4 follow the Hide + Seek format of Jet Lag: The Game, described in this project's own wording. The project is not affiliated with or endorsed by its makers.
+
 Reviewed the project rules, card descriptions, model prompt templates, README files, replay code and task text, and searched for third-party game branding. The project uses its own rules text, action definitions, scoring, schematic network rendering and synthetic Harbor geometry. No third-party game artwork, game photographs, logos, rulebook passages or card text were identified. Generic mechanics and common nouns may occur elsewhere. No exhaustive comparison to external works, trademark clearance or legal opinion was performed. Third-party CLI output, agency data and model responses have separate provenance. Review raw provider logs and terms before external distribution. No code redistribution license is granted by the feed licenses.
