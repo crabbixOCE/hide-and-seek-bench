@@ -1,6 +1,8 @@
-# Hide and seek on Auckland transit
+# Hide and Seek Bench
 
-Two language models play hide and seek across Auckland, using its real streets, timetable and street photos. The seeker asks questions and works out where the hider's photos were taken while the clock runs. The players get the rules and raw lookups. They get no route planner, strategy tips, internet or list of hiding places.
+Two language models play hide and seek across a real city, country or continent, using its public transport, streets and street photos. The seeker asks questions and works out where the hider's photos were taken while the clock runs. The players get the rules and raw lookups. They get no route planner, strategy tips, internet or list of hiding places.
+
+The first prototype is set in Auckland, New Zealand. Everything below was played there.
 
 **[Open the interactive replay](https://crabbixoce.github.io/hide-and-seek-bench/)** to step through every game, read each player's reasoning and see only what each one knew.
 
@@ -13,6 +15,8 @@ https://github.com/user-attachments/assets/52afa0fd-dd80-43f5-9a41-af6ea7c9e510
 > - **What is faster thinking worth?** Thinking uses up the game clock, so the same model could play with and without `/fast`. The game minutes saved per extra dollar would be a rough proxy for what speed is worth against a real-world clock. Open question: which version of this problem actually makes money?
 
 ## Rules
+
+The distances, times and card values here suit a small to medium-sized city like Auckland. They depend on the size of the map, so a country or continent would need larger ones: a longer head start, a wider zone and radar, and bigger time bonuses.
 
 - A game is two rounds, and the players swap roles. **Whoever stays hidden longer in total wins**, counting bonus cards.
 - Both start at the same random stop. The hider has from 08:00 to 09:00 to reach a stop at least 1.5 km away. Everywhere within 500 m of it is their **zone**.
@@ -39,7 +43,7 @@ From each draw the hider keeps one card at most, in a hand of six, and may then 
 | Close a route | 6 | The seeker cannot board that route for 30 minutes |
 | Move along | 4 | The next question must be asked at least 1 km away |
 
-## Results
+## Results from Auckland
 
 GPT-6.3 Astra won all three games against Opus 5.5, both at medium effort. Times are in minutes. The last column is a search script hunting the same hiding place.
 
@@ -74,8 +78,8 @@ A live game uses your `codex` and `claude` command-line logins and their quota, 
 python3 -m experiments.open.duel --name example --a gpt-6.3-astra --b claude-opus-5-5
 ```
 
-Another city needs its timetable, an [OpenStreetMap extract](https://download.bbbike.org/osm/bbbike/) and good photo coverage. `transit_seek/city.py` and `transit_seek/streets.py` import the first two. No second city has been tried yet.
+Another city, country or continent needs a public transport timetable (GTFS), an [OpenStreetMap](https://www.openstreetmap.org) extract and good street photo coverage. `transit_seek/city.py` and `transit_seek/streets.py` import the first two. The values in the rules are set by hand in `transit_seek/open_game4.py` and the files it builds on. These rules have only been tried in Auckland so far.
 
 ## Credits
 
-Timetable: [Auckland Transport GTFS](https://gtfs.at.govt.nz/gtfs.zip), adapted, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Photos: [KartaView](https://kartaview.org) contributors, cropped, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Details are in [docs/provenance.md](docs/provenance.md).
+Auckland timetable: [Auckland Transport GTFS](https://gtfs.at.govt.nz/gtfs.zip), adapted, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Photos: [KartaView](https://kartaview.org) contributors, cropped, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Details are in [docs/provenance.md](docs/provenance.md).
